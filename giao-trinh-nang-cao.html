@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR LỤM — Giáo Trình Pickleball Nâng Cao (12 Buổi)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#141918',
+              darker: '#101413',
+              green: '#0F5943',
+              greenDark: '#0B4232',
+              lime: '#C6EA54',
+              limeBright: '#CDE86A',
+              limeHover: '#B9DF42',
+              limeSoft: '#D5E6A5',
+              surface: '#F4F6F5',
+              sage: '#E5EBE8',
+              muted: '#5C6663',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Hiệu ứng chữ chạy nền từ phải sang trái đồng bộ với trang chủ */
+    @keyframes marqueeRtl {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .animate-marquee-rtl {
+      display: flex;
+      width: max-content;
+      animation: marqueeRtl 34s linear infinite;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="bg-brand-surface text-brand-dark font-sans antialiased selection:bg-brand-lime selection:text-brand-dark overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR (Đồng bộ 100% với trang chủ & giáo trình Newbie)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200/80">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html#trang-chu" class="font-display font-extrabold text-[26px] tracking-tight text-brand-dark uppercase leading-none">
+        MR LỤM
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Điều hướng chính" class="hidden md:flex items-center space-x-4 lg:space-x-5 text-[10px] font-semibold tracking-wider uppercase text-gray-500">
+        <a href="index.html#trang-chu" class="nav-link text-brand-dark hover:text-brand-green transition-colors">TRANG CHỦ</a>
+        <a href="index.html#van-de" class="nav-link hover:text-brand-dark transition-colors">VẤN ĐỀ</a>
+        <a href="index.html#lo-trinh" class="nav-link hover:text-brand-dark transition-colors">LỘ TRÌNH ĐÀO TẠO</a>
+        <a href="giao-trinh-newbie.html" class="nav-link hover:text-brand-dark transition-colors">GIÁO TRÌNH NEWBIE</a>
+        <a href="giao-trinh-nang-cao.html" class="nav-link text-brand-dark font-bold transition-colors">GIÁO TRÌNH NÂNG CAO</a>
+        <a href="index.html#kien-thuc" class="nav-link hover:text-brand-dark transition-colors">KIẾN THỨC</a>
+        <a href="index.html#lien-he" class="nav-link hover:text-brand-dark transition-colors">LIÊN HỆ</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] tracking-wider uppercase px-4 py-2.5 rounded-[12px] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>ĐẶT LỊCH TẬP</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Mở menu"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 text-brand-dark hover:bg-gray-100 rounded-[12px]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-5 py-4 space-y-3 text-xs font-semibold uppercase tracking-wider text-gray-600">
+      <a href="index.html#trang-chu" onclick="closeMobileMenu()" class="block py-1 text-brand-dark">TRANG CHỦ</a>
+      <a href="index.html#van-de" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">VẤN ĐỀ</a>
+      <a href="index.html#lo-trinh" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">LỘ TRÌNH ĐÀO TẠO</a>
+      <a href="giao-trinh-newbie.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">GIÁO TRÌNH NEWBIE</a>
+      <a href="giao-trinh-nang-cao.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">GIÁO TRÌNH NÂNG CAO</a>
+      <a href="index.html#kien-thuc" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">KIẾN THỨC</a>
+      <a href="index.html#lien-he" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">LIÊN HỆ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. ADVANCED CURRICULUM HERO SECTION
+    ====================================================================== -->
+    <section class="relative bg-brand-dark text-white overflow-hidden">
+      <!-- Subtle architectural grid background -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 48px 48px;"
+      ></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand-green/35 blur-3xl"></div>
+
+      <div class="relative max-w-[1120px] mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7">
+            <!-- Eyebrow -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+              <span class="w-6 h-[2px] bg-brand-lime inline-block"></span>
+              <span class="text-brand-lime text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase">
+                GIÁO TRÌNH ĐÀO TẠO CHUYÊN SÂU • LEVEL 3.0 – 4.0
+              </span>
+            </div>
+
+            <h1 class="font-display font-bold uppercase text-[44px] sm:text-[56px] lg:text-[62px] leading-[50px] sm:leading-[62px] lg:leading-[68px] tracking-tight mb-5">
+              <span class="block text-white">GIÁO TRÌNH PICKLEBALL</span>
+              <span class="block text-brand-limeBright">NÂNG CAO 12 BUỔI.</span>
+            </h1>
+
+            <p class="text-[#C8D1CE] text-[14px] sm:text-[15px] leading-[1.7] max-w-[550px] mb-4">
+              <strong class="text-white font-semibold">“Trước khi đánh hay, hãy đánh đúng.”</strong> — Chương trình 12 buổi giúp người chơi phong trào làm chủ kỹ thuật biến hóa (Topspin Drive, Third-Shot Drop, Reset, Counter), kiểm soát Transition Zone và vận hành chiến thuật đánh đôi bài bản.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 mt-7 mb-10">
+              <a
+                href="#chuong-trinh-12-buoi"
+                class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] tracking-wider uppercase px-6 py-3.5 rounded-[12px] inline-flex items-center gap-2 transition-colors"
+              >
+                <span>XEM CHI TIẾT 12 BUỔI HỌC</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#tu-duy-chien-thuat"
+                class="border border-white/25 hover:border-white/55 text-white font-semibold text-[11px] tracking-wider uppercase px-6 py-3.5 rounded-[12px] transition-colors"
+              >
+                TƯ DUY &amp; CHIẾN THUẬT
+              </a>
+            </div>
+
+            <!-- 3 Key Pillars -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[10px] tracking-[0.1em] uppercase text-[#9AA3A0] font-medium">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 border border-brand-lime/70 flex items-center justify-center">
+                  <span class="w-1 h-1 bg-brand-lime"></span>
+                </span>
+                <span>12 BUỔI LỘ TRÌNH THỰC CHIẾN</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 border border-brand-lime/70 flex items-center justify-center">
+                  <span class="w-1 h-1 bg-brand-lime"></span>
+                </span>
+                <span>KỸ THUẬT • CHIẾN THUẬT • TƯ DUY</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 border border-brand-lime/70 flex items-center justify-center">
+                  <span class="w-1 h-1 bg-brand-lime"></span>
+                </span>
+                <span>THỬ THÁCH &amp; KPI CUỐI MỖI BUỔI</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Advanced Curriculum Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-gradient-to-br from-[#0F5943] via-[#113D31] to-[#141E1B] border border-white/15 rounded-[12px] p-7 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 pb-5 border-b border-white/15">
+                <div>
+                  <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase">
+                    MR LỤM PICKLEBALL
+                  </p>
+                  <p class="font-display font-bold text-2xl uppercase tracking-tight text-white mt-0.5">
+                    PLAY SMART • WIN TOGETHER
+                  </p>
+                </div>
+                <span class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-[12px] text-[10px] font-bold tracking-wider uppercase text-brand-lime whitespace-nowrap">
+                  ADVANCED 3.0–4.0
+                </span>
+              </div>
+
+              <!-- 4 Quick Metrics -->
+              <div class="grid grid-cols-2 gap-4 my-6">
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-brand-lime leading-none">12</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Buổi đào tạo chuyên sâu</p>
+                </div>
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-white leading-none">04</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Giai đoạn xây dựng điểm</p>
+                </div>
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-white leading-none">08</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Hạng mục đánh giá</p>
+                </div>
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-brand-lime leading-none">MATCH</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Thực chiến &amp; Giải phong trào</p>
+                </div>
+              </div>
+
+              <p class="text-white/80 text-[12.5px] leading-relaxed italic border-l-2 border-brand-lime pl-3.5">
+                “Kỹ thuật giúp bạn vào trận, nhưng chiến lược, tư duy và tâm lý mới giúp bạn chiến thắng.” — Mr Lụm
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SUB-HERO GREEN VALUE BAR
+    ====================================================================== -->
+    <div class="bg-brand-green text-white border-t border-white/10">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10px] tracking-[0.12em] uppercase">
+        <span class="text-white/85 font-medium">
+          KỸ THUẬT • CHIẾN THUẬT • TƯ DUY • PHÁT TRIỂN BẢN THÂN
+        </span>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold">
+          <span><span class="text-brand-lime mr-1.5">/</span>PLAY</span>
+          <span><span class="text-brand-lime mr-1.5">/</span>LEARN</span>
+          <span><span class="text-brand-lime mr-1.5">/</span>IMPROVE</span>
+          <span><span class="text-brand-lime mr-1.5">/</span>TOGETHER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         4. TỔNG QUAN CHƯƠNG TRÌNH & BẢN ĐỒ 12 BUỔI HỌC
+    ====================================================================== -->
+    <section id="tong-quan" class="bg-brand-surface py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
+              NÂNG TẦM TƯ DUY &amp; HIỆU SUẤT THI ĐẤU
+            </p>
+            <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">
+              ĐỊNH HƯỚNG CHƯƠNG TRÌNH<br />NÂNG CAO (3.0 – 4.0)
+            </h2>
+          </div>
+          <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[370px]">
+            Chuyển dịch từ lối chơi bản năng sang lối chơi có chủ đích: kiểm soát nhịp độ, làm chủ vùng chuyển đổi và phối hợp đồng đội sắc bén.
+          </p>
+        </div>
+
+        <!-- 3-Column Overview Cards (Xanh - Trắng - Xanh chanh) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <!-- Card 01 -->
+          <article class="group bg-brand-green text-white p-7 sm:p-8 rounded-[12px] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(15,89,67,0.45)] hover:ring-2 hover:ring-brand-lime/80">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-[10px] tracking-[0.12em] uppercase text-white/65 font-semibold">
+                  01 / ĐỐI TƯỢNG HỌC VIÊN
+                </span>
+                <span class="w-8 h-8 rounded-full border border-white/25 group-hover:border-brand-lime group-hover:bg-brand-lime group-hover:text-brand-dark flex items-center justify-center text-brand-lime text-xs font-bold transition-all duration-300">
+                  01
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[25px] tracking-tight mb-3">
+                DÀNH CHO AI?
+              </h3>
+              <p class="text-white/85 text-[13px] leading-[1.65]">
+                Người chơi đã nắm vững kỹ thuật cơ bản (hoàn thành khóa Newbie/Beginner hoặc mức 2.5+), mong muốn sửa lỗi nền tảng ẩn sâu và thi đấu ổn định, thông minh hơn.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 text-[11px] font-semibold text-brand-lime uppercase tracking-wider">
+              Kiểm tra đầu vào ở Buổi 01
+            </div>
+          </article>
+
+          <!-- Card 02 -->
+          <article class="group bg-white text-brand-dark p-7 sm:p-8 rounded-[12px] border border-gray-200/80 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(20,25,24,0.16)] hover:border-brand-green/50">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-[10px] tracking-[0.12em] uppercase text-gray-400 font-semibold">
+                  02 / TRỌNG TÂM ĐÀO TẠO
+                </span>
+                <span class="w-8 h-8 rounded-full border border-gray-200 group-hover:border-brand-green group-hover:bg-brand-green group-hover:text-white flex items-center justify-center text-brand-green text-xs font-bold transition-all duration-300">
+                  02
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[25px] tracking-tight mb-3">
+                MỤC TIÊU 12 BUỔI
+              </h3>
+              <p class="text-brand-muted text-[13px] leading-[1.65]">
+                Thành thạo hệ thống cú đánh nâng cao (<strong class="text-brand-dark">Topspin Drive, Third-Shot Drop, Reset, Counter</strong>), làm chủ Transition Zone và vận hành chiến thuật xây dựng điểm số.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] font-semibold text-brand-green uppercase tracking-wider">
+              Phân tích video + Drill cường độ cao
+            </div>
+          </article>
+
+          <!-- Card 03 -->
+          <article class="group bg-brand-lime text-brand-dark p-7 sm:p-8 rounded-[12px] flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(198,234,84,0.55)] hover:ring-2 hover:ring-brand-green/50">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-[10px] tracking-[0.12em] uppercase text-brand-dark/70 font-semibold">
+                  03 / 4 TRỤ CỘT NĂNG CAO
+                </span>
+                <span class="w-8 h-8 rounded-full border border-brand-dark/20 group-hover:border-brand-dark group-hover:bg-brand-dark group-hover:text-brand-lime flex items-center justify-center text-brand-dark text-xs font-bold transition-all duration-300">
+                  03
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[25px] tracking-tight mb-3">
+                NĂNG LỰC ĐẠT ĐƯỢC
+              </h3>
+              <ul class="space-y-1.5 text-brand-dark/90 text-[12.5px] font-medium">
+                <li>✓ Phân biệt chính xác thời điểm Drive vs Drop</li>
+                <li>✓ Hóa giải bóng tấn công bằng Reset &amp; Counter</li>
+                <li>✓ Di chuyển song song, bọc lót ăn ý trong đánh đôi</li>
+                <li>✓ Tư duy Shot Selection giảm trên 30% lỗi hỏng</li>
+                <li>✓ Sẵn sàng tranh tài các giải đấu phong trào</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/15 text-[11px] font-bold text-brand-dark uppercase tracking-wider">
+              Kỹ thuật • Chiến thuật • Tư duy
+            </div>
+          </article>
+        </div>
+
+        <!-- 4-Phase Progressive Learning Architecture (Thay thế 12 thẻ lẻ tránh trùng lặp & nhảy trang) -->
+        <div class="bg-white border border-gray-200/80 rounded-[12px] p-7 sm:p-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-8 border-b border-gray-100">
+            <div>
+              <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                CẤU TRÚC TIẾN BỘ 4 GIAI ĐOẠN • PROGRESSIVE CURRICULUM
+              </p>
+              <h3 class="font-display font-bold uppercase text-brand-dark text-[30px] sm:text-[36px] leading-[1.08] tracking-tight">
+                MẠCH PHÁT TRIỂN QUA 12 BUỔI HỌC
+              </h3>
+            </div>
+            <p class="text-brand-muted text-[12.5px] leading-[1.6] max-w-[340px]">
+              Chương trình được chia thành 4 chặng nâng cấp từ cuối sân đến làm chủ lưới và chiến thuật thi đấu đôi hoàn chỉnh.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Giai đoạn 01: Buổi 01 - 03 -->
+            <article class="bg-brand-surface border border-gray-200/80 rounded-[12px] p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/50 hover:shadow-md">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-display font-extrabold text-lg text-brand-green uppercase">
+                    GIAI ĐOẠN 01
+                  </span>
+                  <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[12px]">
+                    BUỔI 01 – 03
+                  </span>
+                </div>
+                <h4 class="font-display font-bold uppercase text-xl text-brand-dark leading-tight mb-3">
+                  NỀN TẢNG &amp; VŨ KHÍ CUỐI SÂN
+                </h4>
+                <ul class="space-y-2 text-[12px] text-brand-muted leading-relaxed">
+                  <li><strong class="text-brand-dark">B01:</strong> Test năng lực qua video &amp; sửa lỗi nền tảng.</li>
+                  <li><strong class="text-brand-dark">B02:</strong> Advanced Drive (Topspin, Flat, mở góc).</li>
+                  <li><strong class="text-brand-dark">B03:</strong> Third-Shot Drop mềm &amp; tiến lên lưới.</li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-gray-200/80 text-[11px] font-bold text-brand-green uppercase tracking-wider">
+                Đầu ra: Chủ động từ cuối sân
+              </div>
+            </article>
+
+            <!-- Giai đoạn 02: Buổi 04 - 06 -->
+            <article class="bg-brand-surface border border-gray-200/80 rounded-[12px] p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/50 hover:shadow-md">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-display font-extrabold text-lg text-brand-green uppercase">
+                    GIAI ĐOẠN 02
+                  </span>
+                  <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[12px]">
+                    BUỔI 04 – 06
+                  </span>
+                </div>
+                <h4 class="font-display font-bold uppercase text-xl text-brand-dark leading-tight mb-3">
+                  CHUYỂN ĐỔI &amp; PHÒNG THỦ
+                </h4>
+                <ul class="space-y-2 text-[12px] text-brand-muted leading-relaxed">
+                  <li><strong class="text-brand-dark">B04:</strong> Đọc tình huống chọn Drive vs Drop.</li>
+                  <li><strong class="text-brand-dark">B05:</strong> Split step vượt Transition Zone an toàn.</li>
+                  <li><strong class="text-brand-dark">B06:</strong> Reset hấp thụ lực, hóa giải bóng mạnh.</li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-gray-200/80 text-[11px] font-bold text-brand-green uppercase tracking-wider">
+                Đầu ra: Vượt vùng chuyển đổi
+              </div>
+            </article>
+
+            <!-- Giai đoạn 03: Buổi 07 - 08 -->
+            <article class="bg-brand-surface border border-gray-200/80 rounded-[12px] p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/50 hover:shadow-md">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-display font-extrabold text-lg text-brand-green uppercase">
+                    GIAI ĐOẠN 03
+                  </span>
+                  <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[12px]">
+                    BUỔI 07 – 08
+                  </span>
+                </div>
+                <h4 class="font-display font-bold uppercase text-xl text-brand-dark leading-tight mb-3">
+                  KIỂM SOÁT TẠI KITCHEN
+                </h4>
+                <ul class="space-y-2 text-[12px] text-brand-muted leading-relaxed">
+                  <li><strong class="text-brand-dark">B07:</strong> Dink chiến thuật điều nhịp &amp; mở góc.</li>
+                  <li><strong class="text-brand-dark">B08:</strong> Volley nâng cao &amp; Counter phản công nhanh.</li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-gray-200/80 text-[11px] font-bold text-brand-green uppercase tracking-wider">
+                Đầu ra: Làm chủ thế trận lưới
+              </div>
+            </article>
+
+            <!-- Giai đoạn 04: Buổi 09 - 12 -->
+            <article class="bg-brand-surface border border-gray-200/80 rounded-[12px] p-5 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-brand-green/50 hover:shadow-md">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-display font-extrabold text-lg text-brand-green uppercase">
+                    GIAI ĐOẠN 04
+                  </span>
+                  <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px]">
+                    BUỔI 09 – 12
+                  </span>
+                </div>
+                <h4 class="font-display font-bold uppercase text-xl text-brand-dark leading-tight mb-3">
+                  CHIẾN THUẬT ĐÔI &amp; THI ĐẤU
+                </h4>
+                <ul class="space-y-2 text-[12px] text-brand-muted leading-relaxed">
+                  <li><strong class="text-brand-dark">B09 – B10:</strong> Serve/Return &amp; Đội hình song song.</li>
+                  <li><strong class="text-brand-dark">B11:</strong> Shot Selection &amp; xây dựng điểm 4 bước.</li>
+                  <li><strong class="text-brand-dark">B12:</strong> Match Strategy &amp; Đánh giá tốt nghiệp.</li>
+                </ul>
+              </div>
+              <div class="mt-5 pt-3.5 border-t border-gray-200/80 text-[11px] font-bold text-brand-green uppercase tracking-wider">
+                Đầu ra: Sẵn sàng giải phong trào
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CHI TIẾT GIÁO TRÌNH 12 BUỔI HỌC (Interactive Syllabus Explorer)
+    ====================================================================== -->
+    <section id="chuong-trinh-12-buoi" class="relative bg-brand-dark text-white py-20 sm:py-24 overflow-hidden">
+      <!-- Marquee Watermark đồng bộ với trang chủ -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none select-none absolute inset-x-0 bottom-2 overflow-hidden"
+      >
+        <div class="animate-marquee-rtl font-display font-extrabold text-[96px] sm:text-[148px] leading-none tracking-tight text-white/[0.035] uppercase whitespace-nowrap">
+          <div class="flex shrink-0 items-center">
+            <span class="pr-16">MR LỤM PICKLEBALL</span>
+            <span class="pr-16">ADVANCED CURRICULUM</span>
+          </div>
+          <div class="flex shrink-0 items-center">
+            <span class="pr-16">MR LỤM PICKLEBALL</span>
+            <span class="pr-16">ADVANCED CURRICULUM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Section Header + View Mode Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase mb-2.5">
+              GIÁO ÁN CHI TIẾT TỪNG BUỔI • LEVEL 3.0 – 4.0
+            </p>
+            <h2 class="font-display font-bold uppercase text-[36px] sm:text-[44px] leading-[1.05] tracking-tight">
+              CHƯƠNG TRÌNH NÂNG CAO <span class="text-brand-limeBright">12 BUỔI</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="view-mode-btn"
+              type="button"
+              onclick="toggleSyllabusViewMode()"
+              class="border border-white/25 hover:border-brand-lime text-white hover:text-brand-lime text-[11px] font-semibold tracking-wider uppercase px-4 py-2.5 rounded-[12px] transition-colors"
+            >
+              HIỂN THỊ TẤT CẢ 12 BUỔI
+            </button>
+          </div>
+        </div>
+
+        <!-- Session Selector Tabs (Buổi 01 -> Buổi 12) -->
+        <div id="session-tabs-wrapper" class="mb-8">
+          <div id="session-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Dynamic Session Detail Container -->
+        <div id="session-detail-container" class="space-y-8">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. TƯ DUY CHIẾN THUẬT & BẢNG RA QUYẾT ĐỊNH THỰC CHIẾN (Buổi 4, 5, 10, 11)
+    ====================================================================== -->
+    <section id="tu-duy-chien-thuat" class="bg-brand-sage py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
+              TƯ DUY THI ĐẤU &amp; SHOT SELECTION • BUỔI 4 – 5 – 10 – 11
+            </p>
+            <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">
+              CHIẾN LƯỢC VÙNG SÂN &amp;<br />CHỌN CÚ ĐÁNH THÔNG MINH
+            </h2>
+          </div>
+          <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[360px]">
+            Tương tác với sơ đồ 3 vùng chiến thuật và 4 tình huống thực tế trên sân để nắm vững tư duy ra quyết định chuẩn xác.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left 7 Cols: Interactive Tactical Court Zones (Baseline - Transition Zone - Kitchen) -->
+          <div class="lg:col-span-7 bg-white border border-gray-200/80 rounded-[12px] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+                SƠ ĐỒ 3 VÙNG CHIẾN THUẬT &amp; DI CHUYỂN ĐÁNH ĐÔI
+              </span>
+              <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-[12px]">
+                BUỔI 5 &amp; BUỔI 10
+              </span>
+            </div>
+
+            <!-- Interactive SVG Tactical Court -->
+            <div class="w-full overflow-hidden rounded-[12px] border border-gray-200 bg-[#0B4232] p-4 sm:p-6">
+              <svg viewBox="0 0 680 340" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ 3 vùng chiến thuật Pickleball">
+                <rect x="0" y="0" width="680" height="340" rx="10" fill="#0B4232" />
+
+                <!-- Left Side: Baseline Zone -->
+                <rect
+                  x="50" y="38" width="115" height="264"
+                  fill="#0F5943" stroke="#FFFFFF" stroke-width="2.5"
+                  class="cursor-pointer hover:opacity-85 transition-opacity"
+                  onclick="selectTacticalZone('baseline')"
+                />
+                <!-- Left Side: Transition Zone -->
+                <rect
+                  x="165" y="38" width="95" height="264"
+                  fill="#F59E0B" fill-opacity="0.28" stroke="#FBBF24" stroke-width="2.5"
+                  class="cursor-pointer hover:fill-opacity-45 transition-all"
+                  onclick="selectTacticalZone('transition')"
+                />
+                <!-- Left Side: Kitchen / NVZ -->
+                <rect
+                  x="260" y="38" width="80" height="264"
+                  fill="#C6EA54" fill-opacity="0.30" stroke="#C6EA54" stroke-width="2.5"
+                  class="cursor-pointer hover:fill-opacity-45 transition-all"
+                  onclick="selectTacticalZone('kitchen')"
+                />
+
+                <!-- Right Side: Kitchen / NVZ -->
+                <rect
+                  x="340" y="38" width="80" height="264"
+                  fill="#C6EA54" fill-opacity="0.30" stroke="#C6EA54" stroke-width="2.5"
+                  class="cursor-pointer hover:fill-opacity-45 transition-all"
+                  onclick="selectTacticalZone('kitchen')"
+                />
+                <!-- Right Side: Transition Zone -->
+                <rect
+                  x="420" y="38" width="95" height="264"
+                  fill="#F59E0B" fill-opacity="0.28" stroke="#FBBF24" stroke-width="2.5"
+                  class="cursor-pointer hover:fill-opacity-45 transition-all"
+                  onclick="selectTacticalZone('transition')"
+                />
+                <!-- Right Side: Baseline Zone -->
+                <rect
+                  x="515" y="38" width="115" height="264"
+                  fill="#0F5943" stroke="#FFFFFF" stroke-width="2.5"
+                  class="cursor-pointer hover:opacity-85 transition-opacity"
+                  onclick="selectTacticalZone('baseline')"
+                />
+
+                <!-- Centerline -->
+                <line x1="50" y1="170" x2="260" y2="170" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.55" />
+                <line x1="420" y1="170" x2="630" y2="170" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.55" />
+
+                <!-- Net Line -->
+                <line x1="340" y1="22" x2="340" y2="318" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="6 4" />
+
+                <!-- Doubles Parallel Positioning Markers (Left Kitchen Line) -->
+                <circle cx="246" cy="112" r="11" fill="#C6EA54" stroke="#141918" stroke-width="2" />
+                <text x="246" y="116" text-anchor="middle" fill="#141918" font-size="10" font-weight="800" font-family="Inter, sans-serif">P1</text>
+                <circle cx="246" cy="228" r="11" fill="#C6EA54" stroke="#141918" stroke-width="2" />
+                <text x="246" y="232" text-anchor="middle" fill="#141918" font-size="10" font-weight="800" font-family="Inter, sans-serif">P2</text>
+                <line x1="246" y1="125" x2="246" y2="215" stroke="#C6EA54" stroke-width="2" stroke-dasharray="4 3" />
+
+                <!-- Labels -->
+                <text x="340" y="16" text-anchor="middle" fill="#C6EA54" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">
+                  LƯỚI (NET) • ĐỘI HÌNH SONG SONG CÁCH NHAU 1,5 – 2 M
+                </text>
+
+                <text x="107" y="166" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">CUỐI SÂN</text>
+                <text x="107" y="182" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-size="9.5" font-family="Inter, sans-serif">(Baseline)</text>
+
+                <text x="212" y="160" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">TRANSITION</text>
+                <text x="212" y="175" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">ZONE</text>
+                <text x="212" y="191" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.85" font-size="9" font-family="Inter, sans-serif">(Vùng chuyển đổi)</text>
+
+                <text x="300" y="166" text-anchor="middle" fill="#C6EA54" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">KITCHEN</text>
+                <text x="300" y="182" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="Inter, sans-serif">(7 ft / 2,13 m)</text>
+
+                <text x="380" y="166" text-anchor="middle" fill="#C6EA54" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">KITCHEN</text>
+                <text x="380" y="182" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="Inter, sans-serif">(7 ft / 2,13 m)</text>
+
+                <text x="467" y="160" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">TRANSITION</text>
+                <text x="467" y="175" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">ZONE</text>
+                <text x="467" y="191" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.85" font-size="9" font-family="Inter, sans-serif">(Vùng chuyển đổi)</text>
+
+                <text x="572" y="166" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">CUỐI SÂN</text>
+                <text x="572" y="182" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-size="9.5" font-family="Inter, sans-serif">(Baseline)</text>
+              </svg>
+            </div>
+
+            <!-- Tactical Zone Selector Pills -->
+            <div class="mt-5">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <button type="button" onclick="selectTacticalZone('transition')" id="tzone-btn-transition" class="tzone-pill bg-brand-green text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
+                  1. Vùng Chuyển Đổi (Transition Zone)
+                </button>
+                <button type="button" onclick="selectTacticalZone('kitchen')" id="tzone-btn-kitchen" class="tzone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
+                  2. Kitchen &amp; Đội Hình Song Song
+                </button>
+                <button type="button" onclick="selectTacticalZone('baseline')" id="tzone-btn-baseline" class="tzone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
+                  3. Cuối Sân (Third-Shot Drop / Drive)
+                </button>
+              </div>
+              <div id="tactical-zone-info" class="bg-brand-surface border-l-4 border-brand-green p-4 rounded-[12px] text-[13px] text-brand-dark leading-relaxed">
+                <strong>Vùng Chuyển Đổi (Transition Zone — Buổi 5 &amp; Buổi 6):</strong> Là khu vực giữa cuối sân và vạch kitchen — nơi bạn dễ bị tấn công nhất nếu bóng chưa đủ thấp. Nguyên tắc sống còn: <strong>Chia bước nhỏ (split step)</strong>, giữ trọng tâm thấp, đặt vợt sẵn sàng trước ngực và sử dụng cú <strong>Reset</strong> đưa bóng mềm về giữa sân để tiếp tục tiến lên kitchen an toàn.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Interactive Shot Selection Decision Matrix (Buổi 4 & Buổi 11) -->
+          <div class="lg:col-span-5 bg-white border border-gray-200/80 rounded-[12px] p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-green">
+                QUY TRÌNH SHOT SELECTION • BUỔI 11
+              </span>
+              <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px]">
+                4 TÌNH HUỐNG
+              </span>
+            </div>
+            <h3 class="font-display font-bold uppercase text-2xl text-brand-dark mb-2">
+              CHỌN CÚ ĐÁNH ĐÚNG LÚC
+            </h3>
+            <p class="text-brand-muted text-[12.5px] leading-relaxed mb-4">
+              Chọn một tình huống thực tế trên sân để xem cú đánh tối ưu và điểm rơi mục tiêu theo giáo trình Mr Lụm:
+            </p>
+
+            <!-- 4 Scenario Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+              <button type="button" onclick="selectScenario(0)" id="scen-btn-0" class="scen-pill text-left p-3 rounded-[12px] border border-brand-green bg-brand-green text-white transition-all">
+                <span class="block text-[9.5px] uppercase tracking-wider text-brand-lime font-bold">TÌNH HUỐNG 01</span>
+                <span class="block text-[12px] font-semibold mt-0.5">Bóng cao, đối thủ lùi sâu</span>
+              </button>
+              <button type="button" onclick="selectScenario(1)" id="scen-btn-1" class="scen-pill text-left p-3 rounded-[12px] border border-gray-200 bg-brand-surface text-brand-dark hover:border-brand-green transition-all">
+                <span class="block text-[9.5px] uppercase tracking-wider text-brand-green font-bold">TÌNH HUỐNG 02</span>
+                <span class="block text-[12px] font-semibold mt-0.5">Bóng thấp, đối thủ ở kitchen</span>
+              </button>
+              <button type="button" onclick="selectScenario(2)" id="scen-btn-2" class="scen-pill text-left p-3 rounded-[12px] border border-gray-200 bg-brand-surface text-brand-dark hover:border-brand-green transition-all">
+                <span class="block text-[9.5px] uppercase tracking-wider text-brand-green font-bold">TÌNH HUỐNG 03</span>
+                <span class="block text-[12px] font-semibold mt-0.5">Bị ép, bóng mạnh/khó</span>
+              </button>
+              <button type="button" onclick="selectScenario(3)" id="scen-btn-3" class="scen-pill text-left p-3 rounded-[12px] border border-gray-200 bg-brand-surface text-brand-dark hover:border-brand-green transition-all">
+                <span class="block text-[9.5px] uppercase tracking-wider text-brand-green font-bold">TÌNH HUỐNG 04</span>
+                <span class="block text-[12px] font-semibold mt-0.5">Có cơ hội kết thúc điểm</span>
+              </button>
+            </div>
+
+            <!-- Dynamic Recommendation Card -->
+            <div id="scenario-output" class="bg-brand-dark text-white rounded-[12px] p-5 space-y-3">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. LỘ TRÌNH PHÁT TRIỂN 4 CẤP ĐỘ (Đồng bộ với sơ đồ lộ trình website)
+    ====================================================================== -->
+    <section id="lo-trinh-cap-do" class="bg-brand-surface py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
+              HÀNH TRÌNH PHÁT TRIỂN DÀI HẠN
+            </p>
+            <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">
+              HỆ THỐNG LỘ TRÌNH 4 CẤP ĐỘ
+            </h2>
+          </div>
+          <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[360px]">
+            Chương trình Nâng Cao (3.0 – 4.0) là bước ngoặt giúp bạn làm chủ chiến thuật đánh đôi và tự tin bước vào các giải đấu phong trào.
+          </p>
+        </div>
+
+        <!-- 4-Tier Roadmap Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Tier 1: NEWBIE -->
+          <article class="bg-white text-brand-dark p-7 rounded-[12px] border border-gray-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 2.0 – 2.5
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold whitespace-nowrap">
+                  BƯỚC 01
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                NEWBIE
+              </h3>
+              <p class="text-brand-green text-xs font-semibold uppercase tracking-wider mb-4">
+                Xây nền tảng vững chắc
+              </p>
+              <ul class="space-y-2 text-brand-muted text-[12.5px] leading-relaxed">
+                <li>• Hiểu luật chơi &amp; cấu trúc sân</li>
+                <li>• Cầm vợt &amp; tư thế sẵn sàng chuẩn</li>
+                <li>• Forehand, Backhand, Serve, Return</li>
+                <li>• Làm quen Dink, Volley &amp; Kitchen</li>
+                <li>• Tự tin tham gia trận đấu thân thiện</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 flex items-center justify-between">
+              <a href="giao-trinh-newbie.html" class="text-[11px] font-bold uppercase tracking-wider text-brand-green hover:underline">
+                Xem giáo trình 10 buổi →
+              </a>
+            </div>
+          </article>
+
+          <!-- Tier 2: BEGINNER -->
+          <article class="bg-white text-brand-dark p-7 rounded-[12px] border border-gray-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 2.5 – 3.0
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold whitespace-nowrap">
+                  BƯỚC 02
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                BEGINNER
+              </h3>
+              <p class="text-brand-green text-xs font-semibold uppercase tracking-wider mb-4">
+                Củng cố &amp; ổn định kỹ năng
+              </p>
+              <ul class="space-y-2 text-brand-muted text-[12.5px] leading-relaxed">
+                <li>• Ổn định kỹ thuật các cú đánh</li>
+                <li>• Kiểm soát hướng &amp; lực bóng tốt hơn</li>
+                <li>• Di chuyển linh hoạt, đúng thời điểm</li>
+                <li>• Áp dụng chiến thuật đánh đôi cơ bản</li>
+                <li>• Giao tiếp &amp; phối hợp tốt với đồng đội</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+              Chơi tự tin hơn – Kiểm soát tốt hơn
+            </div>
+          </article>
+
+          <!-- Tier 3: ADVANCED (Highlighted Current Program) -->
+          <article class="bg-brand-green text-white p-7 rounded-[12px] flex flex-col justify-between ring-2 ring-brand-lime shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 3.0 – 4.0
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-brand-lime font-bold whitespace-nowrap">
+                  KHÓA HIỆN TẠI
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                ADVANCED
+              </h3>
+              <p class="text-brand-lime text-xs font-semibold uppercase tracking-wider mb-4">
+                Phát triển chiến thuật &amp; tư duy
+              </p>
+              <ul class="space-y-2 text-white/90 text-[12.5px] leading-relaxed">
+                <li>• Đa dạng kỹ thuật: Drive, Drop, Dink, Reset, Counter</li>
+                <li>• Di chuyển nâng cao &amp; chuyển trạng thái</li>
+                <li>• Đọc tình huống và ra quyết định nhanh</li>
+                <li>• Áp dụng chiến thuật theo điểm yếu đối thủ</li>
+                <li>• Tham gia các giải đấu phong trào</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 text-[11px] font-bold uppercase tracking-wider text-brand-lime">
+              Hoàn thành 12 buổi nâng cao
+            </div>
+          </article>
+
+          <!-- Tier 4: PRO -->
+          <article class="bg-brand-dark text-white p-7 rounded-[12px] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 4.0+
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-white/50 font-semibold whitespace-nowrap">
+                  BƯỚC 04
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                PRO
+              </h3>
+              <p class="text-brand-lime text-xs font-semibold uppercase tracking-wider mb-4">
+                Làm chủ cuộc chơi
+              </p>
+              <ul class="space-y-2 text-white/80 text-[12.5px] leading-relaxed">
+                <li>• Kỹ thuật toàn diện và hiệu suất cao</li>
+                <li>• Chiến thuật linh hoạt, thích ứng nhanh</li>
+                <li>• Tâm lý thi đấu vững vàng dưới áp lực</li>
+                <li>• Kiểm soát trận đấu và tạo lợi thế</li>
+                <li>• Tham gia giải đấu cấp cao &amp; lan tỏa cộng đồng</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] font-bold uppercase tracking-wider text-brand-lime">
+              Chơi đẳng cấp hơn – Truyền cảm hứng
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. BẢNG ĐÁNH GIÁ NĂNG LỰC NÂNG CAO (8 Tiêu Chí từ Buổi 1 & Buổi 12)
+    ====================================================================== -->
+    <section id="bang-danh-gia-nang-cao" class="bg-brand-dark text-white py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase mb-2.5">
+              KIỂM TRA ĐẦU VÀO &amp; TỐT NGHIỆP • LEVEL 3.0 – 4.0
+            </p>
+            <h2 class="font-display font-bold uppercase text-[36px] sm:text-[44px] leading-[1.05] tracking-tight">
+              BẢNG ĐÁNH GIÁ <span class="text-brand-limeBright">NÂNG CAO</span>
+            </h2>
+          </div>
+          <p class="text-[#9AA3A0] text-[13px] leading-[1.65] max-w-[410px]">
+            Tự đánh giá năng lực của bạn trên 8 hạng mục cốt lõi của chương trình Nâng Cao 12 buổi để nhận lộ trình luyện tập cá nhân hóa từ Mr Lụm.
+          </p>
+        </div>
+
+        <!-- Live Score Summary Bar -->
+        <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-6 sm:p-7 mb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-4 flex items-center gap-5">
+            <div class="w-20 h-20 rounded-[12px] bg-brand-green border border-brand-lime/40 flex flex-col items-center justify-center shrink-0">
+              <span id="assessment-percent" class="font-display font-extrabold text-3xl text-brand-lime leading-none">75%</span>
+              <span class="text-[9px] uppercase tracking-wider text-white/75 mt-1">ĐIỂM SỐ</span>
+            </div>
+            <div>
+              <span id="assessment-badge" class="inline-block bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-[12px] mb-1.5">
+                ĐẠT CHUẨN 3.0 – 3.5
+              </span>
+              <h3 id="assessment-title" class="font-display font-bold uppercase text-2xl text-white leading-tight">
+                ĐẠT YÊU CẦU NÂNG CAO
+              </h3>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <p id="assessment-desc" class="text-[#B5BEBB] text-[13px] leading-relaxed">
+              Bạn đã nắm vững nền tảng kỹ thuật và bắt đầu vận dụng tốt chiến thuật chuyển đổi, dink và vị trí đánh đôi. Tiếp tục rèn bản lĩnh thi đấu để chạm mốc 4.0+.
+            </p>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2.5">
+            <button
+              type="button"
+              onclick="resetAssessment(2)"
+              class="border border-white/20 hover:border-white/50 text-white text-[10px] font-semibold uppercase tracking-wider px-3.5 py-2.5 rounded-[12px] transition-colors"
+            >
+              ĐẦU KHÓA (3.0)
+            </button>
+            <button
+              type="button"
+              onclick="resetAssessment(3)"
+              class="bg-brand-green hover:bg-brand-greenDark text-brand-lime text-[10px] font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-[12px] transition-colors"
+            >
+              ĐẠT CHUẨN (3.5+)
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Interactive Rubric Rows -->
+        <div id="rubric-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- USA Pickleball Rulebook Official Note (Từ Trang 14 PDF) -->
+        <div class="mt-10 bg-[#1B2220] border border-brand-lime/30 rounded-[12px] p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-[740px]">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-[12px]">
+                USA PICKLEBALL RULEBOOK
+              </span>
+              <span class="text-brand-lime text-[10px] font-bold uppercase tracking-[0.12em]">
+                CẬP NHẬT LUẬT THI ĐẤU HIỆN HÀNH
+              </span>
+            </div>
+            <p class="text-[#C8D1CE] text-[13px] leading-relaxed">
+              Toàn bộ quy tắc kỹ thuật và tình huống thi đấu trong giáo trình được biên soạn theo luật chính thức của <strong class="text-white">USA Pickleball</strong> (cập nhật hằng năm; quy trình sửa đổi Rulebook 2027 đang được triển khai trong năm 2026). Học viên nên thường xuyên theo dõi cập nhật tại <span class="text-brand-lime font-semibold">usapickleball.org</span>.
+            </p>
+          </div>
+          <span class="font-display font-bold uppercase text-xl text-brand-lime shrink-0">
+            PICKLEBALL HÔM NAY TỐT HƠN HÔM QUA!
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. FULL-WIDTH LIME CTA BANNER (Đồng bộ trang chủ)
+    ====================================================================== -->
+    <section class="bg-brand-lime text-brand-dark py-14 sm:py-16">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display font-bold uppercase text-[32px] sm:text-[38px] leading-[1.06] tracking-tight mb-2">
+            SẴN SÀNG BỨT PHÁ TRÌNH ĐỘ<br />3.0 – 4.0 CÙNG MR LỤM?
+          </h2>
+          <p class="text-brand-dark/85 text-[13px] leading-[1.6] max-w-[500px]">
+            Đăng ký Buổi 01 — Đánh giá năng lực và sửa nền tảng để Mr Lụm phân tích kỹ thuật qua video và thiết kế lộ trình 12 buổi cá nhân hóa cho bạn.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openBookingModal('Khóa Nâng Cao 12 buổi (3.0 – 4.0)')"
+          class="bg-brand-dark hover:bg-brand-greenDark text-white font-bold text-[11px] tracking-wider uppercase px-6 py-4 rounded-[12px] inline-flex items-center gap-2 transition-colors shrink-0"
+        >
+          <span>ĐĂNG KÝ KHÓA NÂNG CAO NGAY</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       10. FOOTER (Đồng bộ 100% với trang chủ MR LỤM)
+  ====================================================================== -->
+  <footer id="lien-he" class="bg-brand-dark text-[#8E9895] pt-16 pb-8">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+      <!-- Top Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="md:col-span-6">
+          <a href="index.html#trang-chu" class="font-display font-extrabold text-[26px] text-white uppercase tracking-tight leading-none">
+            MR LỤM
+          </a>
+          <p class="text-[12.5px] leading-[1.65] max-w-[290px] mt-3.5 text-[#8E9895]">
+            Đào tạo Pickleball bài bản, có hệ thống.<br />
+            Nền tảng vững chắc cho mọi cấp độ người chơi.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-3">
+          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
+            ĐIỀU HƯỚNG
+          </h3>
+          <ul class="space-y-2.5 text-[12.5px]">
+            <li><a href="index.html#trang-chu" class="hover:text-white transition-colors">Trang chủ</a></li>
+            <li><a href="index.html#van-de" class="hover:text-white transition-colors">Vấn đề</a></li>
+            <li><a href="index.html#lo-trinh" class="hover:text-white transition-colors">Lộ trình đào tạo</a></li>
+            <li><a href="giao-trinh-newbie.html" class="hover:text-white transition-colors">Giáo trình Newbie</a></li>
+            <li><a href="giao-trinh-nang-cao.html" class="hover:text-white transition-colors">Giáo trình Nâng cao</a></li>
+            <li><a href="index.html#kien-thuc" class="hover:text-white transition-colors">Kiến thức</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Links -->
+        <div class="md:col-span-3">
+          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
+            LIÊN HỆ
+          </h3>
+          <ul class="space-y-2.5 text-[12.5px]">
+            <li>
+              <button type="button" onclick="openBookingModal()" class="hover:text-white transition-colors">
+                Đặt lịch tập
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openBookingModal('Tư vấn 1-1')" class="hover:text-white transition-colors">
+                Tư vấn 1-1
+              </button>
+            </li>
+            <li class="text-[#8E9895]">TP. Hồ Chí Minh</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Strip -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.08em] uppercase text-[#66706D]">
+        <p>© 2026 MR LỤM PICKLEBALL. ALL RIGHTS RESERVED.</p>
+        <p>HỌC ĐÚNG KỸ THUẬT. CHƠI TỰ TIN HƠN.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE BOOKING MODAL
+  ====================================================================== -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+  >
+    <div class="bg-white w-full max-w-md rounded-[12px] overflow-hidden shadow-2xl border border-gray-200">
+      <div class="bg-brand-dark text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase">
+            MR LỤM PICKLEBALL
+          </p>
+          <h3 id="booking-modal-title" class="font-display font-bold uppercase text-2xl tracking-tight">
+            ĐĂNG KÝ KHÓA NÂNG CAO
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          aria-label="Đóng"
+          class="text-white/70 hover:text-white p-1.5 text-lg leading-none"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label for="booking-name" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Họ và tên *
+          </label>
+          <input
+            id="booking-name"
+            type="text"
+            required
+            placeholder="Nhập họ tên của bạn"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px]"
+          />
+        </div>
+
+        <div>
+          <label for="booking-phone" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Số điện thoại / Zalo *
+          </label>
+          <input
+            id="booking-phone"
+            type="tel"
+            required
+            placeholder="09xx xxx xxx"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px]"
+          />
+        </div>
+
+        <div>
+          <label for="booking-goal" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Chương trình quan tâm
+          </label>
+          <select
+            id="booking-goal"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px] bg-white"
+          >
+            <option value="Khóa Nâng Cao 12 buổi (3.0 – 4.0)">Giáo trình Nâng Cao 12 buổi (3.0 – 4.0)</option>
+            <option value="Buổi 1: Đánh giá năng lực & sửa nền tảng">Buổi 01: Đánh giá năng lực &amp; phân tích video</option>
+            <option value="Luyện chiến thuật Đánh Đôi & Shot Selection">Chuyên đề Chiến thuật Đánh Đôi &amp; Shot Selection</option>
+            <option value="Khóa Newbie 10 buổi (2.0 – 2.5)">Giáo trình Newbie 10 buổi (2.0 – 2.5)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="booking-format" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Hình thức đào tạo
+          </label>
+          <select
+            id="booking-format"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px] bg-white"
+          >
+            <option value="1 kèm 1">Đào tạo cá nhân (1 kèm 1)</option>
+            <option value="Nhóm nhỏ (2–4 người)">Đào tạo nhóm nhỏ / Cặp đánh đôi (2–4 người)</option>
+          </select>
+        </div>
+
+        <div id="booking-feedback" class="hidden bg-brand-sage border-l-4 border-brand-green p-3.5 text-xs text-brand-dark leading-relaxed rounded-[12px]"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="closeBookingModal()"
+            class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-gray-500 hover:text-brand-dark"
+          >
+            Đóng
+          </button>
+          <button
+            type="submit"
+            class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-[12px] transition-colors"
+          >
+            XÁC NHẬN ĐĂNG KÝ →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: FULL 12-SESSION ADVANCED SYLLABUS, TACTICAL BOARD & RUBRIC
+  ====================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DỮ LIỆU ĐẦY ĐỦ 12 BUỔI GIÁO TRÌNH NÂNG CAO (Từ PDF Giáo trình nâng cao)
+    // -----------------------------------------------------------------------
+    const advancedSessionsData = [
+      {
+        num: '01',
+        shortTitle: 'Đánh giá & Sửa nền tảng',
+        title: 'ĐÁNH GIÁ NĂNG LỰC VÀ SỬA NỀN TẢNG',
+        subtitle: 'HIỂU MÌNH – SỬA ĐÚNG – XÂY NỀN CHẮC HƠN ĐỂ BỨT PHÁ',
+        outcomeSummary: 'Test năng lực thực tế, phân tích video và sửa lỗi nền tảng để lập kế hoạch cá nhân.',
+        quote: '“Biết mình đang ở đâu, là bước đầu tiên để đi xa hơn.” — Mr Lụm',
+        objectives: [
+          'Đánh giá trình độ hiện tại của học viên qua các bài test thực tế trên sân.',
+          'Phân tích điểm mạnh, điểm cần cải thiện trong kỹ thuật và chiến thuật (kết hợp quay video).',
+          'Sửa các lỗi nền tảng thường gặp ở cấp độ nâng cao (cầm vợt, tư thế, di chuyển, đánh bóng).',
+          'Xây dựng kế hoạch luyện tập cá nhân hóa cho 11 buổi tiếp theo.'
+        ],
+        techniques: [
+          {
+            heading: 'Cấu trúc buổi đánh giá 120 phút tiêu chuẩn',
+            items: [
+              '15 phút: Khởi động, làm nóng khớp và cảm giác bóng trên sân.',
+              '20 phút: Kiểm tra kỹ thuật (Forehand, Backhand, Volley, Serve, Return, Dink, Drop).',
+              '20 phút: Phân tích điểm mạnh – điểm cần cải thiện qua quan sát trực tiếp và video.',
+              '30 phút: Sửa lỗi nền tảng (grip, trọng tâm, bước chân, điểm chạm bóng) + 20 phút tình huống + 15 phút tổng kết.'
+            ]
+          },
+          {
+            heading: '6 Hạng mục đánh giá toàn diện',
+            items: [
+              'Cầm vợt & Tư thế (thoải mái, linh hoạt) • Di chuyển (bước chân, thăng bằng, phản xạ).',
+              'Kỹ thuật đánh bóng (Forehand, Backhand, Volley, Dink, Drop) • Giao bóng & Trả giao (ổn định, hướng, lực).',
+              'Tư duy chọn vị trí (đọc tình huống) • Thái độ & Khả năng tiếp thu (tập trung, sẵn sàng cải thiện).'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Đánh giá kỹ thuật tổng hợp: Quan sát và kiểm tra từng cú đánh trong điều kiện ổn định.',
+          'Sửa tư thế và di chuyển: Tối ưu bước chân split step và giữ thăng bằng khi đổi hướng.',
+          'Sửa kỹ thuật đánh bóng: Chỉnh chi tiết mặt vợt và điểm tiếp xúc để tăng độ ổn định.',
+          'Thực hành tình huống đơn giản: Áp dụng kỹ thuật ngay sau khi chỉnh sửa.'
+        ],
+        tacticsAndTips: [
+          'Bài tập về nhà — Shadow swing (mô phỏng động tác): 3 set × 20 lần.',
+          'Bài tập về nhà — Tập di chuyển ngang và tiến/lùi mỗi ngày 10 phút.',
+          'Bài tập về nhà — Giao bóng vào ô mục tiêu 50 lần và ghi chú lại cảm nhận sau buổi học.',
+          '“Nền tảng vững vàng hôm nay, sẽ tạo nên phiên bản tốt hơn của bạn ngày mai.”'
+        ],
+        mistakes: [
+          'Cầm vợt chưa tối ưu, còn gồng cứng tay khi vào nhịp nhanh.',
+          'Di chuyển chậm, mất thăng bằng khi đổi hướng đột ngột.',
+          'Volley để vợt quá thấp/quá cao; Dink và Drop chưa đủ độ mềm; Thiếu kế hoạch chiến thuật trong điểm số.'
+        ],
+        kpis: [
+          'Biết rõ điểm mạnh – điểm cần cải thiện của bản thân.',
+          'Sửa được các lỗi nền tảng quan trọng ngay trong buổi học.',
+          'Có kế hoạch phát triển kỹ năng rõ ràng cho toàn khóa 12 buổi.'
+        ]
+      },
+      {
+        num: '02',
+        shortTitle: 'Advanced Drive',
+        title: 'ADVANCED DRIVE',
+        subtitle: 'KIỂM SOÁT TỐT HƠN – NHIỀU LỰA CHỌN HƠN – TẠO LỢI THẾ SỚM HƠN',
+        outcomeSummary: 'Làm chủ Topspin Drive, Flat Drive, Cross-court và Inside-out để mở góc gây áp lực.',
+        quote: '“Drive tốt không chỉ mạnh, mà còn đúng lúc, đúng chỗ và có mục đích.” — Mr Lụm',
+        objectives: [
+          'Nâng cao kỹ thuật drive với độ xoáy, độ chính xác và khả năng kiểm soát vượt trội.',
+          'Biết cách điều chỉnh lực, hướng và độ cao bóng theo từng tình huống trận đấu.',
+          'Ứng dụng advanced drive vào chiến thuật: tấn công sớm, chuyển đổi và gây áp lực.',
+          'Tăng khả năng đọc khoảng trống và lựa chọn hướng đánh tối ưu.'
+        ],
+        techniques: [
+          {
+            heading: '4 Biến thể Advanced Drive cần nắm',
+            items: [
+              '1. Topspin Drive (Tạo xoáy): Vuốt từ thấp lên cao tạo xoáy nhiều giúp bóng cắm nhanh xuống chân đối thủ.',
+              '2. Flat Drive (Tốc độ cao): Đường vung gọn, ít xoáy, bóng đi nhanh gây áp lực trực diện.',
+              '3. Drive chéo sân (Cross-court): Mở góc rộng, kéo giãn đội hình đối phương.',
+              '4. Drive dọc biên (Inside-out): Tấn công vào khoảng trống biên để kết thúc điểm số.'
+            ]
+          },
+          {
+            heading: '6 Điểm kỹ thuật then chốt',
+            items: [
+              'Grip chắc, tư thế thấp sẵn sàng chuyển trọng lượng từ chân sau ra chân trước và xoay hông.',
+              'Tiếp xúc bóng phía trước thân đúng tầm; điều chỉnh góc mặt vợt theo mục tiêu topspin/flat.',
+              'Quan sát vị trí đối thủ trước khi đánh và giữ thăng bằng hồi vị ngay sau cú đánh.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Drive mục tiêu: Đánh drive vào các ô mục tiêu đặt ở cuối sân (3 set × 10 lần).',
+          'Drive chéo sân: Thực hiện drive chéo sân liên tục, tập kiểm soát hướng và độ sâu (3 set × 10 lần).',
+          'Drive dọc biên: Tập drive dọc biên hai bên trái/phải chính xác (3 set × 10 lần).',
+          'Drive trong tình huống thực tế: Đưa drive vào rally ngắn và điểm số thực tế (3 set × 10 lần).'
+        ],
+        tacticsAndTips: [
+          'Tấn công sớm: Dùng drive chủ động ép đối thủ ngay từ những cú đánh đầu rally.',
+          'Kết hợp hướng đánh: Luân phiên drive thẳng – chéo – dọc biên để tạo bất ngờ.',
+          'Khai thác điểm yếu: Nhắm vào backhand hoặc khoảng trống giữa hai người chơi.',
+          'Sau cú drive, sẵn sàng tiến lên lưới hoặc vào trạng thái thủ phản xạ.'
+        ],
+        mistakes: [
+          'Đánh quá mạnh dẫn đến mất kiểm soát hoặc không xoay hông mà chỉ dùng lực cánh tay.',
+          'Mặt vợt mở hoặc đóng quá nhiều khiến bóng bay ra ngoài hoặc rúc lưới.',
+          'Đánh vào giữa sân không tạo góc và quên quan sát vị trí đối thủ sau khi đánh.'
+        ],
+        kpis: [
+          'Thực hiện thuần thục cả 4 kiểu drive nâng cao (Topspin, Flat, Cross-court, Inside-out).',
+          'Kiểm soát tốt lực, hướng và độ xoáy trong bài tập mục tiêu.',
+          'Tự tin tạo góc và gây áp lực lên đối thủ trong tình huống thực chiến.'
+        ]
+      },
+      {
+        num: '03',
+        shortTitle: 'Third-Shot Drop',
+        title: 'THIRD-SHOT DROP',
+        subtitle: 'KIỂM SOÁT TRẬN ĐẤU – TẠO LỢI THẾ VÀO KITCHEN',
+        outcomeSummary: 'Đánh Third-Shot Drop mềm từ cuối sân và di chuyển đồng bộ vào chiếm lĩnh Kitchen.',
+        quote: '“Drop tốt không chỉ là một cú đánh, mà là một chiến thuật.” — Mr Lụm',
+        objectives: [
+          'Hiểu rõ vai trò then chốt của third-shot drop trong việc vô hiệu hóa lợi thế lưới của đối phương.',
+          'Nắm vững kỹ thuật đánh drop mềm, có điểm rơi chuẩn từ cuối sân.',
+          'Tập di chuyển và định vị để tiến vào kitchen an toàn ngay sau khi đánh drop.',
+          'Phối hợp nhịp nhàng với đồng đội trong các tình huống đánh đôi.'
+        ],
+        techniques: [
+          {
+            heading: '4 Bước kỹ thuật đánh Third-Shot Drop',
+            items: [
+              '1. Tư thế chuẩn bị: Chân rộng bằng vai, trọng tâm thấp, mắt nhìn bóng, paddle sẵn sàng.',
+              '2. Backswing ngắn: Động tác đưa vợt ra sau ngắn gọn, giữ cổ tay ổn định, phát lực từ chân và hông.',
+              '3. Tiếp xúc bóng: Đánh nhẹ có kiểm soát, mặt vợt hơi mở, chạm bóng phía trước cơ thể.',
+              '4. Follow through: Vợt hướng về mục tiêu, giữ thăng bằng và tiếp tục di chuyển tiến lên.'
+            ]
+          },
+          {
+            heading: '3 Dạng Drop phổ biến & Tình huống áp dụng',
+            items: [
+              'Forehand Drop (dễ kiểm soát khi thuận tay) • Backhand Drop (giữ mặt vợt ổn định) • Cross-court Drop (tạo góc khó, nhiều khoảng cách an toàn để vào kitchen).',
+              'Đối thủ ở gần baseline → Đánh drop sâu và chậm vào góc sân; Đối thủ di chuyển chậm → Đánh drop vào chân.',
+              'Phối hợp đôi: Một người đánh drop, người còn lại quan sát quỹ đạo bóng để cùng tiến lên kitchen.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Drop vào mục tiêu: Đặt 5–10 ô mục tiêu trong vùng kitchen, tập đánh drop chính xác (3 set × 10 lần).',
+          'Kết hợp di chuyển: Đánh drop từ baseline + tiến lên kitchen liên tục 10–15 phút (3 set × 10 lần).',
+          'Thi đấu tình huống: Chơi điểm với bạn tập, bắt buộc dùng drop ở cú thứ 3 (5 set × 5 điểm).'
+        ],
+        tacticsAndTips: [
+          'Đỉnh quỹ đạo bóng (apex) nên nằm ở phía bên sân của bạn để bóng rơi cắm xuống kitchen đối thủ.',
+          'Không cần đánh drop ghi điểm ngay — mục tiêu số 1 là đưa bóng thấp dưới mép lưới.',
+          '“Kiểm soát bằng sự kiên nhẫn, chiến thắng bằng sự chính xác.”'
+        ],
+        mistakes: [
+          'Đánh quá mạnh → Khắc phục bằng cách dùng lực tay vừa phải, tập trung cảm giác bóng.',
+          'Đánh quá cao → Khắc phục bằng cách kiểm soát độ mở mặt vợt, đưa bóng thấp qua lưới.',
+          'Di chuyển chậm, đứng lại cuối sân sau khi đánh → Tập thói quen tiến lên ngay khi bóng rời vợt tốt.'
+        ],
+        kpis: [
+          'Đưa bóng third-shot drop rơi gọn vào vùng kitchen với quỹ đạo thấp an toàn.',
+          'Tạo thành phản xạ di chuyển lên kitchen cùng đồng đội sau cú drop đạt chuẩn.',
+          'Giảm thiểu tối đa lỗi đánh drop quá cao để đối thủ smash.'
+        ]
+      },
+      {
+        num: '04',
+        shortTitle: 'Drive vs Drop',
+        title: 'DRIVE vs DROP',
+        subtitle: 'BIẾT KHI NÀO TẤN CÔNG – BIẾT KHI NÀO KIỂM SOÁT',
+        outcomeSummary: 'Phân biệt chính xác thời điểm tấn công (Drive) và kiểm soát (Drop) theo vị trí đối thủ.',
+        quote: '“Không phải cứ đánh mạnh là tốt, mà biết chọn cú đánh phù hợp mới tạo ra khác biệt.” — Mr Lụm',
+        objectives: [
+          'Hiểu rõ sự khác biệt về mục đích, lực đánh, độ cao và lợi ích giữa Drive và Drop.',
+          'Biết cách phân tích vị trí đối thủ và độ cao bóng để chọn cú đánh phù hợp.',
+          'Chuyển đổi linh hoạt giữa trạng thái tấn công và kiểm soát nhịp độ.',
+          'Hoàn thành thử thách chuỗi 10 quả kết hợp Drive – Drop với độ chính xác ≥ 80%.'
+        ],
+        techniques: [
+          {
+            heading: 'Bảng so sánh chiến thuật Drive vs Drop',
+            items: [
+              'DRIVE (Tấn công): Lực mạnh – trung bình | Bóng thấp, đi nhanh | Dùng khi đối thủ ở xa vạch kitchen hoặc bóng cao trên thắt lưng để gây áp lực.',
+              'DROP (Kiểm soát): Lực nhẹ – vừa | Bóng bay bổng nhẹ và rơi mềm vào kitchen | Dùng khi đứng xa kitchen, đối thủ đã chiếm lưới và muốn tiến lên an toàn.'
+            ]
+          },
+          {
+            heading: 'Quy tắc nhận diện thời điểm vàng',
+            items: [
+              'Nên DRIVE khi: Bóng cao trên thắt lưng; Đối thủ đứng xa kitchen; Có khoảng trống tấn công; Bóng bật yếu từ đối thủ.',
+              'Nên DROP khi: Đứng xa vạch kitchen; Đối thủ đã đứng vững sát kitchen; Bóng ở tầm thấp/vừa cần giảm nhịp tiến lên.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Drive theo mục tiêu: Đánh drive vào ô mục tiêu kiểm soát lực và hướng (3 set × 10 lần).',
+          'Drop vào kitchen: Đánh drop rơi gọn vào vùng kitchen rèn cảm giác lực (3 set × 10 lần).',
+          'Drive – Drop liên tục: Thực hiện 1 quả drive rồi 1 quả drop chuyển đổi nhịp độ (3 set × 10 lần).',
+          'Tình huống thực tế: HLV đưa bóng ngẫu nhiên, học viên tự quyết định Drive hoặc Drop (3 set × 10 lần).'
+        ],
+        tacticsAndTips: [
+          'Quy trình 4 bước: Quan sát trước → Chọn cú đánh phù hợp → Kiểm soát lực & kỹ thuật → Sẵn sàng lên lưới.',
+          'Combo kinh điển: Cú thứ 3 Drive mạnh ép đối thủ đỡ bóng ngắn → Cú thứ 5 Drop mềm vào kitchen rồi tiến lên.'
+        ],
+        mistakes: [
+          'Cố tình Drive khi bóng thấp và đối thủ đã đứng sẵn ở kitchen (rất dễ bị counter).',
+          'Đánh Drop quá mạnh hoặc thiếu độ xoáy khiến bóng bay cao vào tầm smash.',
+          'Không quan sát vị trí đối thủ trước khi vung vợt, mất thăng bằng sau cú đánh.'
+        ],
+        kpis: [
+          'Thử thách cuối buổi: Thực hiện chuỗi 10 quả (5 Drive + 5 Drop liên tục) đạt tối thiểu 8/10 quả.',
+          'Ra quyết định chọn Drive hay Drop chính xác trong bài tập bóng ngẫu nhiên.',
+          'Giữ vững thăng bằng và chủ động chuyển lên lưới sau cú đánh.'
+        ]
+      },
+      {
+        num: '05',
+        shortTitle: 'Transition Zone',
+        title: 'TRANSITION ZONE (VÙNG CHUYỂN ĐỔI)',
+        subtitle: 'LÀM CHỦ GIAI ĐOẠN CHUYỂN ĐỔI – TIẾN LÊN KITCHEN AN TOÀN, HIỆU QUẢ',
+        outcomeSummary: 'Chia bước (split step), giữ vợt trước ngực và vượt qua vùng chuyển đổi an toàn.',
+        quote: '“Di chuyển tốt ở vùng chuyển đổi là chìa khóa để bạn làm chủ trận đấu.” — Mr Lụm',
+        objectives: [
+          'Hiểu rõ đặc điểm nguy hiểm và vai trò của vùng chuyển đổi (Transition Zone) giữa baseline và kitchen.',
+          'Nắm vững 4 bước kỹ thuật di chuyển lên lưới an toàn, kiểm soát thăng bằng.',
+          'Biết cách xử lý bóng ngắn, bóng sâu, bóng ngang ngay trong lúc đang tiến lên.',
+          'Xây dựng sự tự tin khi chuyển trạng thái từ cuối sân lên chiếm lĩnh kitchen.'
+        ],
+        techniques: [
+          {
+            heading: '4 Bước kỹ thuật di chuyển qua Transition Zone',
+            items: [
+              '1. Chia bước (Split step): Giữ trọng tâm thấp, bước ngắn, nhanh và dừng nhún đúng lúc đối thủ chạm bóng.',
+              '2. Giữ vợt sẵn sàng: Đưa vợt lên trước ngực, mặt vợt hướng về phía trước để bảo vệ thân người.',
+              '3. Quan sát bóng và đối thủ: Đọc tình huống liên tục, điều chỉnh tốc độ tiến lên phù hợp chất lượng bóng.',
+              '4. Vào vị trí kitchen: Dừng lại cân bằng sát vạch NVZ, sẵn sàng cho các cú dink và phản xạ nhanh.'
+            ]
+          },
+          {
+            heading: 'Nguyên tắc an toàn trong vùng chuyển đổi',
+            items: [
+              'Chỉ tiến lên khi cú đánh của bạn buộc đối thủ phải đánh bóng từ dưới thấp lên.',
+              'Nếu đối thủ chuẩn bị đánh bóng cao tấn công, lập tức dừng split step thủ thế thay vì chạy lao tới.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Di chuyển không bóng: Tập chia bước, giữ thăng bằng từ cuối sân lên kitchen (3 set × 10 lần).',
+          'Drop và tiến lên: Đánh third-shot drop và di chuyển lên kitchen theo quỹ đạo bóng (3 set × 10 lần).',
+          'Xử lý bóng ở vùng chuyển đổi: Đỡ các tình huống bóng ngắn, sâu, ngang ở giữa sân (3 set × 10 lần).',
+          'Tình huống thực tế: Chơi point ngắn có yếu tố di chuyển chuyển đổi (3 set × 10 lần).'
+        ],
+        tacticsAndTips: [
+          'Mẹo Mr Lụm: Luôn chia bước nhỏ, hạ thấp trọng tâm và không bao giờ hạ vợt dưới thắt lưng khi tiến lên.',
+          'Thử thách sau buổi học: Thực hiện chuỗi 10 lần Drop → Di chuyển lên kitchen → Vào vị trí sẵn sàng, tự quay video kiểm tra thăng bằng.'
+        ],
+        mistakes: [
+          'Chạy thẳng một mạch không chia bước (split step) khiến bị đánh bóng vào chân lúc đang chạy.',
+          'Hạ vợt quá thấp hoặc để vợt sau người khi di chuyển.',
+          'Dừng lại lưng chừng ở giữa sân không tiến sát lên kitchen hoặc mất thăng bằng khi đổi hướng.'
+        ],
+        kpis: [
+          'Hoàn thành chuỗi 10 lần Drop → Transition → Vào vị trí kitchen giữ thăng bằng chuẩn.',
+          'Luôn giữ vợt trước ngực và thực hiện split step đúng nhịp chạm bóng của đối thủ.',
+          'Xử lý ổn định các pha bóng khó ngay trong vùng chuyển đổi.'
+        ]
+      },
+      {
+        num: '06',
+        shortTitle: 'Reset phòng thủ chủ động',
+        title: 'RESET (PHÒNG THỦ CHỦ ĐỘNG)',
+        subtitle: 'GIỮ BÓNG TRONG CUỘC CHƠI – TẠO LẠI THẾ CHỦ ĐỘNG',
+        outcomeSummary: 'Hấp thụ lực tấn công của đối thủ, đưa bóng mềm vào giữa sân để tái lập thế cân bằng.',
+        quote: '“Reset không phải là đánh trả, mà là tạo cơ hội để quay lại thế chủ động.” — Mr Lụm',
+        objectives: [
+          'Hiểu đúng bản chất cú Reset: phòng thủ chủ động để triệt tiêu lợi thế tấn công của đối thủ.',
+          'Thực hiện đúng 4 bước kỹ thuật Reset với cổ tay vững và mặt vợt hơi mở.',
+          'Giảm tỷ lệ bị dứt điểm khi đối thủ smash hoặc drive mạnh.',
+          'Đưa bóng an toàn vào vùng giữa sân/kitchen để kéo trận đấu về thế giằng co.'
+        ],
+        techniques: [
+          {
+            heading: 'Thời điểm nên Reset & 4 Bước thực hiện',
+            items: [
+              'Thời điểm vàng: Khi đối thủ đánh bóng mạnh tấn công; khi bóng cao hơn thắt lưng của đối thủ; khi bạn chưa có cơ hội phản công.',
+              '1. Chuẩn bị: Hạ thấp trọng tâm, mắt khóa chặt bóng, giữ vợt trước mặt sẵn sàng đón lực.',
+              '2. Tiếp xúc bóng: Đưa vợt ra trước, mặt vợt hơi mở, giữ cổ tay vững và không vung tay quá mạnh.',
+              '3. Thực hiện & Kết thúc: Hấp thụ lực bóng, đưa bóng rơi mềm qua lưới vào vùng giữa sân, lập tức hồi vị.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Reset từ bóng cao: HLV đánh bóng cao tấn công, học viên reset mềm vào giữa sân (3 set × 10 lần).',
+          'Reset chéo sân: Thực hiện reset chéo sân đúng hướng và độ sâu an toàn (3 set × 10 lần).',
+          'Reset vào mục tiêu: Đưa bóng rơi chính xác vào ô mục tiêu ở vùng giữa sân (3 set × 10 lần).',
+          'Reset trong tình huống thực tế: Chống đỡ chuỗi tấn công liên tục kết hợp giữ vị trí (3 set × 10 lần).'
+        ],
+        tacticsAndTips: [
+          'Mẹo Mr Lụm: Quan sát sớm hướng vung vợt của đối thủ; giữ cổ tay vững và “mềm hóa” bàn tay cầm vợt để giảm độ nảy của bóng.',
+          'Thử thách sau buổi học: Thực hiện chuỗi 10 cú reset liên tiếp qua lưới với tỷ lệ bóng hỏng dưới 20%.'
+        ],
+        mistakes: [
+          'Đánh trả quá mạnh theo tâm lý ăn thua khiến bóng bay ra ngoài.',
+          'Đóng mặt vợt quá nhiều làm bóng đi thấp rúc lưới, hoặc đứng thẳng lưng thiếu hạ trọng tâm.',
+          'Sau khi reset xong đứng yên thay vì nhanh chóng vào vị trí sẵn sàng.'
+        ],
+        kpis: [
+          'Thực hiện chuỗi 10 cú reset liên tiếp vào vùng an toàn với tỷ lệ lỗi < 20%.',
+          'Giữ tâm lý bình tĩnh, không vung tay lớn khi bị đối thủ ép bóng tốc độ cao.',
+          'Di chuyển hồi vị ngay lập tức sau mỗi cú reset.'
+        ]
+      },
+      {
+        num: '07',
+        shortTitle: 'Dink chiến thuật',
+        title: 'DINK CHIẾN THUẬT',
+        subtitle: 'KIỂM SOÁT – TẠO ÁP LỰC – MỞ CƠ HỘI KẾT THÚC ĐIỂM',
+        outcomeSummary: 'Điều khiển nhịp độ tại Kitchen bằng dink chéo, dink thẳng, đổi hướng và phá nhịp.',
+        quote: '“Dink là nghệ thuật của sự kiên nhẫn. Ai kiểm soát được dink, người đó kiểm soát được trận đấu.” — Mr Lụm',
+        objectives: [
+          'Nâng cấp cú Dink từ “giữ bóng qua lưới” thành công cụ điều khiển và kéo giãn đối thủ.',
+          'Nắm vững kỹ thuật Dink với Continental Grip, cổ tay chắc nhưng mềm.',
+          'Vận dụng 6 chiến thuật Dink: chéo sân mở góc, thẳng giữ trung lộ, sâu sát biên, đổi cao – thấp phá nhịp.',
+          'Rèn sự kiên nhẫn chờ đúng bóng bổng mới tung đòn tấn công.'
+        ],
+        techniques: [
+          {
+            heading: '4 Bước kỹ thuật Dink chuẩn xác',
+            items: [
+              '1. Tư thế chuẩn bị: Đứng thấp sát vạch kitchen, trọng tâm ổn định, vợt đặt trước mặt.',
+              '2. Cách cầm vợt: Cầm Continental Grip thoải mái, cổ tay chắc nhưng mềm, mặt vợt ổn định.',
+              '3. Thực hiện dink: Chuyển động ngắn gọn từ vai/cánh tay, dùng lực nhẹ đưa bóng qua lưới sát mép.',
+              '4. Kết thúc động tác: Giữ thăng bằng, vợt hướng về mục tiêu, giữ bóng rơi gọn trong vùng kitchen.'
+            ]
+          },
+          {
+            heading: '6 Đòn chiến thuật Dink trên lưới',
+            items: [
+              'Dink chéo sân để mở góc rộng • Dink thẳng để khóa đối thủ ở giữa sân.',
+              'Dink sâu gần đường biên kitchen để tạo áp lực khiến đối thủ phải đánh với.',
+              'Kết hợp dink cao – thấp (xoáy/trôi) để phá nhịp, quan sát phản ứng đối thủ chờ cơ hội dứt điểm.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Dink qua lưới ổn định: Dink liên tục kiểm soát độ cao và độ sâu trong kitchen (3 set × 10 lần).',
+          'Dink chéo sân: Dink chéo sân liên tục với partner giữ bóng rơi trong kitchen (3 set × 10 lần).',
+          'Dink đổi hướng: Dink qua lại chủ động đổi hướng trái – phải rèn quan sát (3 set × 10 lần).',
+          'Dink chiến thuật: Phối hợp dink chéo, thẳng, cao – thấp tạo áp lực mở cơ hội tấn công (3 set × 10 lần).'
+        ],
+        tacticsAndTips: [
+          '3 Từ khóa ghi nhớ: Kiểm soát (công cụ điều khiển trận đấu) – Tạo áp lực (khiến đối thủ khó tấn công) – Kiên nhẫn (không vội dứt điểm khi bóng còn thấp).',
+          'Thử thách sau buổi học: 50 cú dink liên tục không lỗi, giữ bóng trong kitchen > 90%, đổi hướng ≥ 3 lần/rally.'
+        ],
+        mistakes: [
+          'Đánh dink quá mạnh làm bóng bay dài ra ngoài hoặc nảy cao thành mồi cho đối thủ.',
+          'Chỉ dink lặp lại một hướng duy nhất khiến đối thủ dễ dàng bắt bài.',
+          'Nâng bóng bằng cổ tay quá nhiều dẫn đến đánh vào lưới hoặc mất thăng bằng.'
+        ],
+        kpis: [
+          'Hoàn thành thử thách 50 cú dink liên tục với tỷ lệ rơi trong kitchen > 90%.',
+          'Chủ động thay đổi hướng dink ít nhất 3 lần trong mỗi pha rally.',
+          'Áp dụng thành công dink chiến thuật để tạo cơ hội tấn công trong set đấu tập.'
+        ]
+      },
+      {
+        num: '08',
+        shortTitle: 'Volley & Counter',
+        title: 'VOLLEY VÀ COUNTER',
+        subtitle: 'PHẢN XẠ NHANH – KIỂM SOÁT CHỦ ĐỘNG – BIẾN PHÒNG NGỰ THÀNH TẤN CÔNG',
+        outcomeSummary: 'Tăng tốc độ phản xạ trên lưới, thay đổi góc volley và phản công (Counter) bóng mạnh.',
+        quote: '“Phản xạ nhanh là lợi thế, nhưng kiểm soát tốt mới là đẳng cấp.” — Mr Lụm',
+        objectives: [
+          'Hiểu vai trò của Volley nâng cao và Counter trong các pha đôi công tốc độ cao trên lưới.',
+          'Phát triển phản xạ tay nhanh, rút ngắn biên độ vung vợt trước ngực.',
+          'Biết cách dùng lực bóng của đối thủ để Counter sâu, thấp và khó đoán.',
+          'Giữ vững vị trí sát vạch kitchen trong các tình huống bị tấn công trực diện.'
+        ],
+        techniques: [
+          {
+            heading: 'Kỹ thuật Volley nâng cao & Counter tốc độ cao',
+            items: [
+              'Tư thế sẵn sàng: Chân rộng bằng vai, gối khuỵu, vợt giơ cao trước ngực, bước nhỏ giữ thăng bằng.',
+              'Volley nâng cao: Xử lý bóng ở nhiều độ cao khác nhau, chủ động thay đổi góc mặt vợt để ép vào chân hoặc khoảng trống.',
+              'Kỹ thuật Counter: Giữ cổ tay cực kỳ chắc chắn, mượn lực từ cú đánh mạnh của đối thủ với động tác đẩy ngắn gọn, đưa bóng đi sâu và thấp.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Volley tại chỗ: Đôi công volley liên tục với HLV, tập kiểm soát độ cao và hướng bóng (3 set × 10 lần).',
+          'Volley di chuyển: Di chuyển ngang, tiến/lùi kết hợp volley giữ thăng bằng (3 set × 10 lần).',
+          'Counter từ cú đánh mạnh: HLV/đối tác đánh bóng mạnh vào người, thực hiện counter sâu (3 set × 10 lần).',
+          'Tình huống giả lập: Kết hợp volley và counter trong rally, biến hóa tốc độ và hướng (3 set × 10 lần).'
+        ],
+        tacticsAndTips: [
+          'Mẹo Mr Lụm: Đọc hướng bóng sớm từ tư thế vai và mặt vợt đối thủ; không vung tay lớn; bình tĩnh chọn lọc thời điểm phản công.',
+          'Thử thách sau buổi học: 50 cú volley liên tục không lỗi và Counter thành công ít nhất 7/10 cú đánh mạnh.'
+        ],
+        mistakes: [
+          'Vung tay quá lớn khi volley làm chậm nhịp hồi vị và dễ đánh bóng ra ngoài.',
+          'Mở mặt vợt quá nhiều khi gặp bóng tốc độ cao.',
+          'Counter quá mạnh một cách cảm tính thay vì ưu tiên kiểm soát hướng bóng thấp.'
+        ],
+        kpis: [
+          'Thực hiện 50 cú volley liên tục không lỗi trong bài tập nhịp nhanh.',
+          'Counter thành công tối thiểu 7/10 cú tấn công mạnh từ đối thủ.',
+          'Duy trì vị trí chuẩn sát vạch kitchen suốt 1 set đấu tập.'
+        ]
+      },
+      {
+        num: '09',
+        shortTitle: 'Serve + Return Strategy',
+        title: 'SERVE + RETURN STRATEGY',
+        subtitle: 'GIAO BÓNG CHỦ ĐỘNG – TRẢ GIAO HIỆU QUẢ – TẠO LỢI THẾ NGAY TỪ ĐẦU',
+        outcomeSummary: 'Biến hóa hướng, độ sâu giao bóng và trả giao sâu để chiếm ưu thế ngay 2 chạm đầu tiên.',
+        quote: '“Điểm số có thể bắt đầu từ cú giao bóng, nhưng chiến thắng đến từ chiến lược.” — Mr Lụm',
+        objectives: [
+          'Nâng tầm cú Serve từ “đưa bóng vào sân” thành vũ khí tạo thế chủ động ngay đầu điểm.',
+          'Xây dựng chiến thuật Return sâu, thấp để khóa chặt đối thủ ở cuối sân.',
+          'Biết cách đọc vị trí và thói quen của đối thủ để chọn điểm rơi giao/trả giao.',
+          'Kết hợp mượt mà chuỗi hành động: Giao bóng + chuẩn bị bóng 3 và Trả giao + lên lưới.'
+        ],
+        techniques: [
+          {
+            heading: 'Chiến thuật Giao bóng (Serve) vs Trả giao (Return)',
+            items: [
+              'SERVE (Chủ động kiểm soát): Giao dưới thắt lưng đúng luật; ưu tiên độ sâu về sát baseline; thay đổi hướng chéo/thẳng và nhắm vào điểm yếu (backhand/góc khó).',
+              'RETURN (An toàn & Hiệu quả): Tư thế thấp, tiếp xúc ổn định đưa bóng sâu về giữa sân hoặc chân đối thủ; tuyệt đối tránh trả bóng cao/ngắn; lập tức di chuyển lên kitchen sau khi đánh.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Giao bóng vào mục tiêu: Giao vào các ô mục tiêu cuối sân, thay đổi hướng và độ sâu (3 set × 10 lần).',
+          'Trả giao ổn định: Trả giao sâu về cuối sân, giữ quỹ đạo bóng thấp an toàn (3 set × 10 lần).',
+          'Giao bóng + lên lưới: Giao sâu và chuẩn bị phản xạ cho cú đánh thứ 3 (3 set × 10 lần).',
+          'Trả giao + transition: Trả giao sâu và di chuyển nhanh vào vùng chuyển đổi lên lưới (3 set × 10 lần).'
+        ],
+        tacticsAndTips: [
+          'Mẹo Mr Lụm: Nhắm sâu thay vì đánh quá mạnh (độ sâu quan trọng hơn lực); quan sát thói quen đứng của người nhận giao.',
+          'Thử thách sau buổi học: 30 cú giao bóng đạt tỷ lệ vào sân ≥ 90% với độ sâu tốt; giảm tỷ lệ trả giao quá cao xuống dưới 10%.'
+        ],
+        mistakes: [
+          'Giao bóng quá nhẹ, ngắn giữa ô giao bóng tạo điều kiện cho đối thủ trả giao tấn công.',
+          'Giao một kiểu lặp đi lặp lại dễ bị bắt bài hoặc giao lỗi ra ngoài/vào lưới.',
+          'Trả giao quá cao hoặc đứng yên ở cuối sân sau khi trả giao.'
+        ],
+        kpis: [
+          'Đạt tỷ lệ giao bóng vào sân có độ sâu tốt ≥ 90% (trên 30 lần thử).',
+          'Giảm tỷ lệ trả giao quá cao xuống dưới 10% (trên 30 lần thử).',
+          'Hình thành phản xạ di chuyển lên lưới ngay sau cú return tốt.'
+        ]
+      },
+      {
+        num: '10',
+        shortTitle: 'Doubles Positioning',
+        title: 'DOUBLES POSITIONING (VỊ TRÍ ĐÁNH ĐÔI)',
+        subtitle: 'ĐÚNG VỊ TRÍ – PHỐI HỢP TỐT – LÀM CHỦ TRẬN ĐẤU',
+        outcomeSummary: 'Vận hành 4 nguyên tắc vị trí đánh đôi: đứng song song, giữ kitchen, di chuyển đồng bộ, giao tiếp.',
+        quote: '“Đánh đôi không phải là hai người giỏi đánh đơn, mà là hai người hiểu nhau và đứng đúng chỗ.” — Mr Lụm',
+        objectives: [
+          'Nắm vững 4 nguyên tắc vàng về vị trí và cự ly trong thi đấu đánh đôi.',
+          'Biết cách di chuyển đồng bộ theo cặp để bịt kín khoảng trống giữa sân.',
+          'Vận hành đội hình chuẩn trong 4 tình huống: Giao bóng, Trả giao, Phòng thủ và Tấn công.',
+          'Rèn thói quen giao tiếp gọi bóng rõ ràng (“Của anh!”, “Để em!”) tránh chồng chéo.'
+        ],
+        techniques: [
+          {
+            heading: '4 Nguyên tắc vị trí trong đánh đôi',
+            items: [
+              '1. Đứng song song: Luôn đứng cùng ngang hàng, giữ khoảng cách 1,5 – 2 m để che phủ chiều ngang sân.',
+              '2. Giữ vị trí ở kitchen: Ưu tiên kiểm soát vạch kitchen, hạn chế đứng lùi sâu mất lợi thế.',
+              '3. Di chuyển cùng nhau: Khi một người dịch chuyển theo bóng, đồng đội dịch chuyển theo để không hở trung lộ.',
+              '4. Giao tiếp liên tục: Gọi bóng dứt khoát (“Của anh!”, “Để em!”), thống nhất người xử lý bóng giữa.'
+            ]
+          },
+          {
+            heading: '4 Tình huống vị trí thực tế',
+            items: [
+              'Giao bóng: Sau luật 2 nảy, cả hai cùng tiến lên chiếm lĩnh vị trí song song ở kitchen.',
+              'Trả giao: Người trả giao tiến lên ngang hàng với đồng đội đã đứng sẵn tại kitchen.',
+              'Phòng thủ & Tấn công: Khi thủ thì hạ thấp, che góc; khi công thì giữ áp lực ép đối thủ lùi sâu.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Giữ vị trí cơ bản: Đứng song song, di chuyển trái – phải đồng bộ cùng nhau (3 set × 10 phút).',
+          'Di chuyển phối hợp: Quan sát hướng bóng và giữ khoảng cách 1,5 – 2 m liên tục (3 set × 10 phút).',
+          'Tình huống phòng thủ: Chống đỡ bóng mạnh của đối thủ, che phủ góc sân kín kẽ (3 set × 10 phút).',
+          'Tình huống tấn công: Tạo áp lực dồn ép và phối hợp kết thúc điểm số (3 set × 10 phút).'
+        ],
+        tacticsAndTips: [
+          '“Vị trí tốt tạo ra những cú đánh dễ hơn, và một đội hiểu nhau sẽ luôn mạnh hơn một đội toàn ngôi sao.”',
+          'Thử thách sau buổi học: Chơi 3 trận đánh đôi tập trung giữ đội hình song song, quay video kiểm tra ít nhất 3 tình huống phối hợp tốt mỗi trận.'
+        ],
+        mistakes: [
+          'Đứng lệch hàng (một người trên lưới, một người cuối sân) tạo lỗ hổng chí mạng.',
+          'Cả hai cùng chạy về một phía theo bóng làm bỏ trống hoàn toàn nửa sân còn lại.',
+          'Không gọi bóng dẫn đến va chạm vợt hoặc cả hai cùng nhường bóng.'
+        ],
+        kpis: [
+          'Duy trì khoảng cách song song 1,5 – 2 m và di chuyển đồng bộ theo hướng bóng.',
+          'Giao tiếp gọi bóng rõ ràng trong mọi tình huống bóng giữa sân.',
+          'Giảm thiểu tối đa lỗi bỏ trống góc sân và trung lộ trong 3 trận thực chiến.'
+        ]
+      },
+      {
+        num: '11',
+        shortTitle: 'Shot Selection & Xây điểm',
+        title: 'SHOT SELECTION VÀ XÂY DỰNG ĐIỂM',
+        subtitle: 'CHỌN CÚ ĐÁNH ĐÚNG LÚC – KIỂM SOÁT NHỊP ĐỘ – TẠO LỢI THẾ – KẾT THÚC ĐIỂM SỐ',
+        outcomeSummary: 'Áp dụng quy trình 4 bước chọn cú đánh và chiến lược xây dựng điểm 4 giai đoạn.',
+        quote: '“Không phải cứ đánh mạnh mới tốt. Cú đánh đúng mới tạo ra điểm số.” — Mr Lụm',
+        objectives: [
+          'Loại bỏ thói quen đánh bóng theo cảm tính bằng quy trình Shot Selection 4 bước.',
+          'Nắm vững cấu trúc xây dựng điểm gồm 4 giai đoạn từ đầu điểm đến kết thúc điểm.',
+          'Biết cách đặt 5 câu hỏi tư duy chiến thuật trước khi chạm bóng.',
+          'Giảm ít nhất 30% lỗi tự đánh hỏng thông qua lựa chọn cú đánh an toàn và thông minh.'
+        ],
+        techniques: [
+          {
+            heading: 'Quy trình 4 bước chọn cú đánh (Shot Selection)',
+            items: [
+              '1. Đọc tình huống: Xác định vị trí bóng, quan sát đối thủ & đồng đội, đánh giá thời gian/áp lực.',
+              '2. Chọn mục tiêu: Nhắm vào chân, thân người, backhand hoặc khoảng trống — tránh thuận tay đối thủ.',
+              '3. Chọn loại cú đánh: Bóng cao → Drive/Volley; Cần lên lưới → Drop; Kiểm soát → Dink; Bị ép → Reset.',
+              '4. Thực hiện & Đánh giá: Đánh đúng kỹ thuật và chuẩn bị ngay cho cú tiếp theo.'
+            ]
+          },
+          {
+            heading: 'Chiến lược xây dựng điểm 4 giai đoạn',
+            items: [
+              'Giai đoạn 1 (Đầu điểm — Serve/Return): Đưa bóng an toàn tạo thế chủ động tiến vào kitchen.',
+              'Giai đoạn 2 (Kiểm soát — Trung lập): Giữ bóng thấp trong cuộc bằng Dink/Drop/Reset, kiên nhẫn chờ thời.',
+              'Giai đoạn 3 (Tạo áp lực — Tấn công): Nhắm điểm yếu bằng Drive, Volley, Dink tấn công kết hợp di chuyển.',
+              'Giai đoạn 4 (Kết thúc — Finish): Tận dụng bóng bổng để Smash hoặc Volley dứt điểm vào khoảng trống.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Chọn cú đánh theo tình huống: HLV đưa bóng đa dạng vị trí, học viên chọn cú đánh tối ưu (3 set × 10 quả).',
+          'Rally có mục tiêu: Đánh rally thay đổi cú đánh theo tín hiệu chiến thuật của HLV (3 set × 10 phút).',
+          'Xây dựng điểm từ giao bóng: Bắt đầu từ serve/return và vận hành đủ 4 giai đoạn điểm (3 set × 10 điểm).',
+          'Tình huống thi đấu: Thi đấu điểm ngắn chạm 7 tập trung vào Shot Selection (3 set × 7 điểm).'
+        ],
+        tacticsAndTips: [
+          'Luôn tư duy trước 1–2 cú đánh; ưu tiên an toàn khi đang ở thế thủ và chỉ dứt điểm khi có bóng cao thuận lợi.',
+          'Thử thách 1 tuần: Ghi chú lại 5 tình huống chọn cú đánh tốt và 5 tình huống chưa tốt sau 3 trận đấu để giảm ≥ 30% lỗi.'
+        ],
+        mistakes: [
+          'Chọn cú đánh theo cảm tính, cố dứt điểm khi bóng còn nằm dưới mép lưới.',
+          'Đánh bóng thẳng vào vùng thuận tay mạnh nhất của đối thủ.',
+          'Thiếu kiên nhẫn trong giai đoạn trung lập và không có kế hoạch cho cú đánh kế tiếp.'
+        ],
+        kpis: [
+          'Phân tích nhanh và chọn đúng loại cú đánh trong 4 kịch bản thực tế trên sân.',
+          'Vận hành mạch lạc chiến lược xây dựng điểm 4 giai đoạn.',
+          'Giảm tối thiểu 30% lỗi tự đánh hỏng trong các trận đấu thực tế.'
+        ]
+      },
+      {
+        num: '12',
+        shortTitle: 'Match Strategy & Graduation',
+        title: 'MATCH STRATEGY & GRADUATION',
+        subtitle: 'TƯ DUY THI ĐẤU – VẬN DỤNG TỔNG HỢP – SẴN SÀNG CHO NHỮNG TRẬN ĐẤU THỰC TẾ',
+        outcomeSummary: 'Tổng hợp chiến lược thi đấu Doubles, bản lĩnh tâm lý điểm quyết định và tốt nghiệp khóa học.',
+        quote: '“Học để chơi tốt hơn. Chơi để trở nên tốt hơn. Và luôn tận hưởng hành trình.” — Mr Lụm',
+        objectives: [
+          'Vận dụng tổng hợp toàn bộ kỹ thuật (Drive, Drop, Reset, Dink, Volley, Counter) vào trận đấu hoàn chỉnh.',
+          'Áp dụng 4 trụ cột chiến lược thi đấu Doubles và 4 sơ đồ chuyển đổi trạng thái.',
+          'Rèn bản lĩnh tâm lý khi bị dẫn điểm hoặc đứng trước điểm quyết định (match point).',
+          'Đánh giá tổng kết hành trình 12 buổi và định hướng thi đấu giải phong trào / lên cấp độ Pro (4.0+).'
+        ],
+        techniques: [
+          {
+            heading: '4 Trụ cột chiến lược thi đấu Doubles',
+            items: [
+              '1. Kiểm soát nhịp độ trận đấu: Biết khi nào tăng nhịp ép sân và khi nào giảm nhịp dink kiên nhẫn.',
+              '2. Khai thác điểm yếu đối thủ: Nhận diện nhanh backhand yếu, di chuyển chậm hoặc đứng lệch vị trí.',
+              '3. Giao tiếp & Phối hợp đồng đội: Thống nhất chiến thuật trước mỗi điểm và bọc lót cho nhau.',
+              '4. Xử lý tình huống đặc biệt: Giữ cái đầu lạnh ở điểm số quyết định, chọn giải pháp an toàn hiệu quả.'
+            ]
+          },
+          {
+            heading: '4 Sơ đồ chiến thuật & Quy trình Match Play',
+            items: [
+              'Sơ đồ: Phối hợp tấn công → Phòng thủ & Reset → Chuyển đổi trạng thái (Thủ → Kiểm soát → Công) → Đội hình song song.',
+              'Match Play: Warm-up & thống nhất chiến thuật → Thi đấu kịch bản (dẫn điểm/bị dẫn/điểm quyết định) → Thi đấu set hoàn chỉnh → HLV phản hồi.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Warm-up & Chiến thuật nhanh: Khởi động, thống nhất bài đánh và thi đấu ngắn 5–10 điểm.',
+          'Thi đấu theo tình huống: Xử lý áp lực ở các kịch bản dẫn điểm, bị dẫn điểm và điểm quyết định.',
+          'Thi đấu tự do (Full Set): Tự đọc trận đấu, điều chỉnh chiến thuật cùng đồng đội trong set hoàn chỉnh.',
+          'Nhận xét & Phản hồi tổng kết: Phân tích điểm mạnh, điểm cần hoàn thiện và mục tiêu tiếp theo cùng Mr Lụm.'
+        ],
+        tacticsAndTips: [
+          '5 Lời khuyên vàng từ Mr Lụm: Giữ tư duy đơn giản (hiệu quả hơn đánh đẹp) • Tập trung vào điều kiểm soát được (kỹ thuật, vị trí, thái độ, giao tiếp) • Chơi vì niềm vui • Xem lại video trận đấu • Đặt mục tiêu giải đấu tiếp theo.'
+        ],
+        mistakes: [
+          'Tâm lý nóng vội khi bị dẫn điểm dẫn đến đánh hỏng liên tiếp.',
+          'Quên thống nhất chiến thuật giao/trả giao với đồng đội trước khi bắt đầu điểm.',
+          'Bỏ qua bước chuyển đổi trạng thái trung lập mà vội vàng tấn công ngay từ cuối sân.'
+        ],
+        kpis: [
+          'Tự tin điều chỉnh chiến thuật và phối hợp ăn ý cùng đồng đội trong trận đấu thực tế.',
+          'Giữ vững tâm lý và kỷ luật vị trí trong các tình huống điểm số căng thẳng.',
+          'Hoàn thành xuất sắc chương trình Nâng Cao 12 buổi, sẵn sàng chinh phục giải đấu phong trào!'
+        ]
+      }
+    ];
+
+    let activeSessionIndex = 0;
+    let isAllSessionsMode = false;
+
+    // Render Session Tabs (01 -> 12)
+    function renderSessionTabs() {
+      const tabsEl = document.getElementById('session-tabs');
+      if (!tabsEl) return;
+
+      tabsEl.innerHTML = advancedSessionsData
+        .map((s, idx) => {
+          const isActive = idx === activeSessionIndex;
+          return `
+            <button
+              type="button"
+              onclick="selectSession(${idx})"
+              class="text-left px-3.5 py-3 rounded-[12px] border transition-all ${
+                isActive
+                  ? 'bg-brand-lime text-brand-dark border-brand-lime font-bold shadow-lg'
+                  : 'bg-[#1B2220] text-white/80 border-white/10 hover:border-brand-lime/50 hover:text-white'
+              }"
+            >
+              <span class="block text-[9.5px] uppercase tracking-wider ${
+                isActive ? 'text-brand-dark/75 font-extrabold' : 'text-brand-lime font-semibold'
+              }">
+                BUỔI ${s.num}
+              </span>
+              <span class="block text-[11.5px] font-semibold truncate mt-0.5">
+                ${s.shortTitle}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // Build HTML for a Single Session Card
+    function buildSessionCardHTML(session, index, showNavControls) {
+      const prevDisabled = index === 0;
+      const nextDisabled = index === advancedSessionsData.length - 1;
+
+      return `
+        <article class="bg-[#1B2220] border border-white/10 rounded-[12px] overflow-hidden">
+          <!-- Session Top Banner -->
+          <div class="bg-gradient-to-r from-[#0F5943] to-[#133A2E] px-6 sm:px-8 py-6 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-[12px]">
+                  BUỔI ${session.num} / 12
+                </span>
+                <span class="text-white/80 text-[10.5px] font-semibold uppercase tracking-[0.12em]">
+                  ${session.subtitle}
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[30px] sm:text-[36px] text-white leading-tight tracking-tight">
+                ${session.title}
+              </h3>
+            </div>
+
+            ${
+              showNavControls
+                ? `
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onclick="selectSession(${index - 1})"
+                  ${prevDisabled ? 'disabled' : ''}
+                  class="px-3.5 py-2 rounded-[12px] text-[11px] font-bold uppercase tracking-wider border ${
+                    prevDisabled
+                      ? 'border-white/10 text-white/25 cursor-not-allowed'
+                      : 'border-white/25 text-white hover:border-brand-lime hover:text-brand-lime'
+                  } transition-colors"
+                >
+                  ← BUỔI TRƯỚC
+                </button>
+                <button
+                  type="button"
+                  onclick="selectSession(${index + 1})"
+                  ${nextDisabled ? 'disabled' : ''}
+                  class="px-3.5 py-2 rounded-[12px] text-[11px] font-bold uppercase tracking-wider border ${
+                    nextDisabled
+                      ? 'border-white/10 text-white/25 cursor-not-allowed'
+                      : 'bg-brand-lime text-brand-dark border-brand-lime hover:bg-brand-limeHover'
+                  } transition-colors"
+                >
+                  BUỔI TIẾP →
+                </button>
+              </div>
+            `
+                : ''
+            }
+          </div>
+
+          <!-- Session Body Content -->
+          <div class="p-6 sm:p-8 space-y-6">
+            <!-- Coach Quote -->
+            <div class="bg-black/30 border-l-4 border-brand-lime px-5 py-3.5 rounded-[12px] text-[13px] text-[#D7E0DD] italic">
+              ${session.quote}
+            </div>
+
+            <!-- Row 1: Mục tiêu buổi học + Kỹ thuật & Nguyên lý chuyên sâu (Đồng bộ lưới 2 cột 50/50) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-[#141918] border border-white/10 rounded-[12px] p-6 flex flex-col justify-between gap-6">
+                <div>
+                  <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                    01 / MỤC TIÊU BUỔI HỌC
+                  </p>
+                  <h4 class="font-display font-bold uppercase text-xl text-white mb-4">
+                    TRỌNG TÂM NÂNG CAO
+                  </h4>
+                  <ul class="space-y-2.5 text-[13px] text-[#C8D1CE] leading-relaxed">
+                    ${session.objectives
+                      .map(
+                        (obj) => `
+                      <li class="flex items-start gap-2.5">
+                        <span class="text-brand-lime font-bold mt-0.5">✓</span>
+                        <span>${obj}</span>
+                      </li>
+                    `
+                      )
+                      .join('')}
+                  </ul>
+                </div>
+
+                <!-- Khối tóm tắt đầu ra & cấu trúc buổi giúp cân bằng thị giác với cột bên phải -->
+                <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-4 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-brand-lime">
+                      ĐẦU RA CỐT LÕI BUỔI ${session.num}
+                    </span>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-white/50">
+                      LEVEL 3.0 – 4.0
+                    </span>
+                  </div>
+                  <p class="text-[12.5px] text-white/85 leading-relaxed">
+                    ${session.outcomeSummary}
+                  </p>
+                  <div class="pt-2.5 border-t border-white/10 grid grid-cols-2 gap-2 text-[10.5px]">
+                    <div class="bg-[#141918] px-3 py-2 rounded-[10px]">
+                      <span class="block text-white/45 uppercase tracking-wider text-[9px]">TRỌNG TÂM</span>
+                      <span class="font-semibold text-white">${session.shortTitle}</span>
+                    </div>
+                    <div class="bg-[#141918] px-3 py-2 rounded-[10px]">
+                      <span class="block text-white/45 uppercase tracking-wider text-[9px]">TIÊU CHUẨN</span>
+                      <span class="font-semibold text-brand-lime">${session.kpis.length} KPI thực chiến</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-[#141918] border border-white/10 rounded-[12px] p-6 flex flex-col justify-between">
+                <div>
+                  <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                    02 / KỸ THUẬT &amp; NGUYÊN LÝ CHUYÊN SÂU
+                  </p>
+                  <h4 class="font-display font-bold uppercase text-xl text-white mb-4">
+                    PHÂN TÍCH CHUYÊN MÔN
+                  </h4>
+                  <div class="space-y-5">
+                    ${session.techniques
+                      .map(
+                        (tech) => `
+                      <div>
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-brand-limeBright mb-2">
+                          ${tech.heading}
+                        </h5>
+                        <ul class="space-y-1.5 text-[13px] text-[#B5BEBB] leading-relaxed">
+                          ${tech.items.map((item) => `<li>• ${item}</li>`).join('')}
+                        </ul>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Bài tập thực hành + Chiến thuật & Mẹo HLV -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-[#141918] border border-white/10 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  03 / BÀI TẬP THỰC HÀNH TRÊN SÂN
+                </p>
+                <h4 class="font-display font-bold uppercase text-xl text-white mb-3.5">
+                  DRILLS CHUYÊN BIỆT
+                </h4>
+                <ul class="space-y-2 text-[13px] text-[#C8D1CE] leading-relaxed">
+                  ${session.courtDrills
+                    .map(
+                      (drill, dIdx) => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="bg-brand-green text-brand-lime text-[10px] font-bold px-2 py-0.5 rounded-[12px] mt-0.5 shrink-0">
+                        0${dIdx + 1}
+                      </span>
+                      <span>${drill}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <div class="bg-[#141918] border border-white/10 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  04 / GỢI Ý CHIẾN THUẬT &amp; MẸO TỪ MR LỤM
+                </p>
+                <h4 class="font-display font-bold uppercase text-xl text-white mb-3.5">
+                  TƯ DUY ỨNG DỤNG THỰC CHIẾN
+                </h4>
+                <ul class="space-y-2.5 text-[13px] text-[#C8D1CE] leading-relaxed">
+                  ${session.tacticsAndTips
+                    .map(
+                      (tip) => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-brand-lime font-bold">→</span>
+                      <span>${tip}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Row 3: Lỗi thường gặp & Thử thách / Kết quả đạt chuẩn -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div class="bg-red-950/25 border border-red-400/25 rounded-[12px] p-6">
+                <p class="text-red-300 text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  05 / LỖI THƯỜNG GẶP &amp; CÁCH KHẮC PHỤC
+                </p>
+                <ul class="space-y-2 text-[13px] text-white/85 leading-relaxed">
+                  ${session.mistakes
+                    .map(
+                      (m) => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-red-400 font-bold">✕</span>
+                      <span>${m}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <div class="bg-brand-green/25 border border-brand-lime/35 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  06 / KẾT QUẢ &amp; THỬ THÁCH BUỔI ${session.num}
+                </p>
+                <ul class="space-y-2 text-[13px] text-white leading-relaxed">
+                  ${session.kpis
+                    .map(
+                      (k) => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-brand-lime font-bold">★</span>
+                      <span>${k}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSessionDetail() {
+      const container = document.getElementById('session-detail-container');
+      const tabsWrapper = document.getElementById('session-tabs-wrapper');
+      const modeBtn = document.getElementById('view-mode-btn');
+      if (!container) return;
+
+      if (isAllSessionsMode) {
+        tabsWrapper.classList.add('hidden');
+        modeBtn.textContent = 'CHẾ ĐỘ XEM TỪNG BUỔI';
+        container.innerHTML = advancedSessionsData
+          .map((s, idx) => buildSessionCardHTML(s, idx, false))
+          .join('');
+      } else {
+        tabsWrapper.classList.remove('hidden');
+        modeBtn.textContent = 'HIỂN THỊ TẤT CẢ 12 BUỔI';
+        renderSessionTabs();
+        container.innerHTML = buildSessionCardHTML(
+          advancedSessionsData[activeSessionIndex],
+          activeSessionIndex,
+          true
+        );
+      }
+    }
+
+    function selectSession(index) {
+      if (index < 0 || index >= advancedSessionsData.length) return;
+      activeSessionIndex = index;
+      isAllSessionsMode = false;
+      renderSessionDetail();
+    }
+
+    function toggleSyllabusViewMode() {
+      isAllSessionsMode = !isAllSessionsMode;
+      renderSessionDetail();
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. TACTICAL COURT ZONES & SHOT SELECTION SIMULATOR (Buổi 4, 5, 10, 11)
+    // -----------------------------------------------------------------------
+    const tacticalZoneDetails = {
+      transition:
+        '<strong>Vùng Chuyển Đổi (Transition Zone — Buổi 5 &amp; Buổi 6):</strong> Là khu vực giữa cuối sân và vạch kitchen — nơi bạn dễ bị tấn công nhất nếu bóng chưa đủ thấp. Nguyên tắc sống còn: <strong>Chia bước nhỏ (split step)</strong>, giữ trọng tâm thấp, đặt vợt sẵn sàng trước ngực và sử dụng cú <strong>Reset</strong> đưa bóng mềm về giữa sân để tiếp tục tiến lên kitchen an toàn.',
+      kitchen:
+        '<strong>Khu Vực Kitchen &amp; Đội Hình Song Song (Buổi 7, 8 &amp; 10):</strong> Khi cả hai đồng đội (P1 &amp; P2) chiếm lĩnh được vạch kitchen, hãy duy trì khoảng cách ngang <strong>1,5 – 2 m</strong>, di chuyển cùng nhau như sợi dây vô hình để không hở trung lộ, kết hợp <strong>Dink chiến thuật</strong> mở góc và <strong>Counter</strong> phản công bóng mạnh.',
+      baseline:
+        '<strong>Khu Vực Cuối Sân — Baseline (Buổi 2, 3, 4 &amp; 9):</strong> Nơi triển khai <strong>Serve sâu</strong>, <strong>Return sâu + tiến lưới</strong> và lựa chọn chiến thuật ở cú đánh thứ 3: dùng <strong>Third-Shot Drop</strong> rơi mềm vào kitchen khi đối thủ đã chiếm lưới, hoặc <strong>Advanced Drive (Topspin/Flat)</strong> khi đối thủ đứng xa kitchen hoặc bóng nảy cao.'
+    };
+
+    function selectTacticalZone(zoneKey) {
+      const infoEl = document.getElementById('tactical-zone-info');
+      if (infoEl && tacticalZoneDetails[zoneKey]) {
+        infoEl.innerHTML = tacticalZoneDetails[zoneKey];
+      }
+
+      document.querySelectorAll('.tzone-pill').forEach((btn) => {
+        btn.classList.remove('bg-brand-green', 'text-white');
+        btn.classList.add('bg-brand-surface', 'text-brand-dark');
+      });
+
+      const activeBtn = document.getElementById('tzone-btn-' + zoneKey);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-brand-surface', 'text-brand-dark');
+        activeBtn.classList.add('bg-brand-green', 'text-white');
+      }
+    }
+
+    const scenariosData = [
+      {
+        badge: 'TẤN CÔNG GÂY ÁP LỰC',
+        shot: 'ADVANCED DRIVE (TOPSPIN / FLAT)',
+        target: 'Nhắm thẳng vào chân, thân người hoặc backhand đối thủ đang di chuyển.',
+        execution:
+          'Dùng lực xoay hông và chân chuyển trọng lượng về trước, giữ quỹ đạo bóng thấp qua lưới để ép đối thủ đỡ bóng bổng tạo cơ hội tiến lên lưới.'
+      },
+      {
+        badge: 'KIỂM SOÁT & MỞ GÓC',
+        shot: 'DINK CHIẾN THUẬT / CROSS-COURT DINK',
+        target: 'Đưa bóng rơi mềm, sát mép lưới vào góc kitchen hoặc chân đối thủ.',
+        execution:
+          'Dùng Continental Grip, cổ tay chắc nhưng mềm, kiên nhẫn đổi hướng trái – phải và cao – thấp để phá nhịp, tuyệt đối không vội tấn công khi bóng dưới mép lưới.'
+      },
+      {
+        badge: 'PHÒNG THỦ CHỦ ĐỘNG',
+        shot: 'RESET / BLOCK VOLLEY HẤP THỤ LỰC',
+        target: 'Đưa bóng an toàn vào vùng giữa sân (transition zone) hoặc kitchen.',
+        execution:
+          'Hạ thấp trọng tâm, giữ cổ tay vững với mặt vợt hơi mở, không vung tay lớn; triệt tiêu lực tấn công của đối thủ để kéo trận đấu về thế cân bằng.'
+      },
+      {
+        badge: 'KẾT THÚC ĐIỂM SỐ (FINISH)',
+        shot: 'PUT-AWAY VOLLEY / OVERHEAD SMASH',
+        target: 'Dứt điểm quyết đoán vào khoảng trống mở rộng hoặc chân đối thủ yếu hơn.',
+        execution:
+          'Tận dụng bóng bật cao trên thắt lưng, giữ tâm lý bình tĩnh và kiểm soát điểm tiếp xúc phía trước thân người để kết thúc điểm gọn gàng.'
+      }
+    ];
+
+    function selectScenario(idx) {
+      const item = scenariosData[idx];
+      const output = document.getElementById('scenario-output');
+      if (!item || !output) return;
+
+      document.querySelectorAll('.scen-pill').forEach((btn, bIdx) => {
+        const tag = btn.querySelector('span:first-child');
+        if (bIdx === idx) {
+          btn.classList.remove('border-gray-200', 'bg-brand-surface', 'text-brand-dark');
+          btn.classList.add('border-brand-green', 'bg-brand-green', 'text-white');
+          if (tag) {
+            tag.classList.remove('text-brand-green');
+            tag.classList.add('text-brand-lime');
+          }
+        } else {
+          btn.classList.remove('border-brand-green', 'bg-brand-green', 'text-white');
+          btn.classList.add('border-gray-200', 'bg-brand-surface', 'text-brand-dark');
+          if (tag) {
+            tag.classList.remove('text-brand-lime');
+            tag.classList.add('text-brand-green');
+          }
+        }
+      });
+
+      output.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-[12px]">
+            ${item.badge}
+          </span>
+          <span class="text-[10px] uppercase tracking-wider text-white/60 font-semibold">
+            GỢI Ý MR LỤM
+          </span>
+        </div>
+        <h4 class="font-display font-bold uppercase text-2xl text-brand-limeBright leading-tight">
+          ${item.shot}
+        </h4>
+        <p class="text-[12.5px] text-white/90 leading-relaxed">
+          <strong class="text-brand-lime">Mục tiêu điểm rơi:</strong> ${item.target}
+        </p>
+        <p class="text-[12.5px] text-[#B5BEBB] leading-relaxed">
+          <strong class="text-white">Cách thực hiện:</strong> ${item.execution}
+        </p>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. BẢNG ĐÁNH GIÁ NĂNG LỰC NÂNG CAO (8 Tiêu Chí từ Buổi 1 & Buổi 12)
+    // -----------------------------------------------------------------------
+    const advancedRubricData = [
+      {
+        criterion: 'Cầm vợt & Tư thế sẵn sàng (Buổi 1)',
+        levels: [
+          'Cầm vợt còn gồng cứng tay, trọng tâm cao khi vào nhịp nhanh.',
+          'Đúng kỹ thuật cơ bản nhưng dễ mất tư thế khi bị ép tốc độ.',
+          'Grip linh hoạt, tư thế thấp ổn định trong phần lớn pha bóng.',
+          'Chuyển đổi grip mượt mà, luôn duy trì trạng thái sẵn sàng tối ưu.'
+        ]
+      },
+      {
+        criterion: 'Di chuyển & Split Step (Buổi 1 & 5)',
+        levels: [
+          'Di chuyển chậm, chạy thẳng không chia bước, dễ mất thăng bằng.',
+          'Có thực hiện split step nhưng đôi khi trễ nhịp chạm bóng của đối thủ.',
+          'Chia bước nhỏ chủ động, giữ thăng bằng tốt khi chuyển hướng.',
+          'Bộ chân linh hoạt, kiểm soát trọn vẹn vùng chuyển đổi lên kitchen.'
+        ]
+      },
+      {
+        criterion: 'Advanced Drive — Xoáy & Tạo góc (Buổi 2)',
+        levels: [
+          'Đánh mạnh theo bản năng, chỉ dùng lực tay, bóng dễ bay ra ngoài.',
+          'Thực hiện được drive nhưng chưa phân biệt rõ topspin và flat.',
+          'Xoay hông phát lực tốt, kiểm soát ổn định drive chéo sân và dọc biên.',
+          'Biến hóa linh hoạt Topspin/Flat, mở góc ép đối thủ cực kỳ chủ động.'
+        ]
+      },
+      {
+        criterion: 'Third-Shot Drop & Drive vs Drop (Buổi 3 & 4)',
+        levels: [
+          'Drop quá mạnh hoặc quá cao; thường chọn sai thời điểm Drive/Drop.',
+          'Đánh được drop nhưng tỷ lệ vào kitchen chưa ổn định (< 60%).',
+          'Đưa drop mềm vào kitchen ổn định (≥ 70%) và tiến lên lưới đồng bộ.',
+          'Làm chủ chuỗi Drive – Drop (≥ 80%), chuyển đổi công – thủ sắc bén.'
+        ]
+      },
+      {
+        criterion: 'Reset & Phòng thủ chủ động (Buổi 6)',
+        levels: [
+          'Bị động khi gặp bóng mạnh, thường đánh hỏng hoặc bung bóng cao.',
+          'Đỡ được bóng mạnh nhưng chưa kiểm soát được điểm rơi vào giữa sân.',
+          'Hấp thụ lực tốt, đưa bóng reset an toàn tái lập thế giằng co.',
+          'Bình tĩnh hóa giải các cú smash/drive mạnh với tỷ lệ lỗi < 20%.'
+        ]
+      },
+      {
+        criterion: 'Dink chiến thuật & Kiên nhẫn (Buổi 7)',
+        levels: [
+          'Chỉ đánh dink một hướng, dễ nóng vội tấn công khi bóng còn thấp.',
+          'Giữ được rally dink cơ bản nhưng chưa biết đổi hướng phá nhịp.',
+          'Dink chéo/thẳng ổn định, giữ bóng trong vùng kitchen trên 85%.',
+          'Điều khiển nhịp độ trên lưới, kiên nhẫn mở góc tạo cơ hội dứt điểm.'
+        ]
+      },
+      {
+        criterion: 'Volley & Counter trên lưới (Buổi 8)',
+        levels: [
+          'Vung tay quá lớn khi volley, phản xạ chậm trước bóng tốc độ cao.',
+          'Đỡ được volley cơ bản nhưng chưa kiểm soát tốt hướng phản công.',
+          'Động tác ngắn gọn, chắc cổ tay, counter được bóng mạnh về cuối sân.',
+          'Phản xạ sắc bén (50 volley không lỗi), biến phòng ngự thành tấn công.'
+        ]
+      },
+      {
+        criterion: 'Doubles Positioning & Shot Selection (Buổi 9–12)',
+        levels: [
+          'Đứng lệch hàng, bỏ trống giữa sân, chọn cú đánh theo cảm tính.',
+          'Hiểu nguyên tắc đứng song song nhưng thiếu giao tiếp khi bóng giữa.',
+          'Giữ cự ly 1,5–2 m đồng bộ, giao/trả giao có chiến lược điểm rơi rõ.',
+          'Phối hợp bọc lót ăn ý, tư duy xây dựng điểm 4 giai đoạn bản lĩnh.'
+        ]
+      }
+    ];
+
+    const levelNames = ['Cần cải thiện', 'Đang phát triển', 'Đạt chuẩn 3.0–3.5', 'Làm chủ 3.5–4.0+'];
+    let userScores = [3, 3, 3, 3, 3, 3, 3, 3];
+
+    function renderRubric() {
+      const container = document.getElementById('rubric-container');
+      if (!container) return;
+
+      container.innerHTML = advancedRubricData
+        .map((row, rIdx) => {
+          const selectedLevel = userScores[rIdx];
+          return `
+            <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">
+                    0${rIdx + 1}
+                  </span>
+                  <h4 class="font-display font-bold uppercase text-xl text-white tracking-wide">
+                    ${row.criterion}
+                  </h4>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-lime">
+                  Mức chọn: ${levelNames[selectedLevel - 1]} (${selectedLevel}/4)
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${row.levels
+                  .map((desc, lIdx) => {
+                    const levelNum = lIdx + 1;
+                    const active = selectedLevel === levelNum;
+                    return `
+                      <button
+                        type="button"
+                        onclick="setRubricScore(${rIdx}, ${levelNum})"
+                        class="text-left p-3.5 rounded-[12px] border transition-all flex flex-col justify-between ${
+                          active
+                            ? 'bg-brand-lime text-brand-dark border-brand-lime shadow-md'
+                            : 'bg-[#141918] text-[#B5BEBB] border-white/10 hover:border-brand-lime/50 hover:text-white'
+                        }"
+                      >
+                        <span class="block text-[10px] font-extrabold uppercase tracking-wider mb-1.5 ${
+                          active ? 'text-brand-dark/80' : 'text-brand-lime'
+                        }">
+                          ${levelNames[lIdx]}
+                        </span>
+                        <span class="text-[12px] leading-relaxed ${
+                          active ? 'text-brand-dark font-medium' : ''
+                        }">
+                          ${desc}
+                        </span>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      updateAssessmentSummary();
+    }
+
+    function setRubricScore(rowIndex, levelNumber) {
+      userScores[rowIndex] = levelNumber;
+      renderRubric();
+    }
+
+    function resetAssessment(defaultLevel) {
+      userScores = Array(advancedRubricData.length).fill(defaultLevel);
+      renderRubric();
+    }
+
+    function updateAssessmentSummary() {
+      const total = userScores.reduce((acc, val) => acc + val, 0);
+      const maxTotal = advancedRubricData.length * 4;
+      const pct = Math.round((total / maxTotal) * 100);
+
+      const percentEl = document.getElementById('assessment-percent');
+      const badgeEl = document.getElementById('assessment-badge');
+      const titleEl = document.getElementById('assessment-title');
+      const descEl = document.getElementById('assessment-desc');
+
+      if (percentEl) percentEl.textContent = pct + '%';
+
+      if (pct < 50) {
+        badgeEl.textContent = 'CẦN CỦNG CỐ NỀN TẢNG (< 50%)';
+        titleEl.textContent = 'ƯU TIÊN SỬA NỀN TẢNG BUỔI 01';
+        descEl.textContent =
+          'Bạn nên bắt đầu từ Buổi 01 để chuẩn hóa lại cách cầm vợt, bộ chân split step và độ ổn định cơ bản trước khi tăng tốc vào các bài tập chiến thuật nâng cao.';
+      } else if (pct <= 70) {
+        badgeEl.textContent = 'TRÌNH ĐỘ ĐẦU KHÓA (50% – 70%)';
+        titleEl.textContent = 'SẴN SÀNG VÀO KHÓA NÂNG CAO 12 BUỔI';
+        descEl.textContent =
+          'Bạn đã có nền tảng cơ bản tốt. Khóa học 12 buổi sẽ giúp bạn hoàn thiện Third-Shot Drop, Reset, Counter và tư duy chọn cú đánh để giảm 30% lỗi tự đánh hỏng.';
+      } else if (pct <= 85) {
+        badgeEl.textContent = 'ĐẠT CHUẨN 3.0 – 3.5 (70% – 85%)';
+        titleEl.textContent = 'ĐẠT YÊU CẦU CHƯƠNG TRÌNH NÂNG CAO';
+        descEl.textContent =
+          'Bạn đã nắm vững kỹ thuật nâng cao và vận dụng tốt chiến thuật chuyển đổi, dink và vị trí đánh đôi. Sẵn sàng tham gia các giải đấu phong trào!';
+      } else {
+        badgeEl.textContent = 'LÀM CHỦ 3.5 – 4.0+ (> 85%)';
+        titleEl.textContent = 'SẴN SÀNG CHINH PHỤC CẤP ĐỘ PRO (4.0+)';
+        descEl.textContent =
+          'Xuất sắc! Bạn đã làm chủ toàn diện kỹ – chiến thuật và bản lĩnh thi đấu của chương trình Nâng Cao 12 buổi, sẵn sàng cho các giải đấu cấp cao.';
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MOBILE MENU & BOOKING MODAL CONTROLS
+    // -----------------------------------------------------------------------
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    function openBookingModal(preselectedGoal) {
+      const modal = document.getElementById('booking-modal');
+      const goalSelect = document.getElementById('booking-goal');
+      const feedback = document.getElementById('booking-feedback');
+      feedback.classList.add('hidden');
+
+      if (preselectedGoal && goalSelect) {
+        goalSelect.value = preselectedGoal;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const goal = document.getElementById('booking-goal').value;
+      const format = document.getElementById('booking-format').value;
+      const feedback = document.getElementById('booking-feedback');
+
+      if (!name || !phone) return;
+
+      feedback.innerHTML =
+        '<strong>Đăng ký thành công!</strong> Cảm ơn <strong>' +
+        name +
+        '</strong>. Mr Lụm đã ghi nhận đăng ký <em>"' +
+        goal +
+        '" (' +
+        format +
+        ')</em> và sẽ liên hệ qua số <strong>' +
+        phone +
+        '</strong> trong thời gian sớm nhất.';
+      feedback.classList.remove('hidden');
+      document.getElementById('booking-form').reset();
+    }
+
+    window.addEventListener('click', function (e) {
+      const bookingModal = document.getElementById('booking-modal');
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeBookingModal();
+    });
+
+    // Khởi tạo giao diện khi tải trang
+    document.addEventListener('DOMContentLoaded', function () {
+      renderSessionDetail();
+      selectScenario(0);
+      renderRubric();
+    });
+  </script>
+</body>
+</html>
