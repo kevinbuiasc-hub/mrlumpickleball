@@ -81,11 +81,12 @@
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav aria-label="Điều hướng chính" class="hidden md:flex items-center space-x-7 text-[11px] font-semibold tracking-wider uppercase text-gray-500">
+      <nav aria-label="Điều hướng chính" class="hidden md:flex items-center space-x-4 lg:space-x-5 text-[10px] font-semibold tracking-wider uppercase text-gray-500">
         <a href="index.html#trang-chu" class="nav-link text-brand-dark hover:text-brand-green transition-colors">TRANG CHỦ</a>
         <a href="index.html#van-de" class="nav-link hover:text-brand-dark transition-colors">VẤN ĐỀ</a>
         <a href="index.html#lo-trinh" class="nav-link hover:text-brand-dark transition-colors">LỘ TRÌNH ĐÀO TẠO</a>
-        <a href="giao-trinh-newbie.html" class="nav-link text-brand-dark hover:text-brand-green transition-colors">GIÁO TRÌNH NEWBIE</a>
+        <a href="giao-trinh-newbie.html" class="nav-link text-brand-dark font-bold transition-colors">GIÁO TRÌNH NEWBIE</a>
+        <a href="giao-trinh-nang-cao.html" class="nav-link hover:text-brand-dark transition-colors">GIÁO TRÌNH NÂNG CAO</a>
         <a href="index.html#kien-thuc" class="nav-link hover:text-brand-dark transition-colors">KIẾN THỨC</a>
         <a href="index.html#lien-he" class="nav-link hover:text-brand-dark transition-colors">LIÊN HỆ</a>
       </nav>
@@ -94,7 +95,7 @@
       <div class="flex items-center gap-3">
         <button
           type="button"
-          onclick="openBookingModal('Khóa Newbie 10 buổi (2.0 – 2.5)')"
+          onclick="openBookingModal()"
           class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] tracking-wider uppercase px-4 py-2.5 rounded-[12px] inline-flex items-center gap-1.5 transition-colors"
         >
           <span>ĐẶT LỊCH TẬP</span>
@@ -121,7 +122,8 @@
       <a href="index.html#trang-chu" onclick="closeMobileMenu()" class="block py-1 text-brand-dark">TRANG CHỦ</a>
       <a href="index.html#van-de" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">VẤN ĐỀ</a>
       <a href="index.html#lo-trinh" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">LỘ TRÌNH ĐÀO TẠO</a>
-      <a href="giao-trinh-newbie.html" onclick="closeMobileMenu()" class="block py-1 text-brand-dark">GIÁO TRÌNH NEWBIE</a>
+      <a href="giao-trinh-newbie.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">GIÁO TRÌNH NEWBIE</a>
+      <a href="giao-trinh-nang-cao.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">GIÁO TRÌNH NÂNG CAO</a>
       <a href="index.html#kien-thuc" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">KIẾN THỨC</a>
       <a href="index.html#lien-he" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">LIÊN HỆ</a>
     </div>
@@ -917,15 +919,16 @@
   ====================================================================== -->
   <footer id="lien-he" class="bg-brand-dark text-[#8E9895] pt-16 pb-8">
     <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+      <!-- Top Footer Grid -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <!-- Brand Info -->
         <div class="md:col-span-6">
-          <a href="index.html" class="font-display font-extrabold text-[26px] text-white uppercase tracking-tight leading-none">
+          <a href="index.html#trang-chu" class="font-display font-extrabold text-[26px] text-white uppercase tracking-tight leading-none">
             MR LỤM
           </a>
-          <p class="text-[12.5px] leading-[1.65] max-w-[310px] mt-3.5 text-[#8E9895]">
+          <p class="text-[12.5px] leading-[1.65] max-w-[290px] mt-3.5 text-[#8E9895]">
             Đào tạo Pickleball bài bản, có hệ thống.<br />
-            Giáo trình chuẩn hóa cho người mới bắt đầu và người chơi phong trào.
+            Nền tảng vững chắc cho mọi cấp độ người chơi.
           </p>
         </div>
 
@@ -935,10 +938,12 @@
             ĐIỀU HƯỚNG
           </h3>
           <ul class="space-y-2.5 text-[12.5px]">
-            <li><a href="index.html" class="hover:text-white transition-colors">Trang chủ MR Lụm</a></li>
-            <li><a href="#tong-quan" class="hover:text-white transition-colors">Tổng quan Newbie</a></li>
-            <li><a href="#chuong-trinh-10-buoi" class="hover:text-white transition-colors">Giáo trình 10 buổi</a></li>
-            <li><a href="#bang-danh-gia" class="hover:text-white transition-colors">Bảng đánh giá năng lực</a></li>
+            <li><a href="index.html#trang-chu" class="hover:text-white transition-colors">Trang chủ</a></li>
+            <li><a href="index.html#van-de" class="hover:text-white transition-colors">Vấn đề</a></li>
+            <li><a href="index.html#lo-trinh" class="hover:text-white transition-colors">Lộ trình đào tạo</a></li>
+            <li><a href="giao-trinh-newbie.html" class="hover:text-white transition-colors">Giáo trình Newbie</a></li>
+            <li><a href="giao-trinh-nang-cao.html" class="hover:text-white transition-colors">Giáo trình Nâng cao</a></li>
+            <li><a href="index.html#kien-thuc" class="hover:text-white transition-colors">Kiến thức</a></li>
           </ul>
         </div>
 
@@ -949,13 +954,13 @@
           </h3>
           <ul class="space-y-2.5 text-[12.5px]">
             <li>
-              <button type="button" onclick="openBookingModal('Khóa Newbie 10 buổi (2.0 – 2.5)')" class="hover:text-white transition-colors">
-                Đăng ký khóa Newbie 10 buổi
+              <button type="button" onclick="openBookingModal()" class="hover:text-white transition-colors">
+                Đặt lịch tập
               </button>
             </li>
             <li>
-              <button type="button" onclick="openBookingModal('Tư vấn lộ trình 1-1')" class="hover:text-white transition-colors">
-                Tư vấn đào tạo 1-1
+              <button type="button" onclick="openBookingModal('Tư vấn 1-1')" class="hover:text-white transition-colors">
+                Tư vấn 1-1
               </button>
             </li>
             <li class="text-[#8E9895]">TP. Hồ Chí Minh</li>
@@ -966,7 +971,7 @@
       <!-- Bottom Copyright Strip -->
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.08em] uppercase text-[#66706D]">
         <p>© 2026 MR LỤM PICKLEBALL. ALL RIGHTS RESERVED.</p>
-        <p>TRƯỚC KHI ĐÁNH HAY. HÃY ĐÁNH ĐÚNG.</p>
+        <p>HỌC ĐÚNG KỸ THUẬT. CHƠI TỰ TIN HƠN.</p>
       </div>
     </div>
   </footer>
