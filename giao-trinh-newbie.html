@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR LỤM — Giáo Trình Pickleball Newbie (10 Buổi)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#141918',
+              darker: '#101413',
+              green: '#0F5943',
+              greenDark: '#0B4232',
+              lime: '#C6EA54',
+              limeBright: '#CDE86A',
+              limeHover: '#B9DF42',
+              limeSoft: '#D5E6A5',
+              surface: '#F4F6F5',
+              sage: '#E5EBE8',
+              muted: '#5C6663',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Hiệu ứng chữ chạy nền từ phải sang trái đồng bộ với trang chủ */
+    @keyframes marqueeRtl {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .animate-marquee-rtl {
+      display: flex;
+      width: max-content;
+      animation: marqueeRtl 34s linear infinite;
+      will-change: transform;
+    }
+
+    /* Thanh cuộn ngang gọn gàng cho dải chọn 10 buổi trên thiết bị nhỏ */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-brand-surface text-brand-dark font-sans antialiased selection:bg-brand-lime selection:text-brand-dark overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR (Đồng bộ 100% với trang chủ MR LỤM)
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200/80">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html" class="font-display font-extrabold text-[26px] tracking-tight text-brand-dark uppercase leading-none">
+        MR LỤM
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Điều hướng giáo trình" class="hidden md:flex items-center space-x-6 lg:space-x-7 text-[11px] font-semibold tracking-wider uppercase text-gray-500">
+        <a href="index.html" class="hover:text-brand-dark transition-colors">TRANG CHỦ</a>
+        <a href="#tong-quan" class="hover:text-brand-dark transition-colors">TỔNG QUAN</a>
+        <a href="#chuong-trinh-10-buoi" class="text-brand-green font-bold transition-colors">GIÁO TRÌNH 10 BUỔI</a>
+        <a href="#san-va-luat" class="hover:text-brand-dark transition-colors">SÂN &amp; LUẬT</a>
+        <a href="#lo-trinh-cap-do" class="hover:text-brand-dark transition-colors">LỘ TRÌNH</a>
+        <a href="#bang-danh-gia" class="hover:text-brand-dark transition-colors">ĐÁNH GIÁ</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="openBookingModal('Khóa Newbie 10 buổi (2.0 – 2.5)')"
+          class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] tracking-wider uppercase px-4 py-2.5 rounded-[12px] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>ĐĂNG KÝ KHÓA HỌC</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Mở menu"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 text-brand-dark hover:bg-gray-100 rounded-[12px]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-5 py-4 space-y-3 text-xs font-semibold uppercase tracking-wider text-gray-600">
+      <a href="index.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">← QUAY LẠI TRANG CHỦ</a>
+      <a href="#tong-quan" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">TỔNG QUAN CHƯƠNG TRÌNH</a>
+      <a href="#chuong-trinh-10-buoi" onclick="closeMobileMenu()" class="block py-1 text-brand-green font-bold">GIÁO TRÌNH 10 BUỔI</a>
+      <a href="#san-va-luat" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">CẤU TRÚC SÂN &amp; LUẬT</a>
+      <a href="#lo-trinh-cap-do" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">LỘ TRÌNH SAU NEWBIE</a>
+      <a href="#bang-danh-gia" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">BẢNG ĐÁNH GIÁ NEWBIE</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. CURRICULUM HERO SECTION
+    ====================================================================== -->
+    <section class="relative bg-brand-dark text-white overflow-hidden">
+      <!-- Subtle architectural grid background -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 48px 48px;"
+      ></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand-green/35 blur-3xl"></div>
+
+      <div class="relative max-w-[1120px] mx-auto px-5 sm:px-8 py-16 sm:py-20 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7">
+            <!-- Breadcrumb & Eyebrow -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-5">
+              <span class="w-6 h-[2px] bg-brand-lime inline-block"></span>
+              <span class="text-brand-lime text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase">
+                GIÁO TRÌNH ĐÀO TẠO CHÍNH THỨC • LEVEL 2.0 – 2.5
+              </span>
+            </div>
+
+            <h1 class="font-display font-bold uppercase text-[44px] sm:text-[56px] lg:text-[62px] leading-[1.02] tracking-tight mb-5">
+              <span class="block text-white">GIÁO TRÌNH PICKLEBALL</span>
+              <span class="block text-brand-limeBright">NEWBIE 10 BUỔI.</span>
+            </h1>
+
+            <p class="text-[#C8D1CE] text-[14px] sm:text-[15px] leading-[1.7] max-w-[540px] mb-4">
+              <strong class="text-white font-semibold">“Trước khi đánh hay. Hãy đánh đúng.”</strong> — Chương trình đào tạo bài bản dành cho người mới bắt đầu, giúp bạn làm chủ kỹ thuật nền tảng, hiểu rõ luật thi đấu USA Pickleball và tự tin tham gia trận đấu thực tế sau 10 buổi.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 mt-7 mb-10">
+              <a
+                href="#chuong-trinh-10-buoi"
+                class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] tracking-wider uppercase px-6 py-3.5 rounded-[12px] inline-flex items-center gap-2 transition-colors"
+              >
+                <span>XEM CHI TIẾT 10 BUỔI HỌC</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#bang-danh-gia"
+                class="border border-white/25 hover:border-white/55 text-white font-semibold text-[11px] tracking-wider uppercase px-6 py-3.5 rounded-[12px] transition-colors"
+              >
+                TỰ ĐÁNH GIÁ TRÌNH ĐỘ
+              </a>
+            </div>
+
+            <!-- 3 Key Pillars -->
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[10px] tracking-[0.1em] uppercase text-[#9AA3A0] font-medium">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 border border-brand-lime/70 flex items-center justify-center">
+                  <span class="w-1 h-1 bg-brand-lime"></span>
+                </span>
+                <span>10 BUỔI LỘ TRÌNH KHOA HỌC</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 border border-brand-lime/70 flex items-center justify-center">
+                  <span class="w-1 h-1 bg-brand-lime"></span>
+                </span>
+                <span>BÀI TẬP SÂN &amp; VỀ NHÀ CỤ THỂ</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 border border-brand-lime/70 flex items-center justify-center">
+                  <span class="w-1 h-1 bg-brand-lime"></span>
+                </span>
+                <span>ĐÁNH GIÁ ĐẦU RA RÕ RÀNG</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Curriculum Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-gradient-to-br from-[#0F5943] via-[#113D31] to-[#141E1B] border border-white/15 rounded-[12px] p-7 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between pb-5 border-b border-white/15">
+                <div>
+                  <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase">
+                    MR LỤM PICKLEBALL
+                  </p>
+                  <p class="font-display font-bold text-2xl uppercase tracking-tight text-white mt-0.5">
+                    BETTER PLAYER • HAPPIER YOU
+                  </p>
+                </div>
+                <span class="bg-white/10 border border-white/20 px-3 py-1.5 rounded-[12px] text-[10px] font-bold tracking-wider uppercase text-brand-lime">
+                  NEWBIE 2.0–2.5
+                </span>
+              </div>
+
+              <!-- 4 Quick Metrics -->
+              <div class="grid grid-cols-2 gap-4 my-6">
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-brand-lime leading-none">10</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Buổi học thực hành</p>
+                </div>
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-white leading-none">08</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Tiêu chí kiểm tra</p>
+                </div>
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-white leading-none">100%</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Chuẩn luật USA Pickleball</p>
+                </div>
+                <div class="bg-black/25 border border-white/10 rounded-[12px] p-4">
+                  <p class="font-display font-extrabold text-3xl text-brand-lime leading-none">GAME</p>
+                  <p class="text-[11px] uppercase tracking-wider text-white/80 font-semibold mt-1.5">Tự tin thi đấu cuối khóa</p>
+                </div>
+              </div>
+
+              <p class="text-white/80 text-[12.5px] leading-relaxed italic border-l-2 border-brand-lime pl-3.5">
+                “Tại Mr Lụm Pickleball, mình tin rằng Pickleball mang đến nhiều hơn một trận đấu — đó là sức khỏe tốt hơn, những mối quan hệ tích cực hơn và tinh thần lạc quan hơn.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SUB-HERO GREEN VALUE BAR
+    ====================================================================== -->
+    <div class="bg-brand-green text-white border-t border-white/10">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10px] tracking-[0.12em] uppercase">
+        <span class="text-white/80 font-medium">
+          MORE THAN A GAME • CÙNG NHAU TIẾN BỘ MỖI NGÀY
+        </span>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold">
+          <span><span class="text-brand-lime mr-1.5">/</span>PLAY</span>
+          <span><span class="text-brand-lime mr-1.5">/</span>LEARN</span>
+          <span><span class="text-brand-lime mr-1.5">/</span>IMPROVE</span>
+          <span><span class="text-brand-lime mr-1.5">/</span>TOGETHER</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         4. TỔNG QUAN CHƯƠNG TRÌNH & 10 KỸ NĂNG ĐẠT ĐƯỢC SAU KHÓA HỌC
+    ====================================================================== -->
+    <section id="tong-quan" class="bg-brand-surface py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
+              CHÀO MỪNG ĐẾN VỚI MR LỤM PICKLEBALL
+            </p>
+            <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">
+              ĐỊNH HƯỚNG CHƯƠNG TRÌNH<br />NEWBIE (2.0 – 2.5)
+            </h2>
+          </div>
+          <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[360px]">
+            Dù bạn ở độ tuổi nào, xuất phát điểm ra sao, giáo trình được thiết kế khoa học để giúp bạn xây nền tảng đúng ngay từ buổi đầu tiên.
+          </p>
+        </div>
+
+        <!-- 3-Column Overview Cards (Đồng bộ màu Xanh - Trắng - Xanh chanh) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <!-- Card 01: Dành cho ai? -->
+          <article class="bg-brand-green text-white p-7 sm:p-8 rounded-[12px] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-[10px] tracking-[0.12em] uppercase text-white/65 font-semibold">
+                  01 / ĐỐI TƯỢNG HỌC VIÊN
+                </span>
+                <span class="w-8 h-8 rounded-full border border-white/25 flex items-center justify-center text-brand-lime text-xs font-bold">
+                  01
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[25px] tracking-tight mb-3">
+                DÀNH CHO AI?
+              </h3>
+              <p class="text-white/85 text-[13px] leading-[1.65]">
+                Thiết kế dành riêng cho người mới bắt đầu, chưa từng chơi Pickleball hoặc chỉ mới làm quen, mong muốn học bài bản, an toàn và đúng kỹ thuật ngay từ đầu.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 text-[11px] font-semibold text-brand-lime uppercase tracking-wider">
+              Không yêu cầu kinh nghiệm trước đó
+            </div>
+          </article>
+
+          <!-- Card 02: Mục tiêu & Phương pháp -->
+          <article class="bg-white text-brand-dark p-7 sm:p-8 rounded-[12px] border border-gray-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-[10px] tracking-[0.12em] uppercase text-gray-400 font-semibold">
+                  02 / MỤC TIÊU &amp; PHƯƠNG PHÁP
+                </span>
+                <span class="w-8 h-8 rounded-full border border-gray-200 flex items-center justify-center text-brand-green text-xs font-bold">
+                  02
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[25px] tracking-tight mb-3">
+                MỤC TIÊU 10 BUỔI
+              </h3>
+              <p class="text-brand-muted text-[13px] leading-[1.65]">
+                Nắm vững kiến thức cơ bản, hình thành kỹ năng nền tảng và tự tin tham gia trận đấu thực tế. Phương pháp: <strong class="text-brand-dark">Học dễ hiểu – Thực hành nhiều – Tiến bộ rõ ràng</strong>.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] font-semibold text-brand-green uppercase tracking-wider">
+              Hướng dẫn trực quan + Đánh giá cụ thể
+            </div>
+          </article>
+
+          <!-- Card 03: Giá trị nhận được -->
+          <article class="bg-brand-lime text-brand-dark p-7 sm:p-8 rounded-[12px] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-[10px] tracking-[0.12em] uppercase text-brand-dark/70 font-semibold">
+                  03 / GIÁ TRỊ NHẬN ĐƯỢC
+                </span>
+                <span class="w-8 h-8 rounded-full border border-brand-dark/20 flex items-center justify-center text-brand-dark text-xs font-bold">
+                  03
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[25px] tracking-tight mb-3">
+                5 GIÁ TRỊ CỐT LÕI
+              </h3>
+              <ul class="space-y-1.5 text-brand-dark/90 text-[12.5px] font-medium">
+                <li>✓ Kiến thức chuẩn và dễ áp dụng</li>
+                <li>✓ Kỹ năng thực tế, chơi được ngay</li>
+                <li>✓ Môi trường học thân thiện, tích cực</li>
+                <li>✓ Đồng hành và hỗ trợ liên tục</li>
+                <li>✓ Truyền cảm hứng sống khỏe mỗi ngày</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-brand-dark/15 text-[11px] font-bold text-brand-dark uppercase tracking-wider">
+              Play • Learn • Improve • Together
+            </div>
+          </article>
+        </div>
+
+        <!-- 10 Outcomes Grid ("Bạn sẽ học được gì sau 10 buổi?") -->
+        <div class="bg-white border border-gray-200/80 rounded-[12px] p-7 sm:p-10">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-8 border-b border-gray-100">
+            <div>
+              <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                TỪ NHỮNG BƯỚC ĐẦU TIÊN ĐẾN TRẬN ĐẤU THỰC TẾ
+              </p>
+              <h3 class="font-display font-bold uppercase text-brand-dark text-[30px] sm:text-[36px] leading-[1.08] tracking-tight">
+                BẠN SẼ HỌC ĐƯỢC GÌ SAU 10 BUỔI?
+              </h3>
+            </div>
+            <p class="text-brand-muted text-[12.5px] max-w-[300px]">
+              Nhấn vào từng mục bên dưới để mở trực tiếp giáo án chi tiết của buổi học tương ứng.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" id="outcomes-grid">
+            <!-- Rendered by JS from sessionsData so every item links directly to its session -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. CHI TIẾT GIÁO TRÌNH 10 BUỔI HỌC (Interactive Syllabus Explorer)
+    ====================================================================== -->
+    <section id="chuong-trinh-10-buoi" class="relative bg-brand-dark text-white py-20 sm:py-24 overflow-hidden">
+      <!-- Marquee Watermark đồng bộ với trang chủ -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none select-none absolute inset-x-0 bottom-2 overflow-hidden"
+      >
+        <div class="animate-marquee-rtl font-display font-extrabold text-[96px] sm:text-[148px] leading-none tracking-tight text-white/[0.035] uppercase whitespace-nowrap">
+          <div class="flex shrink-0 items-center">
+            <span class="pr-16">MR LỤM PICKLEBALL</span>
+            <span class="pr-16">NEWBIE CURRICULUM</span>
+          </div>
+          <div class="flex shrink-0 items-center">
+            <span class="pr-16">MR LỤM PICKLEBALL</span>
+            <span class="pr-16">NEWBIE CURRICULUM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Section Header + View Mode Toggle -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase mb-2.5">
+              GIÁO ÁN CHI TIẾT TỪNG BUỔI
+            </p>
+            <h2 class="font-display font-bold uppercase text-[36px] sm:text-[44px] leading-[1.05] tracking-tight">
+              CHƯƠNG TRÌNH ĐÀO TẠO <span class="text-brand-limeBright">10 BUỔI</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              id="view-mode-btn"
+              type="button"
+              onclick="toggleSyllabusViewMode()"
+              class="border border-white/25 hover:border-brand-lime text-white hover:text-brand-lime text-[11px] font-semibold tracking-wider uppercase px-4 py-2.5 rounded-[12px] transition-colors"
+            >
+              HIỂN THỊ TẤT CẢ 10 BUỔI
+            </button>
+          </div>
+        </div>
+
+        <!-- Session Selector Tabs (Buổi 01 -> Buổi 10) -->
+        <div id="session-tabs-wrapper" class="mb-8">
+          <div id="session-tabs" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Dynamic Session Detail Container -->
+        <div id="session-detail-container" class="space-y-8">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. CẤU TRÚC SÂN CHUẨN & 4 QUY TẮC NỀN TẢNG (Từ Buổi 1 & Buổi 8 PDF)
+    ====================================================================== -->
+    <section id="san-va-luat" class="bg-brand-sage py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
+              KIẾN THỨC NỀN TẢNG • USA PICKLEBALL STANDARD
+            </p>
+            <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">
+              CẤU TRÚC SÂN &amp; QUY TẮC<br />NGƯỜI MỚI CẦN NẮM
+            </h2>
+          </div>
+          <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[340px]">
+            Nhấn vào từng khu vực trên sơ đồ sân bên dưới để xem kích thước chuẩn và quy định thi đấu tương ứng.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left 7 Cols: Interactive SVG Pickleball Court Blueprint -->
+          <div class="lg:col-span-7 bg-white border border-gray-200/80 rounded-[12px] p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+                SƠ ĐỒ KÍCH THƯỚC SÂN PICKLEBALL CHUẨN
+              </span>
+              <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-[12px]">
+                13,41 m (44 ft) × 6,10 m (20 ft)
+              </span>
+            </div>
+
+            <!-- Interactive SVG Court -->
+            <div class="w-full overflow-hidden rounded-[12px] border border-gray-200 bg-[#0F5943] p-4 sm:p-6">
+              <svg viewBox="0 0 680 340" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ sân Pickleball chuẩn">
+                <!-- Outer apron -->
+                <rect x="0" y="0" width="680" height="340" rx="10" fill="#0B4232" />
+
+                <!-- Playing Court Surface (44ft x 20ft -> scaled 560 x 260 centered at x=60, y=40) -->
+                <!-- Left Service Courts -->
+                <rect
+                  x="60" y="40" width="191" height="130"
+                  fill="#0F5943" stroke="#FFFFFF" stroke-width="3"
+                  class="cursor-pointer hover:opacity-85 transition-opacity"
+                  onclick="selectCourtZone('service')"
+                />
+                <rect
+                  x="60" y="170" width="191" height="130"
+                  fill="#0F5943" stroke="#FFFFFF" stroke-width="3"
+                  class="cursor-pointer hover:opacity-85 transition-opacity"
+                  onclick="selectCourtZone('service')"
+                />
+
+                <!-- Right Service Courts -->
+                <rect
+                  x="429" y="40" width="191" height="130"
+                  fill="#0F5943" stroke="#FFFFFF" stroke-width="3"
+                  class="cursor-pointer hover:opacity-85 transition-opacity"
+                  onclick="selectCourtZone('service')"
+                />
+                <rect
+                  x="429" y="170" width="191" height="130"
+                  fill="#0F5943" stroke="#FFFFFF" stroke-width="3"
+                  class="cursor-pointer hover:opacity-85 transition-opacity"
+                  onclick="selectCourtZone('service')"
+                />
+
+                <!-- Left Kitchen / NVZ (7ft -> 89px wide) -->
+                <rect
+                  x="251" y="40" width="89" height="260"
+                  fill="#C6EA54" fill-opacity="0.24" stroke="#C6EA54" stroke-width="3"
+                  class="cursor-pointer hover:fill-opacity-40 transition-all"
+                  onclick="selectCourtZone('kitchen')"
+                />
+
+                <!-- Right Kitchen / NVZ (7ft -> 89px wide) -->
+                <rect
+                  x="340" y="40" width="89" height="260"
+                  fill="#C6EA54" fill-opacity="0.24" stroke="#C6EA54" stroke-width="3"
+                  class="cursor-pointer hover:fill-opacity-40 transition-all"
+                  onclick="selectCourtZone('kitchen')"
+                />
+
+                <!-- Net Line (Center x=340) -->
+                <line
+                  x1="340" y1="26" x2="340" y2="314"
+                  stroke="#FFFFFF" stroke-width="5" stroke-dasharray="6 4"
+                  class="cursor-pointer"
+                  onclick="selectCourtZone('net')"
+                />
+
+                <!-- Dimension Annotations -->
+                <text x="340" y="20" text-anchor="middle" fill="#C6EA54" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                  CHIỀU DÀI TỔNG: 13,41 m (44 ft) • LƯỚI (NET)
+                </text>
+                <text x="155" y="102" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                  SERVICE COURT
+                </text>
+                <text x="155" y="118" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-size="10" font-family="Inter, sans-serif">
+                  (Ô giao bóng trái)
+                </text>
+                <text x="155" y="232" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                  SERVICE COURT
+                </text>
+                <text x="155" y="248" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-size="10" font-family="Inter, sans-serif">
+                  (Ô giao bóng phải)
+                </text>
+
+                <text x="525" y="102" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                  SERVICE COURT
+                </text>
+                <text x="525" y="118" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-size="10" font-family="Inter, sans-serif">
+                  (Ô giao bóng phải)
+                </text>
+                <text x="525" y="232" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="Inter, sans-serif">
+                  SERVICE COURT
+                </text>
+                <text x="525" y="248" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.75" font-size="10" font-family="Inter, sans-serif">
+                  (Ô giao bóng trái)
+                </text>
+
+                <!-- Kitchen Labels -->
+                <text x="295" y="166" text-anchor="middle" fill="#C6EA54" font-size="11" font-weight="800" font-family="Inter, sans-serif">
+                  KITCHEN
+                </text>
+                <text x="295" y="182" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">
+                  2,13 m (7 ft)
+                </text>
+
+                <text x="385" y="166" text-anchor="middle" fill="#C6EA54" font-size="11" font-weight="800" font-family="Inter, sans-serif">
+                  KITCHEN
+                </text>
+                <text x="385" y="182" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">
+                  2,13 m (7 ft)
+                </text>
+
+                <!-- Baseline & Width Labels -->
+                <text x="44" y="170" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" transform="rotate(-90 44 170)" font-family="Inter, sans-serif">
+                  BASELINE • RỘNG 6,10 m (20 ft)
+                </text>
+                <text x="636" y="170" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" transform="rotate(90 636 170)" font-family="Inter, sans-serif">
+                  BASELINE • RỘNG 6,10 m (20 ft)
+                </text>
+              </svg>
+            </div>
+
+            <!-- Interactive Zone Selector Pills + Info Box -->
+            <div class="mt-5">
+              <div class="flex flex-wrap gap-2 mb-3">
+                <button type="button" onclick="selectCourtZone('kitchen')" id="zone-btn-kitchen" class="zone-pill bg-brand-green text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
+                  Kitchen / NVZ (2,13 m)
+                </button>
+                <button type="button" onclick="selectCourtZone('service')" id="zone-btn-service" class="zone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
+                  Ô Giao Bóng (Service Court)
+                </button>
+                <button type="button" onclick="selectCourtZone('net')" id="zone-btn-net" class="zone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
+                  Lưới &amp; Đường Biên
+                </button>
+              </div>
+              <div id="court-zone-info" class="bg-brand-surface border-l-4 border-brand-green p-4 rounded-[12px] text-[13px] text-brand-dark leading-relaxed">
+                <strong>Kitchen / Non-Volley Zone (2,13 m / 7 ft tính từ lưới):</strong> Là vùng cấm đánh bóng trên không (volley). Bạn được phép đứng trong kitchen, nhưng tuyệt đối không để chân, vợt hoặc trang phục chạm vạch/vùng kitchen khi thực hiện cú volley (kể cả quán tính sau cú đánh). Chỉ được đánh bóng trong kitchen sau khi bóng đã nảy.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: 4 Fundamental Rules -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">01</span>
+                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">LUẬT GIAO BÓNG (SERVE)</h3>
+              </div>
+              <p class="text-brand-muted text-[13px] leading-relaxed">
+                Đứng sau đường biên cuối sân (baseline), giao chéo sân vào ô đối diện. Điểm tiếp xúc bóng phải <strong>dưới thắt lưng</strong> và <strong>đầu vợt thấp hơn cổ tay</strong>. Không giao vào vùng kitchen.
+              </p>
+            </div>
+
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">02</span>
+                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">LUẬT 2 NẢY (TWO-BOUNCE RULE)</h3>
+              </div>
+              <p class="text-brand-muted text-[13px] leading-relaxed">
+                Bóng giao sang phải <strong>nảy 1 lần</strong> ở sân nhận; bóng trả giao phải <strong>nảy 1 lần</strong> ở sân giao. Sau 2 lần nảy đầu tiên này, hai bên mới được phép đánh volley trên không.
+              </p>
+            </div>
+
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">03</span>
+                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">VÙNG CẤM VOLLEY (KITCHEN)</h3>
+              </div>
+              <p class="text-brand-muted text-[13px] leading-relaxed">
+                Khu vực rộng <strong>2,13 m (7 ft)</strong> mỗi bên lưới. Không được volley khi chạm vạch kitchen hoặc để đà di chuyển làm chân bước vào kitchen ngay sau khi volley.
+              </p>
+            </div>
+
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">04</span>
+                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">TÍNH ĐIỂM CƠ BẢN</h3>
+              </div>
+              <p class="text-brand-muted text-[13px] leading-relaxed">
+                Chỉ đội đang giao bóng mới được ghi điểm. Mỗi set thường thi đấu đến <strong>11 điểm</strong> và phải thắng cách biệt tối thiểu <strong>2 điểm</strong>. Khi giao lỗi, quyền giao chuyển sang đối phương.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. LỘ TRÌNH SAU NEWBIE (4 CẤP ĐỘ: 2.0 -> 4.0+, Từ Page 14 PDF)
+    ====================================================================== -->
+    <section id="lo-trinh-cap-do" class="bg-brand-surface py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
+              HÀNH TRÌNH PHÁT TRIỂN DÀI HẠN
+            </p>
+            <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">
+              LỘ TRÌNH SAU NEWBIE
+            </h2>
+          </div>
+          <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[360px]">
+            Hoàn thành chương trình Newbie 10 buổi là cột mốc đầu tiên. Mỗi cấp độ tiếp theo mở ra tư duy và trải nghiệm thi đấu sâu sắc hơn.
+          </p>
+        </div>
+
+        <!-- 4-Tier Roadmap Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Tier 1: NEWBIE (Highlighted Current Program) -->
+          <article class="bg-brand-green text-white p-7 rounded-[12px] flex flex-col justify-between ring-2 ring-brand-lime">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 2.0 – 2.5
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-brand-lime font-bold whitespace-nowrap">
+                  KHÓA HIỆN TẠI
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                NEWBIE
+              </h3>
+              <p class="text-brand-lime text-xs font-semibold uppercase tracking-wider mb-4">
+                Xây nền tảng kỹ thuật chuẩn
+              </p>
+              <ul class="space-y-2 text-white/85 text-[12.5px] leading-relaxed">
+                <li>• Nắm vững luật chơi và cấu trúc sân</li>
+                <li>• Chuẩn hóa cách cầm vợt và tư thế sẵn sàng</li>
+                <li>• Thực hiện đúng Forehand, Backhand, Serve, Return</li>
+                <li>• Làm quen kỹ thuật Dink, Volley và vùng Kitchen</li>
+                <li>• Tự tin tham gia trận đấu giao hữu đầu tiên</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/15 text-[11px] font-bold uppercase tracking-wider text-brand-lime">
+              Đạt chuẩn sau 10 buổi học
+            </div>
+          </article>
+
+          <!-- Tier 2: BEGINNER -->
+          <article class="bg-white text-brand-dark p-7 rounded-[12px] border border-gray-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 2.5 – 3.0
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold whitespace-nowrap">
+                  BƯỚC 02
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                BEGINNER
+              </h3>
+              <p class="text-brand-green text-xs font-semibold uppercase tracking-wider mb-4">
+                Ổn định kỹ thuật &amp; kiểm soát bóng
+              </p>
+              <ul class="space-y-2 text-brand-muted text-[12.5px] leading-relaxed">
+                <li>• Giữ nhịp đánh ổn định, giảm lỗi tự đánh hỏng</li>
+                <li>• Điều hướng và kiểm soát lực bóng chủ động</li>
+                <li>• Di chuyển đúng nhịp và chọn vị trí hợp lý</li>
+                <li>• Vận dụng chiến thuật đánh đôi cơ bản</li>
+                <li>• Phối hợp và giao tiếp ăn ý cùng đồng đội</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+              Chơi tự tin • Kiểm soát tốt hơn
+            </div>
+          </article>
+
+          <!-- Tier 3: ADVANCED -->
+          <article class="bg-white text-brand-dark p-7 rounded-[12px] border border-gray-200/80 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 3.0 – 4.0
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-gray-400 font-semibold whitespace-nowrap">
+                  BƯỚC 03
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                ADVANCED
+              </h3>
+              <p class="text-brand-green text-xs font-semibold uppercase tracking-wider mb-4">
+                Nâng tầm chiến thuật &amp; tư duy trận đấu
+              </p>
+              <ul class="space-y-2 text-brand-muted text-[12.5px] leading-relaxed">
+                <li>• Làm chủ đa dạng cú đánh: Drive, Drop, Dink, Lob</li>
+                <li>• Di chuyển linh hoạt, chuyển trạng thái công – thủ mượt</li>
+                <li>• Đọc tình huống nhanh và ra quyết định chính xác</li>
+                <li>• Điều chỉnh chiến thuật theo điểm yếu đối thủ</li>
+                <li>• Tự tin tranh tài tại các giải đấu phong trào</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] font-bold uppercase tracking-wider text-brand-dark">
+              Chơi thông minh • Ổn định hơn
+            </div>
+          </article>
+
+          <!-- Tier 4: PRO -->
+          <article class="bg-brand-dark text-white p-7 rounded-[12px] flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px] whitespace-nowrap">
+                  LEVEL 4.0+
+                </span>
+                <span class="text-[10px] uppercase tracking-wider text-white/50 font-semibold whitespace-nowrap">
+                  BƯỚC 04
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[28px] leading-none mb-1.5">
+                PRO
+              </h3>
+              <p class="text-brand-lime text-xs font-semibold uppercase tracking-wider mb-4">
+                Làm chủ cuộc chơi &amp; bản lĩnh thi đấu
+              </p>
+              <ul class="space-y-2 text-white/80 text-[12.5px] leading-relaxed">
+                <li>• Hoàn thiện kỹ thuật toàn diện với hiệu suất cao</li>
+                <li>• Biến hóa chiến thuật linh hoạt theo từng thế trận</li>
+                <li>• Giữ tâm lý vững vàng dưới áp lực điểm số</li>
+                <li>• Chủ động kiểm soát nhịp độ và áp đặt lối chơi</li>
+                <li>• Thi đấu giải cấp cao và lan tỏa cộng đồng</li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 text-[11px] font-bold uppercase tracking-wider text-brand-lime">
+              Chơi đẳng cấp • Truyền cảm hứng
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. BẢNG ĐÁNH GIÁ NEWBIE TƯƠNG TÁC (8 Tiêu Chí × 4 Cấp Độ, Page 15 PDF)
+    ====================================================================== -->
+    <section id="bang-danh-gia" class="bg-brand-dark text-white py-20 sm:py-24">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase mb-2.5">
+              KIỂM TRA TIẾN BỘ • LEVEL 2.0 – 2.5
+            </p>
+            <h2 class="font-display font-bold uppercase text-[36px] sm:text-[44px] leading-[1.05] tracking-tight">
+              BẢNG ĐÁNH GIÁ <span class="text-brand-limeBright">NEWBIE</span>
+            </h2>
+          </div>
+          <p class="text-[#9AA3A0] text-[13px] leading-[1.65] max-w-[400px]">
+            Chọn mức độ phản ánh đúng nhất khả năng hiện tại của bạn ở từng tiêu chí (hoặc dùng cùng chuyên gia đào tạo mỗi 4–6 buổi) để xem điểm số tổng quan.
+          </p>
+        </div>
+
+        <!-- Live Score Summary Bar -->
+        <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-6 sm:p-7 mb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-4 flex items-center gap-5">
+            <div class="w-20 h-20 rounded-[12px] bg-brand-green border border-brand-lime/40 flex flex-col items-center justify-center shrink-0">
+              <span id="assessment-percent" class="font-display font-extrabold text-3xl text-brand-lime leading-none">75%</span>
+              <span class="text-[9px] uppercase tracking-wider text-white/75 mt-1">ĐIỂM SỐ</span>
+            </div>
+            <div>
+              <span id="assessment-badge" class="inline-block bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-[12px] mb-1.5">
+                ĐẠT (70% – 85%)
+              </span>
+              <h3 id="assessment-title" class="font-display font-bold uppercase text-2xl text-white leading-tight">
+                ĐẠT YÊU CẦU NEWBIE
+              </h3>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <p id="assessment-desc" class="text-[#B5BEBB] text-[13px] leading-relaxed">
+              Bạn đã nắm vững các kỹ thuật cơ bản và luật chơi ổn định. Tiếp tục rèn luyện độ chính xác để sẵn sàng bước lên cấp độ Beginner (2.5 – 3.0).
+            </p>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2.5">
+            <button
+              type="button"
+              onclick="resetAssessment(1)"
+              class="border border-white/20 hover:border-white/50 text-white text-[10px] font-semibold uppercase tracking-wider px-3.5 py-2.5 rounded-[12px] transition-colors"
+            >
+              MỚI BẮT ĐẦU
+            </button>
+            <button
+              type="button"
+              onclick="resetAssessment(3)"
+              class="bg-brand-green hover:bg-brand-greenDark text-brand-lime text-[10px] font-bold uppercase tracking-wider px-3.5 py-2.5 rounded-[12px] transition-colors"
+            >
+              MẪU ĐẠT CHUẨN
+            </button>
+          </div>
+        </div>
+
+        <!-- 8 Interactive Rubric Rows -->
+        <div id="rubric-container" class="space-y-4">
+          <!-- Rendered by JS from rubricData -->
+        </div>
+
+        <!-- 4 Threshold Legend Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+          <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-4">
+            <p class="text-xs font-bold uppercase text-red-400">Dưới 50% • Cần cải thiện</p>
+            <p class="text-[12px] text-[#9AA3A0] mt-1">Cần luyện tập nhiều hơn các động tác nền tảng.</p>
+          </div>
+          <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-4">
+            <p class="text-xs font-bold uppercase text-amber-300">50% – 70% • Đang phát triển</p>
+            <p class="text-[12px] text-[#9AA3A0] mt-1">Đang tiến bộ rõ rệt, tiếp tục duy trì sự ổn định.</p>
+          </div>
+          <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-4">
+            <p class="text-xs font-bold uppercase text-brand-lime">70% – 85% • Đạt</p>
+            <p class="text-[12px] text-[#9AA3A0] mt-1">Đạt yêu cầu chương trình Newbie 10 buổi.</p>
+          </div>
+          <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-4">
+            <p class="text-xs font-bold uppercase text-emerald-300">Trên 85% • Tốt</p>
+            <p class="text-[12px] text-[#9AA3A0] mt-1">Tự tin thực hiện, sẵn sàng lên cấp độ tiếp theo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. FULL-WIDTH LIME CTA BANNER (Đồng bộ trang chủ)
+    ====================================================================== -->
+    <section class="bg-brand-lime text-brand-dark py-14 sm:py-16">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display font-bold uppercase text-[32px] sm:text-[38px] leading-[1.06] tracking-tight mb-2">
+            SẴN SÀNG BẮT ĐẦU LỘ TRÌNH<br />10 BUỔI CÙNG MR LỤM?
+          </h2>
+          <p class="text-brand-dark/85 text-[13px] leading-[1.6] max-w-[490px]">
+            Đăng ký buổi đánh giá đầu vào để Mr Lụm kiểm tra nền tảng hiện tại và sắp xếp lịch đào tạo 1 kèm 1 hoặc nhóm nhỏ phù hợp nhất với bạn.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="openBookingModal('Khóa Newbie 10 buổi (2.0 – 2.5)')"
+          class="bg-brand-dark hover:bg-brand-greenDark text-white font-bold text-[11px] tracking-wider uppercase px-6 py-4 rounded-[12px] inline-flex items-center gap-2 transition-colors shrink-0"
+        >
+          <span>ĐĂNG KÝ KHÓA NEWBIE NGAY</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       10. FOOTER (Đồng bộ 100% với trang chủ MR LỤM)
+  ====================================================================== -->
+  <footer id="lien-he" class="bg-brand-dark text-[#8E9895] pt-16 pb-8">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="md:col-span-6">
+          <a href="index.html" class="font-display font-extrabold text-[26px] text-white uppercase tracking-tight leading-none">
+            MR LỤM
+          </a>
+          <p class="text-[12.5px] leading-[1.65] max-w-[310px] mt-3.5 text-[#8E9895]">
+            Đào tạo Pickleball bài bản, có hệ thống.<br />
+            Giáo trình chuẩn hóa cho người mới bắt đầu và người chơi phong trào.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-3">
+          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
+            ĐIỀU HƯỚNG
+          </h3>
+          <ul class="space-y-2.5 text-[12.5px]">
+            <li><a href="index.html" class="hover:text-white transition-colors">Trang chủ MR Lụm</a></li>
+            <li><a href="#tong-quan" class="hover:text-white transition-colors">Tổng quan Newbie</a></li>
+            <li><a href="#chuong-trinh-10-buoi" class="hover:text-white transition-colors">Giáo trình 10 buổi</a></li>
+            <li><a href="#bang-danh-gia" class="hover:text-white transition-colors">Bảng đánh giá năng lực</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Links -->
+        <div class="md:col-span-3">
+          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
+            LIÊN HỆ
+          </h3>
+          <ul class="space-y-2.5 text-[12.5px]">
+            <li>
+              <button type="button" onclick="openBookingModal('Khóa Newbie 10 buổi (2.0 – 2.5)')" class="hover:text-white transition-colors">
+                Đăng ký khóa Newbie 10 buổi
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openBookingModal('Tư vấn lộ trình 1-1')" class="hover:text-white transition-colors">
+                Tư vấn đào tạo 1-1
+              </button>
+            </li>
+            <li class="text-[#8E9895]">TP. Hồ Chí Minh</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Strip -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.08em] uppercase text-[#66706D]">
+        <p>© 2026 MR LỤM PICKLEBALL. ALL RIGHTS RESERVED.</p>
+        <p>TRƯỚC KHI ĐÁNH HAY. HÃY ĐÁNH ĐÚNG.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE BOOKING MODAL
+  ====================================================================== -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+  >
+    <div class="bg-white w-full max-w-md rounded-[12px] overflow-hidden shadow-2xl border border-gray-200">
+      <div class="bg-brand-dark text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase">
+            MR LỤM PICKLEBALL
+          </p>
+          <h3 id="booking-modal-title" class="font-display font-bold uppercase text-2xl tracking-tight">
+            ĐĂNG KÝ KHÓA HỌC &amp; ĐÁNH GIÁ
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          aria-label="Đóng"
+          class="text-white/70 hover:text-white p-1.5 text-lg leading-none"
+        >
+          ✕
+        </button>
