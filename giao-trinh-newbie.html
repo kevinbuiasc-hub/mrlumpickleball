@@ -998,3 +998,1237 @@
         >
           ✕
         </button>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label for="booking-name" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Họ và tên *
+          </label>
+          <input
+            id="booking-name"
+            type="text"
+            required
+            placeholder="Nhập họ tên của bạn"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px]"
+          />
+        </div>
+
+        <div>
+          <label for="booking-phone" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Số điện thoại / Zalo *
+          </label>
+          <input
+            id="booking-phone"
+            type="tel"
+            required
+            placeholder="09xx xxx xxx"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px]"
+          />
+        </div>
+
+        <div>
+          <label for="booking-goal" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Chương trình quan tâm
+          </label>
+          <select
+            id="booking-goal"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px] bg-white"
+          >
+            <option value="Khóa Newbie 10 buổi (2.0 – 2.5)">Giáo trình Newbie 10 buổi (2.0 – 2.5)</option>
+            <option value="Kiểm tra & đánh giá trình độ">Buổi kiểm tra &amp; đánh giá đầu vào</option>
+            <option value="Khóa Beginner (2.5 – 3.0)">Khóa Beginner củng cố kỹ năng (2.5 – 3.0)</option>
+            <option value="Tư vấn lộ trình 1-1">Tư vấn đào tạo cá nhân 1 kèm 1</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="booking-format" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Hình thức học mong muốn
+          </label>
+          <select
+            id="booking-format"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px] bg-white"
+          >
+            <option value="1 kèm 1">Đào tạo cá nhân (1 kèm 1)</option>
+            <option value="Nhóm nhỏ (2–4 người)">Đào tạo nhóm nhỏ (2–4 người)</option>
+          </select>
+        </div>
+
+        <div id="booking-feedback" class="hidden bg-brand-sage border-l-4 border-brand-green p-3.5 text-xs text-brand-dark leading-relaxed rounded-[12px]"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="closeBookingModal()"
+            class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-gray-500 hover:text-brand-dark"
+          >
+            Đóng
+          </button>
+          <button
+            type="submit"
+            class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-[12px] transition-colors"
+          >
+            XÁC NHẬN ĐĂNG KÝ →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: FULL 10-SESSION SYLLABUS DATA, COURT INSPECTOR & RUBRIC
+  ====================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. DỮ LIỆU ĐẦY ĐỦ 10 BUỔI HỌC (Trích xuất chính xác từ Giáo trình PDF)
+    // -----------------------------------------------------------------------
+    const sessionsData = [
+      {
+        num: '01',
+        shortTitle: 'Làm quen Pickleball',
+        title: 'LÀM QUEN VỚI PICKLEBALL',
+        subtitle: 'HIỂU ĐÚNG TỪ ĐẦU • NỀN TẢNG CHO HÀNH TRÌNH DÀI HƠN',
+        outcomeSummary: 'Nắm được luật chơi cơ bản, cấu trúc sân, các khu vực quan trọng và cách tính điểm.',
+        quote: '“Mọi hành trình đều bắt đầu từ những bước nhỏ, nhưng đúng hướng.” — Mr Lụm',
+        objectives: [
+          'Hiểu Pickleball là gì và vì sao ngày càng phổ biến cho mọi lứa tuổi.',
+          'Nắm được cấu trúc sân và các khu vực quan trọng (Kitchen, Service Court, Baseline...).',
+          'Hiểu các quy tắc nền tảng: Serve, Return, Two-bounce rule (luật 2 nảy), Kitchen/NVZ.',
+          'Làm quen với vợt (paddle), bóng (ball) và tư thế sẵn sàng (Ready Position).',
+          'Biết di chuyển cơ bản (split step, di chuyển ngang trái/phải) và hình thành thói quen đúng ngay từ đầu.'
+        ],
+        techniques: [
+          {
+            heading: 'Tư thế sẵn sàng (Ready Position)',
+            items: [
+              'Hai chân rộng bằng vai, trọng tâm thấp, đầu gối hơi gập, thân trên thả lỏng.',
+              'Tay cầm vợt thoải mái (không quá chật), đặt trước người ở tầm bụng, mặt vợt hơi chếch lên trước.',
+              'Mắt luôn tập trung quan sát bóng và đối thủ.'
+            ]
+          },
+          {
+            heading: 'Di chuyển cơ bản & Quy tắc nền tảng',
+            items: [
+              'Split step: Nhún nhẹ hai chân đúng thời điểm đối thủ chuẩn bị chạm bóng để phản ứng nhanh.',
+              'Di chuyển trái/phải bằng bước ngắn, giữ thăng bằng, luôn duy trì tư thế sẵn sàng.',
+              'Luật 2 nảy: Bóng giao nảy 1 lần bên nhận → bóng trả giao nảy 1 lần bên giao → sau đó mới được volley.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Ready Position: Đứng đúng tư thế sẵn sàng, giữ 30 giây × 3 lần.',
+          'Split Step: Nhún chân liên tục đúng nhịp 30 giây × 3 lần.',
+          'Shadow Swing: Tập động tác đánh không bóng (10 lần Forehand, 10 lần Backhand).',
+          'Di chuyển trái/phải: Di chuyển ngang theo hiệu lệnh (30 giây × 3 lần).'
+        ],
+        homeDrills: [
+          'Tập tư thế sẵn sàng trước gương (5 phút/ngày).',
+          'Tập split step và bước di chuyển ngang tại chỗ (5 phút/ngày).',
+          'Xem lại sơ đồ kích thước sân (13,41 m × 6,10 m) và ôn lại luật 2 nảy.'
+        ],
+        mistakes: [
+          'Đứng thẳng người, trọng tâm cao, chân cứng.',
+          'Cầm vợt quá chật hoặc sai grip.',
+          'Nhầm lẫn ranh giới vùng Kitchen (2,13 m) và quên luật 2 nảy.'
+        ],
+        kpis: [
+          'Đứng đúng tư thế sẵn sàng và biết vị trí các khu vực trên sân.',
+          'Hiểu rõ two-bounce rule và luật vùng cấm volley (kitchen).',
+          'Thực hiện được split step và di chuyển ngang giữ thăng bằng.'
+        ]
+      },
+      {
+        num: '02',
+        shortTitle: 'Grip & Forehand',
+        title: 'GRIP, CONTACT POINT VÀ FOREHAND',
+        subtitle: 'NỀN TẢNG CHO MỌI CÚ ĐÁNH PHÍA THUẬN TAY',
+        outcomeSummary: 'Biết cách cầm vợt chuẩn Eastern, xác định contact point và đánh Forehand ổn định.',
+        quote: '“Cầm vợt đúng, chuẩn bị đúng, bạn sẽ đánh bóng nhẹ nhàng hơn và kiểm soát tốt hơn.” — Mr Lụm',
+        objectives: [
+          'Nắm được cách cầm vợt Eastern Forehand Grip đúng và thoải mái như bắt tay.',
+          'Hiểu và xác định chính xác điểm tiếp xúc bóng (contact point) phía trước thân người.',
+          'Thực hiện được cú Forehand cơ bản theo đúng 4 bước kỹ thuật.',
+          'Đưa bóng vào khu vực mục tiêu với độ ổn định cao và phục hồi tư thế nhanh.'
+        ],
+        techniques: [
+          {
+            heading: 'Eastern Forehand Grip & Contact Point',
+            items: [
+              'Đặt chữ V giữa ngón cái và ngón trỏ lên cạnh vát của cán vợt, lực cầm vừa phải, cổ tay linh hoạt.',
+              'Điểm tiếp xúc lý tưởng nằm phía trước thân người, ở tầm hông – thắt lưng, chạm vào tâm mặt vợt.',
+              'Đường đi của vợt (Swing path) từ thấp lên cao (low to high), không vung tay quá lớn.'
+            ]
+          },
+          {
+            heading: '4 Bước thực hiện Forehand',
+            items: [
+              '1. Preparation: Xoay vai, đưa vợt ra sau gọn gàng, mắt nhìn bóng.',
+              '2. Contact: Tiếp xúc bóng trước thân người, mặt vợt ổn định.',
+              '3. Follow-through: Vung vợt tự nhiên ra trước, hướng về mục tiêu.',
+              '4. Recovery: Nhanh chóng bước nhỏ trở về tư thế sẵn sàng.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Forehand tĩnh: Đứng cố định nhận bóng feed, thực hiện 20–30 bóng tập trung vào kỹ thuật.',
+          'Forehand có di chuyển: Di chuyển trái/phải, tiến/lùi đánh 20–30 bóng giữ thăng bằng.',
+          'Forehand chéo sân: Đánh 20 bóng chéo sân vào ô mục tiêu ưu tiên độ chính xác.',
+          'Forehand thẳng sân: Đánh 20 bóng dọc biên kiểm soát độ sâu và hướng bóng.'
+        ],
+        homeDrills: [
+          'Shadow swing Forehand: 3 hiệp × 15 lần tập xoay vai và đường vung từ thấp lên cao.',
+          'Tự feed hoặc tập với partner 50 bóng Forehand mỗi ngày.',
+          'Quay video cú đánh của bản thân để đối chiếu với kỹ thuật mẫu.'
+        ],
+        mistakes: [
+          'Cầm vợt quá chật; đứng chân thẳng thiếu thăng bằng.',
+          'Để bóng quá gần hoặc quá xa cơ thể; mở mặt vợt quá nhiều khiến bóng bay cao.',
+          'Vung tay quá rộng bằng lực cánh tay thay vì xoay thân người.'
+        ],
+        kpis: [
+          'Thực hiện đúng Eastern Grip và tư thế chuẩn bị.',
+          'Đánh bóng vào khu vực mục tiêu tối thiểu 8/10 bóng trong điều kiện feed ổn định.',
+          'Giữ được thăng bằng và chủ động phục hồi sau mỗi cú đánh.'
+        ]
+      },
+      {
+        num: '03',
+        shortTitle: 'Backhand cơ bản',
+        title: 'BACKHAND CƠ BẢN',
+        subtitle: 'TỰ TIN XỬ LÝ MỌI TÌNH HUỐNG – KHÔNG CÒN NÉ BÓNG BACKHAND',
+        outcomeSummary: 'Đánh bóng trái tay ổn định (1 tay hoặc 2 tay), không còn phản xạ né bóng trái.',
+        quote: '“Backhand không phải là điểm yếu. Nó chỉ yếu khi bạn không luyện nó.” — Mr Lụm',
+        objectives: [
+          'Hiểu vai trò chủ động của cú Backhand trong phòng thủ và tấn công.',
+          'Lựa chọn và nắm vững kỹ thuật Backhand cơ bản (One-handed hoặc Two-handed).',
+          'Thực hiện được cú Backhand ổn định với điểm tiếp xúc trước thân ngang hông.',
+          'Biết cách bước chân ngang/chéo đón bóng trái tay thay vì chạy vòng né bóng.'
+        ],
+        techniques: [
+          {
+            heading: 'Lựa chọn kiểu Backhand',
+            items: [
+              'One-handed Backhand (1 tay): Đơn giản, linh hoạt, tầm với xa hơn, phù hợp người mới làm quen.',
+              'Two-handed Backhand (2 tay): Ổn định và kiểm soát mặt vợt tốt hơn, hiệu quả khi gặp bóng nhanh/mạnh.'
+            ]
+          },
+          {
+            heading: '5 Bước kỹ thuật & Di chuyển Backhand',
+            items: [
+              '1. Preparation: Xoay nhẹ vai trái, đưa vợt ra sau, mắt theo dõi bóng sớm.',
+              '2. Contact point: Chạm bóng phía trước thân người ngang hông, mặt vợt hơi khép ổn định.',
+              '3. Swing path & Follow-through: Vung mượt từ sau ra trước, kết thúc hướng về mục tiêu.',
+              '4. Footwork & Recovery: Đưa chân trái bước lên trước (với người thuận tay phải), sau đó thu về ready position.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Backhand cố định: Đánh 20 bóng liên tục vào khu vực mục tiêu từ nguồn feed đều.',
+          'Backhand chéo sân: Tập kiểm soát hướng bóng chéo sân ổn định.',
+          'Backhand thẳng sân: Đánh dọc biên giữ độ sâu và quỹ đạo an toàn.',
+          'Forehand – Backhand luân phiên: Di chuyển ngang đánh xen kẽ 20–30 bóng liên tục.'
+        ],
+        homeDrills: [
+          'Shadow swing Backhand: 3 hiệp × 15 lần chú trọng động tác xoay vai.',
+          'Tự tập bóng vào tường hoặc với partner: 50 bóng Backhand.',
+          'Quay video kiểm tra khoảng cách từ cơ thể đến điểm chạm bóng.'
+        ],
+        mistakes: [
+          'Chạy vòng để né Backhand dẫn đến hở khoảng trống lớn trên sân.',
+          'Để bóng quá gần hoặc quá xa thân người; mặt vợt mở quá nhiều.',
+          'Đánh bằng lực tay mà thiếu xoay vai và bước chân trụ.'
+        ],
+        kpis: [
+          'Đạt tối thiểu 8/10 bóng Backhand vào khu vực mục tiêu khi feed ổn định.',
+          'Giữ thăng bằng tốt và không còn phản xạ né bóng trái tay đơn giản.',
+          'Chuyển đổi mượt mà giữa Forehand và Backhand.'
+        ]
+      },
+      {
+        num: '04',
+        shortTitle: 'Serve (Giao bóng)',
+        title: 'SERVE (GIAO BÓNG) CƠ BẢN',
+        subtitle: 'GIAO ĐÚNG LUẬT – ỔN ĐỊNH – CÓ MỤC TIÊU',
+        outcomeSummary: 'Thực hiện giao bóng đúng luật USA Pickleball, ổn định và điều chỉnh được điểm rơi.',
+        quote: '“Một cú serve tốt không cần quá mạnh, chỉ cần đúng luật, ổn định và có mục tiêu.” — Mr Lụm',
+        objectives: [
+          'Nắm chắc 100% quy định luật giao bóng (dưới thắt lưng, đầu vợt dưới cổ tay, sau baseline).',
+          'Thực hiện kỹ thuật giao bóng (Control Serve, Deep Serve, Placement Serve) chuẩn xác.',
+          'Giao bóng qua lưới ổn định và rơi đúng ô giao bóng chéo sân.',
+          'Hình thành nhịp thở và thói quen chuẩn bị ổn định trước mỗi lượt giao.'
+        ],
+        techniques: [
+          {
+            heading: 'Quy định luật giao bóng bắt buộc',
+            items: [
+              'Cả hai chân đứng phía sau đường biên cuối sân (không dẫm vạch) khi chạm bóng.',
+              'Đánh bóng dưới thắt lưng (dưới rốn) và đầu vợt phải thấp hơn cổ tay lúc tiếp xúc.',
+              'Giao chéo sân vào ô giao bóng đối diện, không được rơi vào vùng kitchen (chỉ giao 1 lượt).'
+            ]
+          },
+          {
+            heading: '4 Bước thực hiện & Mục tiêu chiến thuật',
+            items: [
+              '1. Chuẩn bị: Đứng sau baseline, chân trụ vững, thân hơi nghiêng trước.',
+              '2. Thả bóng: Thả bóng tự nhiên bằng tay không thuận, giữ nhịp ổn định.',
+              '3. Tiếp xúc & Kết thúc: Vung vợt từ dưới lên trước, hướng về mục tiêu rồi vào tư thế thủ.',
+              'Mục tiêu: Giao sâu về cuối sân hoặc nhắm vào backhand/góc xa của đối thủ.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Giao bóng qua lưới: Giao liên tục 10 bóng qua lưới an toàn.',
+          'Giao bóng vào ô: Thực hiện 10 bóng rơi chính xác vào ô giao bóng chéo.',
+          'Giao bóng sâu: Đưa 10 bóng về sát khu vực cuối sân đối phương.',
+          'Giao vào mục tiêu & tình huống: Chọn 2 điểm rơi (backhand, góc xa), mỗi điểm 10 bóng.'
+        ],
+        homeDrills: [
+          'Tự tập giao bóng 50 bóng/ngày ưu tiên đúng luật và nhịp thả bóng.',
+          'Thay đổi luân phiên 2–3 điểm rơi mục tiêu khác nhau.',
+          'Ghi chép tỷ lệ giao bóng thành công mỗi buổi để theo dõi tiến bộ.'
+        ],
+        mistakes: [
+          'Đánh bóng quá cao (trên thắt lưng) hoặc đầu vợt cao hơn cổ tay.',
+          'Dẫm lên đường biên cuối sân khi giao bóng.',
+          'Giao bóng rơi vào vùng kitchen hoặc mất thăng bằng sau khi giao.'
+        ],
+        kpis: [
+          'Thực hiện đúng 100% luật giao bóng USA Pickleball.',
+          'Đạt ít nhất 8/10 bóng qua lưới và tối thiểu 7/10 bóng vào đúng ô giao.',
+          'Chủ động điều chỉnh được hướng và độ sâu của cú giao.'
+        ]
+      },
+      {
+        num: '05',
+        shortTitle: 'Return of Serve',
+        title: 'RETURN OF SERVE (TRẢ GIAO BÓNG)',
+        subtitle: 'BIẾN CÚ TRẢ GIAO THÀNH LỢI THẾ – CHỦ ĐỘNG NGAY TỪ ĐẦU',
+        outcomeSummary: 'Trả giao bóng sâu, an toàn về cuối sân và hình thành thói quen di chuyển lên lưới.',
+        quote: '“Return không chỉ là trả bóng, mà là bước khởi đầu cho một pha bóng chủ động.” — Mr Lụm',
+        objectives: [
+          'Hiểu vai trò chiến thuật của cú return trong việc giành quyền kiểm soát lưới.',
+          'Thực hiện được 3 kiểu return cơ bản: Deep Return, Cross-court Return, Down-the-line Return.',
+          'Biết cách xử lý giao bóng mạnh, xoáy (spin), bóng cao (lob) hoặc bóng ngắn.',
+          'Hình thành phản xạ di chuyển nhanh lên khu vực lưới ngay sau khi trả giao bóng.'
+        ],
+        techniques: [
+          {
+            heading: 'Quy trình 5 bước thực hiện Return',
+            items: [
+              '1. Đọc tình huống: Quan sát tư thế và hướng mặt vợt của người giao bóng.',
+              '2. Di chuyển & vào vị trí: Đứng sau baseline 1–1,5 m, sẵn sàng bước đón bóng.',
+              '3. Chuẩn bị vợt sớm: Giữ mặt vợt ổn định, không vung tay quá rộng.',
+              '4. Tiếp xúc bóng: Đánh bóng trước thân, ưu tiên đưa bóng sâu và chéo sân.',
+              '5. Di chuyển lên (Return & Move): Trả bóng xong lập tức tiến lên gần vạch kitchen.'
+            ]
+          },
+          {
+            heading: 'Xử lý các dạng giao bóng khác nhau',
+            items: [
+              'Giao mạnh/nhanh: Giữ vợt chắc, block nhẹ mượn lực trả sâu.',
+              'Giao xoáy (spin): Quan sát quỹ đạo nảy, giữ mặt vợt ổn định, không vung lớn.',
+              'Giao cao (lob) hoặc ngắn: Lùi nhẹ đánh ở điểm tầm trung, hoặc bước nhanh lên đánh sớm giữ bóng thấp.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Return qua lưới: Trả 20 bóng qua lưới an toàn.',
+          'Return sâu: Trả 20 bóng về khu vực cuối sân đối phương.',
+          'Return chéo sân: Trả 20 bóng chéo sân hạn chế góc tấn công.',
+          'Return theo tình huống & di chuyển lên: Xử lý bóng mạnh/xoáy/ngắn và chạy lên vị trí sẵn sàng.'
+        ],
+        homeDrills: [
+          'Tập phản xạ return cùng tường hoặc partner 50 bóng/ngày.',
+          'Đặt mục tiêu đạt tỷ lệ 8/10 bóng trả vào sâu cuối sân.',
+          'Tập thói quen bước tiến 3–4 bước ngay sau mỗi cú shadow return.'
+        ],
+        mistakes: [
+          'Đứng quá gần baseline khiến bóng nảy sát người, đánh muộn sau thân.',
+          'Cố đánh trả quá mạnh dẫn đến mất kiểm soát hoặc mở mặt vợt làm bóng bay cao.',
+          'Đứng yên ở cuối sân sau khi return thay vì di chuyển lên lưới.'
+        ],
+        kpis: [
+          'Đạt tối thiểu 7/10 bóng return vào sân an toàn và có độ sâu.',
+          'Biết ưu tiên hướng return chéo sân/sâu để giảm rủi ro.',
+          'Tạo thành phản xạ di chuyển lên sau khi thực hiện cú return.'
+        ]
+      },
+      {
+        num: '06',
+        shortTitle: 'Đánh Drive cơ bản',
+        title: 'DRIVE (CÚ ĐÁNH GÂY ÁP LỰC)',
+        subtitle: 'TẠO ÁP LỰC – KIỂM SOÁT HƯỚNG BÓNG',
+        outcomeSummary: 'Thực hiện Forehand & Backhand Drive có độ sâu, kiểm soát hướng để tạo lợi thế.',
+        quote: '“Drive tốt không phải là đánh mạnh hơn, mà là đưa bóng đến đúng nơi bạn muốn.” — Mr Lụm',
+        objectives: [
+          'Hiểu đúng bản chất: Drive là cú đánh gây áp lực có kiểm soát, không phải đập càng mạnh càng tốt.',
+          'Nắm vững 6 điểm kỹ thuật của Forehand Drive và Backhand Drive.',
+          'Thực hành đánh Drive theo nhiều hướng: Cross-court, Down-the-line, Inside-out, Wide.',
+          'Nhận biết đúng thời điểm nên dùng Drive để tạo cơ hội tiến lên lưới (approach).'
+        ],
+        techniques: [
+          {
+            heading: '6 Yếu tố kỹ thuật của cú Drive chuẩn',
+            items: [
+              '1. Preparation sớm: Chuẩn bị vợt trước khi bóng nảy đến.',
+              '2. Shoulder rotation: Xoay vai và dùng lực xoay thân người thay vì chỉ dùng tay.',
+              '3. Contact point: Tiếp xúc phía trước thân ngang tầm hông.',
+              '4. Paddle path: Đường vung ổn định từ thấp lên cao tạo độ xoáy kiểm soát.',
+              '5 & 6. Balance & Recovery: Giữ thăng bằng trụ chân và thu về tư thế sẵn sàng.'
+            ]
+          },
+          {
+            heading: 'Khi nào nên sử dụng Drive?',
+            items: [
+              'Khi nhận được bóng nảy cao, thuận tay và có không gian tấn công.',
+              'Khi đối thủ đang đứng sâu cuối sân hoặc để lộ khoảng trống vị trí.',
+              'Dùng như cú đánh thứ 3 (Third Shot Drive) để ép đối thủ đỡ khó, tạo bóng bổng cho cú tiếp theo.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Drive cố định (5–10 phút): Tập trung vào xoay vai và quỹ đạo bóng thấp qua lưới.',
+          'Drive chéo sân (10–15 bóng/set): Giữ độ sâu và góc chéo an toàn.',
+          'Drive vào target (10–15 bóng/set): Nhắm chính xác vào các vùng mục tiêu đặt sẵn.',
+          'Drive + Di chuyển: Kết hợp bước chân di chuyển ngang/tiến sau khi drive.'
+        ],
+        homeDrills: [
+          'Shadow swing Drive: 3 hiệp × 15 lần tập kỹ thuật xoay vai và dừng vợt gọn.',
+          'Tập drive kiểm soát vào tường hoặc lưới: 50 bóng/ngày.',
+          'Quay video kiểm tra độ thăng bằng thân người khi chạm bóng.'
+        ],
+        mistakes: [
+          'Vung tay quá lớn và đánh bằng sức cánh tay khiến bóng dễ bay ra ngoài.',
+          'Mở mặt vợt quá nhiều làm bóng bay cao, tạo cơ hội cho đối thủ phản công.',
+          'Mất thăng bằng hoặc quên vị trí cơ thể sau khi đánh.'
+        ],
+        kpis: [
+          'Đạt tối thiểu 7/10 bóng Drive vào vùng mục tiêu trong điều kiện feed ổn định.',
+          'Tạo được bóng đi thấp qua lưới, có độ sâu và kiểm soát hướng.',
+          'Thực hiện tự tin cả Forehand Drive và Backhand Drive.'
+        ]
+      },
+      {
+        num: '07',
+        shortTitle: 'Dink gần lưới',
+        title: 'DINK (ĐÁNH BÓNG GẦN LƯỚI)',
+        subtitle: 'KIỂM SOÁT NHỊP ĐỘ – KIÊN NHẪN TẠO LỢI THẾ',
+        outcomeSummary: 'Thực hiện Dink mềm mại, giữ bóng thấp qua lưới và duy trì rally bền bỉ tại Kitchen.',
+        quote: '“Dink là nghệ thuật kiên nhẫn. Người kiểm soát được nhịp độ, sẽ kiểm soát được trận đấu.” — Mr Lụm',
+        objectives: [
+          'Hiểu vai trò chiến thuật của Dink: không ghi điểm ngay mà kéo đối thủ di chuyển và chờ sai lầm.',
+          'Thực hiện được Dink Forehand và Dink Backhand với cổ tay mềm mại.',
+          'Kiểm soát tốt lực đánh, hướng bóng (chéo sân, thẳng sân) và độ cao thấp sát mép lưới.',
+          'Duy trì được chuỗi rally dink 10–20 bóng liên tục với bước di chuyển nhỏ giữ thăng bằng.'
+        ],
+        techniques: [
+          {
+            heading: 'Tư thế & Cảm giác bóng khi Dink',
+            items: [
+              'Tư thế thấp: Hạ trọng tâm, đầu gối khuỵu, thân người hơi đổ về trước.',
+              'Tay cầm vợt lỏng, cổ tay mềm mại, mặt vợt hơi mở và giữ góc ổn định.',
+              'Đẩy vợt ngắn gọn từ vai/cánh tay, không vẩy cổ tay đột ngột.'
+            ]
+          },
+          {
+            heading: 'Quy trình 5 bước Dink hiệu quả',
+            items: [
+              '1. Chuẩn bị ở tư thế thấp sát vạch kitchen, vợt đặt trước thân.',
+              '2. Đưa vợt ra ngắn gọn, chạm bóng ở phía trước cơ thể.',
+              '3. Kiểm soát quỹ đạo thấp để bóng rơi gọn vào vùng kitchen của đối thủ.',
+              '4. Di chuyển bước nhỏ điều chỉnh vị trí và đưa vợt về sẵn sàng ngay lập tức.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Dink cố định: Tập cảm giác chạm bóng mềm, đưa bóng rơi đúng kitchen đối phương.',
+          'Dink chéo sân (Cross-court): Duy trì rally nhẹ 10–20 bóng theo đường chéo an toàn.',
+          'Dink thẳng sân (Down-the-line): Kiểm soát lực để bóng không bay dài ra giữa sân.',
+          'Dink di chuyển: Di chuyển trái/phải, tiến/lùi liên tục trong khi duy trì rally.'
+        ],
+        homeDrills: [
+          'Tập dink mềm vào tường 50 bóng/ngày (kẻ vạch cao 86,4 cm làm mốc lưới).',
+          'Shadow swing dink: 3 hiệp × 15 lần giữ trọng tâm thấp.',
+          'Ghi nhớ công thức: “Đánh nhẹ – Giữ bóng thấp – Nhằm vào kitchen”.'
+        ],
+        mistakes: [
+          'Đứng thẳng lưng, cứng tay và đánh bóng quá mạnh làm bóng nảy cao.',
+          'Mở mặt vợt quá nhiều khiến bóng bay sâu vào giữa sân (vùng dễ bị tấn công).',
+          'Đứng im một chỗ thay vì bước chân nhỏ điều chỉnh theo bóng.'
+        ],
+        kpis: [
+          'Duy trì được tối thiểu 10 bóng dink liên tục qua lưới.',
+          'Bóng rơi gọn trong khu vực kitchen của đối thủ với độ cao an toàn.',
+          'Kiểm soát được cả hướng dink chéo sân và thẳng sân.'
+        ]
+      },
+      {
+        num: '08',
+        shortTitle: 'Volley & Kitchen',
+        title: 'VOLLEY VÀ KHU VỰC KITCHEN',
+        subtitle: 'KIỂM SOÁT KHU VỰC LƯỚI – CHƠI AN TOÀN, CHƠI THÔNG MINH',
+        outcomeSummary: 'Nắm vững luật NVZ, thực hiện Punch/Block Volley chắc tay và làm chủ khu vực lưới.',
+        quote: '“Lưới là nơi tạo ra cơ hội. Người kiểm soát được khu vực lưới, kiểm soát được thế trận.” — Mr Lụm',
+        objectives: [
+          'Hiểu chính xác luật khu vực Kitchen / Non-Volley Zone (7 feet / 2,13 m).',
+          'Thực hiện thành thạo các cú Volley cơ bản: Punch Volley, Block Volley, Forehand & Backhand Volley.',
+          'Kiểm soát bóng tốc độ nhanh tại khu vực gần lưới với động tác ngắn gọn.',
+          'Phân biệt rõ tình huống nào nên Volley tấn công/đỡ và tình huống nào nên Dink.'
+        ],
+        techniques: [
+          {
+            heading: '3 Nguyên tắc luật Kitchen (NVZ) bắt buộc nhớ',
+            items: [
+              '1. Kitchen rộng 2,13 m (7 ft) tính từ lưới về mỗi bên sân.',
+              '2. Không được volley nếu chân, vợt hoặc trang phục chạm vạch/vùng kitchen (kể cả quán tính sau khi đánh).',
+              '3. Được phép bước vào kitchen để đánh những quả bóng đã chạm đất nảy lên.'
+            ]
+          },
+          {
+            heading: 'Các kiểu Volley & Tư thế trên lưới',
+            items: [
+              'Tư thế: Đứng sát ngoài vạch kitchen, chân rộng bằng vai, gối khuỵu, vợt giơ cao ngang ngực.',
+              'Punch Volley: Động tác đẩy ngắn gọn về trước, phù hợp bóng ngang ngực.',
+              'Block Volley: Giữ mặt vợt chắc chắn để hấp thụ lực khi đối thủ đánh mạnh.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Volley cố định (20–30 bóng): Đứng sát vạch kitchen tập kiểm soát hướng và lực.',
+          'Volley phản xạ (20–30 bóng): Xử lý bóng feed ngẫu nhiên giữ vợt trước ngực.',
+          'Volley + Di chuyển: Di chuyển ngang trái/phải thực hiện volley giữ thăng bằng.',
+          'Chuyển đổi Dink – Volley – Dink: Rèn khả năng chuyển trạng thái linh hoạt tại lưới.'
+        ],
+        homeDrills: [
+          'Tập volley liên tục với tường 100 bóng/ngày (không để bóng chạm đất).',
+          'Tập phản xạ tay nhanh cùng partner ở cự ly ngắn.',
+          'Luôn kiểm tra vị trí mũi giày cách vạch kitchen 5–10 cm trước khi vung vợt.'
+        ],
+        mistakes: [
+          'Bước chân chạm vạch kitchen hoặc theo quán tính lao vào kitchen sau khi volley.',
+          'Vung tay quá rộng như đánh cuối sân làm mất kiểm soát và chậm hồi vị.',
+          'Hạ thấp đầu vợt dưới thắt lưng sau mỗi cú đánh.'
+        ],
+        kpis: [
+          'Duy trì được 20 cú volley liên tiếp với tỷ lệ lỗi thấp.',
+          'Tuyệt đối không vi phạm luật chân chạm vùng kitchen.',
+          'Biết chuyển đổi hợp lý giữa volley và dink tùy theo độ cao của bóng.'
+        ]
+      },
+      {
+        num: '09',
+        shortTitle: 'Di chuyển lên Kitchen',
+        title: 'DI CHUYỂN VÀ LÊN KITCHEN',
+        subtitle: 'TỪ ĐÁNH BÓNG ĐẾN DI CHUYỂN CÓ MỤC ĐÍCH',
+        outcomeSummary: 'Biết thời điểm lên lưới chuẩn xác sau Return/Drop và di chuyển đồng bộ theo cặp.',
+        quote: '“Trong đánh đôi, bạn không bao giờ di chuyển một mình.” — Mr Lụm',
+        objectives: [
+          'Hiểu tầm quan trọng của việc chiếm lĩnh vạch Kitchen trong chiến thuật Pickleball.',
+          'Nắm vững các kỹ thuật di chuyển: Split step, Side step (ngang), tiến lên và lùi phòng thủ.',
+          'Biết chính xác thời điểm tiến lên kitchen sau Return, Third Shot Drop hoặc Drive.',
+          'Học cách di chuyển đồng bộ, giữ khoảng cách ngang và giao tiếp với đồng đội (partner).'
+        ],
+        techniques: [
+          {
+            heading: 'Lộ trình lên Kitchen theo từng tình huống',
+            items: [
+              'Người giao bóng (Sau Serve): Đứng lại sau baseline chờ bóng trả giao nảy 1 lần (luật 2 nảy), rồi mới đánh bóng 3 và lên lưới.',
+              'Người trả giao (Sau Return): Đánh return sâu xong lập tức tiến nhanh lên vạch kitchen.',
+              'Sau Third Shot Drop / Drive: Khi bóng rơi thấp an toàn vào kitchen đối thủ, cả 2 người cùng tiến lên.'
+            ]
+          },
+          {
+            heading: 'Nguyên tắc di chuyển theo cặp (Đánh đôi)',
+            items: [
+              'Di chuyển cùng nhau như sợi dây vô hình nối giữa 2 người để che kín khoảng trống giữa sân.',
+              'Thực hiện split step dừng lại ngay khi đối thủ chạm bóng, không vừa chạy vừa đánh.',
+              'Chủ động giao tiếp gọi bóng (“Tôi!”, “Của bạn!”) để tránh va chạm hoặc bỏ bóng.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Drill Return → Lên Kitchen: Trả giao bóng sâu và chạy lên dừng đúng vạch kitchen (split step).',
+          'Drill Third Shot Drop → Tiến lưới: Bỏ nhỏ vào kitchen và cùng partner đồng bộ tiến lên.',
+          'Di chuyển ngang đồng bộ theo cặp: Giữ khoảng cách 2,5–3 m di chuyển trái/phải theo hướng bóng.',
+          'Chuyển đổi công – thủ: Lên kitchen giữ lưới và lùi bước nhỏ khi bị đối thủ lob/ép bóng.'
+        ],
+        homeDrills: [
+          'Tập split step: 3 hiệp × 20 lần kết hợp bước tiến 3 bước và dừng thăng bằng.',
+          'Tập di chuyển tiến/lùi/ngang 5 phút mỗi ngày.',
+          'Xem lại video trận đánh đôi để quan sát sự đồng bộ vị trí giữa 2 đồng đội.'
+        ],
+        mistakes: [
+          'Đứng yên ở cuối sân sau khi trả giao bóng hoặc chạy lên lưới khi bóng còn đang bay cao.',
+          'Vẫn đang chạy lao về trước khi đối thủ đánh bóng khiến không kịp dừng thăng bằng.',
+          'Một người lên lưới còn một người đứng cuối sân tạo lỗ hổng lớn ở giữa.'
+        ],
+        kpis: [
+          'Thực hiện đúng split step dừng thăng bằng trước khi đối thủ chạm bóng.',
+          'Chủ động lên kitchen đúng thời điểm sau cú return và cú drop.',
+          'Giữ được sự kết nối và giao tiếp nhịp nhàng với đồng đội trong đánh đôi.'
+        ]
+      },
+      {
+        num: '10',
+        shortTitle: 'Tổng hợp & Thi đấu',
+        title: 'TỔNG HỢP VÀ KIỂM TRA CUỐI KHÓA',
+        subtitle: 'TỰ TIN CHƠI ĐƯỢC – SẴN SÀNG CHO HÀNH TRÌNH TIẾP THEO',
+        outcomeSummary: 'Kết hợp toàn bộ kỹ thuật, chơi game 11 điểm thực tế và nhận đánh giá tốt nghiệp.',
+        quote: '“Hôm nay bạn hoàn thành 10 buổi học, ngày mai bạn có thể là một phiên bản tốt hơn của chính mình.” — Mr Lụm',
+        objectives: [
+          'Ôn tập và hệ thống hóa toàn bộ kỹ thuật đã học trong 9 buổi trước.',
+          'Kiểm tra, đánh giá khách quan năng lực thực hiện từng kỹ thuật cơ bản.',
+          'Thực hành thi đấu game 11 điểm thực tế với cường độ và chiến thuật phù hợp.',
+          'Xây dựng lộ trình rèn luyện tiếp theo (Drill, Round Robin hoặc khóa Beginner 2.5–3.0).'
+        ],
+        techniques: [
+          {
+            heading: 'Quy trình 5 bước kiểm tra cuối khóa',
+            items: [
+              '1. Warm-up (10 phút): Khởi động khớp, di chuyển làm nóng và rally nhẹ.',
+              '2. Kiểm tra kỹ thuật: Serve, Return, Forehand/Backhand Drive, Drop, Dink, Volley & Lên Kitchen.',
+              '3. Tình huống thực tế: Chơi điểm theo tình huống tấn công và phòng thủ.',
+              '4 & 5. Đánh giá tổng hợp: Nhận bảng điểm 8 tiêu chí từ Mr Lụm và định hướng bước tiếp theo.'
+            ]
+          },
+          {
+            heading: 'Gợi ý duy trì sau khi hoàn thành 10 buổi',
+            items: [
+              'Tham gia các buổi Drill cùng Mr Lụm để rèn kỹ thuật chuyên sâu và sửa lỗi.',
+              'Tham gia giao lưu Round Robin hàng tháng để cọ xát tâm lý thi đấu thực tế.',
+              'Tiếp tục nâng cấp lên chương trình Beginner (2.5 – 3.0) khi đạt trên 70–85% tiêu chí.'
+            ]
+          }
+        ],
+        courtDrills: [
+          'Rally tự do: Duy trì 20–30 cú đánh liên tục giữ bóng trong sân với sự kiên nhẫn.',
+          'Tình huống có mục tiêu: Xử lý chuỗi bóng theo kịch bản chiến thuật do chuyên gia đưa ra.',
+          'Chơi điểm ngắn & Game 11 điểm: Thi đấu đánh đôi hoàn chỉnh áp dụng đúng luật và cách tính điểm.',
+          'Bài tập di chuyển tổng hợp: Phối hợp ngang, tiến lên kitchen và lùi về baseline.'
+        ],
+        homeDrills: [
+          'Tự ôn luyện lại những kỹ thuật còn đạt dưới 70% trong bảng đánh giá.',
+          'Duy trì thói quen giao bóng 50 quả/ngày và giao lưu rally cùng bạn chơi.',
+          'Ghi chú lại những tình huống thực tế trên sân để trao đổi thêm cùng Mr Lụm.'
+        ],
+        mistakes: [
+          'Tâm lý căng thẳng khi vào trận đấu thật làm quên tư thế sẵn sàng và luật 2 nảy.',
+          'Vội vàng dứt điểm khi chưa lên đủ vị trí tại vạch kitchen.',
+          'Thiếu giao tiếp gọi bóng với đồng đội trong các pha bóng giữa sân.'
+        ],
+        kpis: [
+          'Thực hiện đúng và ổn định các kỹ thuật cơ bản trong tình huống trận đấu.',
+          'Nắm vững luật chơi, cách tính điểm và di chuyển giữ thăng bằng tốt.',
+          'Đạt mức “Đạt” (70–85%) hoặc “Tốt” (>85%) trên Bảng Đánh Giá Newbie.'
+        ]
+      }
+    ];
+
+    let activeSessionIndex = 0;
+    let isAllSessionsMode = false;
+
+    // Render 10 Outcome Quick-Jump Cards in Overview Section
+    function renderOutcomesGrid() {
+      const grid = document.getElementById('outcomes-grid');
+      if (!grid) return;
+
+      grid.innerHTML = sessionsData
+        .map(
+          (s, idx) => `
+          <button
+            type="button"
+            onclick="jumpToSession(${idx})"
+            class="group text-left bg-brand-surface hover:bg-brand-green p-4 rounded-[12px] border border-gray-200/80 hover:border-brand-green transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="font-display font-extrabold text-lg text-brand-green group-hover:text-brand-lime transition-colors">
+                  BUỔI ${s.num}
+                </span>
+                <span class="text-xs text-gray-400 group-hover:text-brand-lime transition-colors">→</span>
+              </div>
+              <h4 class="font-bold text-[13px] text-brand-dark group-hover:text-white leading-snug mb-1.5 transition-colors">
+                ${s.shortTitle}
+              </h4>
+              <p class="text-[11.5px] text-brand-muted group-hover:text-white/80 leading-relaxed transition-colors">
+                ${s.outcomeSummary}
+              </p>
+            </div>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    // Render Session Tabs (01 -> 10)
+    function renderSessionTabs() {
+      const tabsEl = document.getElementById('session-tabs');
+      if (!tabsEl) return;
+
+      tabsEl.innerHTML = sessionsData
+        .map((s, idx) => {
+          const isActive = idx === activeSessionIndex;
+          return `
+            <button
+              type="button"
+              onclick="selectSession(${idx})"
+              class="text-left px-3.5 py-3 rounded-[12px] border transition-all ${
+                isActive
+                  ? 'bg-brand-lime text-brand-dark border-brand-lime font-bold shadow-lg'
+                  : 'bg-[#1B2220] text-white/80 border-white/10 hover:border-brand-lime/50 hover:text-white'
+              }"
+            >
+              <span class="block text-[9.5px] uppercase tracking-wider ${
+                isActive ? 'text-brand-dark/75 font-extrabold' : 'text-brand-lime font-semibold'
+              }">
+                BUỔI ${s.num}
+              </span>
+              <span class="block text-[11.5px] font-semibold truncate mt-0.5">
+                ${s.shortTitle}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // Build HTML for a Single Session Card
+    function buildSessionCardHTML(session, index, showNavControls) {
+      const prevDisabled = index === 0;
+      const nextDisabled = index === sessionsData.length - 1;
+
+      return `
+        <article class="bg-[#1B2220] border border-white/10 rounded-[12px] overflow-hidden">
+          <!-- Session Top Banner -->
+          <div class="bg-gradient-to-r from-[#0F5943] to-[#133A2E] px-6 sm:px-8 py-6 border-b border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2.5 mb-2">
+                <span class="bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-[12px]">
+                  BUỔI ${session.num} / 10
+                </span>
+                <span class="text-white/80 text-[10.5px] font-semibold uppercase tracking-[0.12em]">
+                  ${session.subtitle}
+                </span>
+              </div>
+              <h3 class="font-display font-bold uppercase text-[30px] sm:text-[36px] text-white leading-tight tracking-tight">
+                ${session.title}
+              </h3>
+            </div>
+
+            ${
+              showNavControls
+                ? `
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onclick="selectSession(${index - 1})"
+                  ${prevDisabled ? 'disabled' : ''}
+                  class="px-3.5 py-2 rounded-[12px] text-[11px] font-bold uppercase tracking-wider border ${
+                    prevDisabled
+                      ? 'border-white/10 text-white/25 cursor-not-allowed'
+                      : 'border-white/25 text-white hover:border-brand-lime hover:text-brand-lime'
+                  } transition-colors"
+                >
+                  ← BUỔI TRƯỚC
+                </button>
+                <button
+                  type="button"
+                  onclick="selectSession(${index + 1})"
+                  ${nextDisabled ? 'disabled' : ''}
+                  class="px-3.5 py-2 rounded-[12px] text-[11px] font-bold uppercase tracking-wider border ${
+                    nextDisabled
+                      ? 'border-white/10 text-white/25 cursor-not-allowed'
+                      : 'bg-brand-lime text-brand-dark border-brand-lime hover:bg-brand-limeHover'
+                  } transition-colors"
+                >
+                  BUỔI TIẾP →
+                </button>
+              </div>
+            `
+                : ''
+            }
+          </div>
+
+          <!-- Session Body Content -->
+          <div class="p-6 sm:p-8 space-y-8">
+            <!-- Coach Quote -->
+            <div class="bg-black/30 border-l-4 border-brand-lime px-5 py-3.5 rounded-[12px] text-[13px] text-[#D7E0DD] italic">
+              ${session.quote}
+            </div>
+
+            <!-- Row 1: Mục tiêu buổi học + Nội dung kỹ thuật -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Mục tiêu buổi học -->
+              <div class="lg:col-span-5 bg-[#141918] border border-white/10 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  01 / MỤC TIÊU BUỔI HỌC
+                </p>
+                <h4 class="font-display font-bold uppercase text-xl text-white mb-4">
+                  TRỌNG TÂM CẦN ĐẠT
+                </h4>
+                <ul class="space-y-2.5 text-[13px] text-[#C8D1CE] leading-relaxed">
+                  ${session.objectives
+                    .map(
+                      (obj) => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-brand-lime font-bold mt-0.5">✓</span>
+                      <span>${obj}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <!-- Nội dung kỹ thuật -->
+              <div class="lg:col-span-7 bg-[#141918] border border-white/10 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  02 / KIẾN THỨC &amp; KỸ THUẬT CỐT LÕI
+                </p>
+                <h4 class="font-display font-bold uppercase text-xl text-white mb-4">
+                  NỘI DUNG ĐÀO TẠO CHI TIẾT
+                </h4>
+                <div class="space-y-5">
+                  ${session.techniques
+                    .map(
+                      (tech) => `
+                    <div>
+                      <h5 class="text-xs font-bold uppercase tracking-wider text-brand-limeBright mb-2">
+                        ${tech.heading}
+                      </h5>
+                      <ul class="space-y-1.5 text-[13px] text-[#B5BEBB] leading-relaxed">
+                        ${tech.items.map((item) => `<li>• ${item}</li>`).join('')}
+                      </ul>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Bài tập trên sân + Bài tập về nhà -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-[#141918] border border-white/10 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  03 / BÀI TẬP THỰC HÀNH TRÊN SÂN
+                </p>
+                <h4 class="font-display font-bold uppercase text-xl text-white mb-3.5">
+                  DRILLS CÙNG MR LỤM
+                </h4>
+                <ul class="space-y-2 text-[13px] text-[#C8D1CE] leading-relaxed">
+                  ${session.courtDrills
+                    .map(
+                      (drill, dIdx) => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="bg-brand-green text-brand-lime text-[10px] font-bold px-2 py-0.5 rounded-[12px] mt-0.5 shrink-0">
+                        0${dIdx + 1}
+                      </span>
+                      <span>${drill}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <div class="bg-[#141918] border border-white/10 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  04 / BÀI TẬP VỀ NHÀ (HOME PRACTICE)
+                </p>
+                <h4 class="font-display font-bold uppercase text-xl text-white mb-3.5">
+                  TỰ RÈN LUYỆN GIỮA CÁC BUỔI
+                </h4>
+                <ul class="space-y-2.5 text-[13px] text-[#C8D1CE] leading-relaxed">
+                  ${session.homeDrills
+                    .map(
+                      (home) => `
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-brand-lime font-bold">→</span>
+                      <span>${home}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Row 3: Lỗi thường gặp & Tiêu chí đạt chuẩn -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-red-950/25 border border-red-400/25 rounded-[12px] p-6">
+                <p class="text-red-300 text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  05 / LỖI THƯỜNG GẶP CẦN TRÁNH
+                </p>
+                <ul class="space-y-2 text-[13px] text-white/85 leading-relaxed">
+                  ${session.mistakes
+                    .map(
+                      (m) => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-red-400 font-bold">✕</span>
+                      <span>${m}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+
+              <div class="bg-brand-green/25 border border-brand-lime/35 rounded-[12px] p-6">
+                <p class="text-brand-lime text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                  06 / TIÊU CHÍ ĐẠT CHUẨN BUỔI ${session.num}
+                </p>
+                <ul class="space-y-2 text-[13px] text-white leading-relaxed">
+                  ${session.kpis
+                    .map(
+                      (k) => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-brand-lime font-bold">★</span>
+                      <span>${k}</span>
+                    </li>
+                  `
+                    )
+                    .join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSessionDetail() {
+      const container = document.getElementById('session-detail-container');
+      const tabsWrapper = document.getElementById('session-tabs-wrapper');
+      const modeBtn = document.getElementById('view-mode-btn');
+      if (!container) return;
+
+      if (isAllSessionsMode) {
+        tabsWrapper.classList.add('hidden');
+        modeBtn.textContent = 'CHẾ ĐỘ XEM TỪNG BUỔI';
+        container.innerHTML = sessionsData
+          .map((s, idx) => buildSessionCardHTML(s, idx, false))
+          .join('');
+      } else {
+        tabsWrapper.classList.remove('hidden');
+        modeBtn.textContent = 'HIỂN THỊ TẤT CẢ 10 BUỔI';
+        renderSessionTabs();
+        container.innerHTML = buildSessionCardHTML(
+          sessionsData[activeSessionIndex],
+          activeSessionIndex,
+          true
+        );
+      }
+    }
+
+    function selectSession(index) {
+      if (index < 0 || index >= sessionsData.length) return;
+      activeSessionIndex = index;
+      isAllSessionsMode = false;
+      renderSessionDetail();
+    }
+
+    function jumpToSession(index) {
+      selectSession(index);
+      const section = document.getElementById('chuong-trinh-10-buoi');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleSyllabusViewMode() {
+      isAllSessionsMode = !isAllSessionsMode;
+      renderSessionDetail();
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. SƠ ĐỒ SÂN TƯƠNG TÁC (Interactive Court Zones)
+    // -----------------------------------------------------------------------
+    const courtZoneDetails = {
+      kitchen:
+        '<strong>Kitchen / Non-Volley Zone (2,13 m / 7 ft tính từ lưới):</strong> Là vùng cấm đánh bóng trên không (volley). Bạn được phép đứng trong kitchen, nhưng tuyệt đối không để chân, vợt hoặc trang phục chạm vạch/vùng kitchen khi thực hiện cú volley (kể cả quán tính sau cú đánh). Chỉ được đánh bóng trong kitchen sau khi bóng đã nảy.',
+      service:
+        '<strong>Ô Giao Bóng — Service Court (Trái & Phải):</strong> Được chia đôi bởi đường Centerline. Khi giao bóng, bạn phải đứng sau Baseline và đưa bóng bay qua vùng Kitchen rơi gọn vào ô giao bóng chéo sân của đối phương. Bóng chạm vạch biên hoặc vạch giữa đều tính trong sân, riêng chạm vạch Kitchen khi giao bóng bị tính lỗi.',
+      net:
+        '<strong>Lưới (Net) & Kích Thước Chuẩn USA Pickleball:</strong> Sân dài 13,41 m (44 ft) và rộng 6,10 m (20 ft) dùng chung cho cả đánh đơn và đánh đôi. Chiều cao lưới tại chính giữa sân là 86,4 cm (34 in) và tại hai cột biên là 91,4 cm (36 in).'
+    };
+
+    function selectCourtZone(zoneKey) {
+      const infoEl = document.getElementById('court-zone-info');
+      if (infoEl && courtZoneDetails[zoneKey]) {
+        infoEl.innerHTML = courtZoneDetails[zoneKey];
+      }
+
+      document.querySelectorAll('.zone-pill').forEach((btn) => {
+        btn.classList.remove('bg-brand-green', 'text-white');
+        btn.classList.add('bg-brand-surface', 'text-brand-dark');
+      });
+
+      const activeBtn = document.getElementById('zone-btn-' + zoneKey);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-brand-surface', 'text-brand-dark');
+        activeBtn.classList.add('bg-brand-green', 'text-white');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. BẢNG ĐÁNH GIÁ NEWBIE TƯƠNG TÁC (8 Tiêu Chí × 4 Cấp Độ - Page 15 PDF)
+    // -----------------------------------------------------------------------
+    const rubricData = [
+      {
+        criterion: 'Cầm vợt (Grip)',
+        levels: [
+          'Cầm vợt chưa đúng, còn lỏng, dễ bị xoay vợt khi đánh.',
+          'Cầm vợt đúng kiểu cơ bản nhưng chưa ổn định.',
+          'Cầm vợt đúng, ổn định trong hầu hết các tình huống.',
+          'Cầm vợt chắc chắn, linh hoạt và tự điều chỉnh phù hợp.'
+        ]
+      },
+      {
+        criterion: 'Tư thế & Di chuyển (Footwork)',
+        levels: [
+          'Di chuyển chậm, thường đứng im khi đánh bóng.',
+          'Biết di chuyển nhưng còn lúng túng, chưa kịp vị trí.',
+          'Di chuyển chủ động, về đúng vị trí sẵn sàng sau khi đánh.',
+          'Di chuyển mượt, giữ thăng bằng tốt, luôn sẵn sàng cho bóng tiếp.'
+        ]
+      },
+      {
+        criterion: 'Đánh bóng cơ bản (Groundstroke)',
+        levels: [
+          'Khó kiểm soát bóng, bóng thường bay ra ngoài hoặc quá thấp.',
+          'Đánh qua lưới được nhưng chưa ổn định, lực chưa đều.',
+          'Đánh bóng qua lưới ổn định, kiểm soát được hướng và lực cơ bản.',
+          'Đánh bóng kiểm soát tốt, hướng bóng ổn định, rất ít lỗi.'
+        ]
+      },
+      {
+        criterion: 'Giao bóng (Serve)',
+        levels: [
+          'Chưa giao bóng đúng luật (thường mắc lỗi kỹ thuật/vạch).',
+          'Giao được bóng qua lưới nhưng còn thiếu lực, thiếu ổn định.',
+          'Giao bóng đúng luật, ổn định rơi vào đúng ô giao bóng.',
+          'Giao bóng ổn định, chủ động thay đổi hướng và độ sâu.'
+        ]
+      },
+      {
+        criterion: 'Trả giao bóng (Return)',
+        levels: [
+          'Thường để bóng nảy 2 lần hoặc đánh hỏng khi trả giao.',
+          'Trả được bóng qua lưới nhưng chưa ổn định độ sâu.',
+          'Trả giao bóng ổn định, đưa bóng vào sân an toàn.',
+          'Trả giao bóng chủ động, kiểm soát hướng, độ sâu và lên lưới.'
+        ]
+      },
+      {
+        criterion: 'Dink (Đánh gần lưới)',
+        levels: [
+          'Khó kiểm soát lực, bóng thường quá cao hoặc rơi vào lưới.',
+          'Đánh được dink qua lưới nhưng chưa ổn định nhịp độ.',
+          'Kiểm soát được dink, bóng qua lưới với độ cao an toàn.',
+          'Dink ổn định, kiên nhẫn điều chỉnh lực và hướng kéo đối thủ.'
+        ]
+      },
+      {
+        criterion: 'Hiểu luật cơ bản',
+        levels: [
+          'Chưa nắm rõ luật (kitchen, luật 2 nảy, cách tính điểm).',
+          'Biết luật cơ bản nhưng còn nhầm lẫn ở một số tình huống.',
+          'Hiểu và áp dụng đúng luật cơ bản trong khi chơi.',
+          'Nắm vững luật, tự tin xử lý mọi tình huống trong game.'
+        ]
+      },
+      {
+        criterion: 'Tinh thần & Thái độ',
+        levels: [
+          'Còn ngại, thiếu tự tin, dễ nản khi mắc lỗi.',
+          'Có cố gắng luyện tập, đôi khi còn mất tập trung.',
+          'Tích cực, chủ động học hỏi và tiếp thu góp ý từ HLV.',
+          'Luôn giữ tinh thần tích cực, chủ động rèn luyện và hỗ trợ bạn chơi.'
+        ]
+      }
+    ];
+
+    const levelNames = ['Cần cải thiện', 'Đang phát triển', 'Đạt', 'Tốt'];
+    // Default sample scores (each value 1..4; 8 * 3 = 24/32 = 75% "Đạt")
+    let userScores = [3, 3, 3, 3, 3, 3, 3, 3];
+
+    function renderRubric() {
+      const container = document.getElementById('rubric-container');
+      if (!container) return;
+
+      container.innerHTML = rubricData
+        .map((row, rIdx) => {
+          const selectedLevel = userScores[rIdx];
+          return `
+            <div class="bg-[#1B2220] border border-white/10 rounded-[12px] p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-3">
+                  <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">
+                    0${rIdx + 1}
+                  </span>
+                  <h4 class="font-display font-bold uppercase text-xl text-white tracking-wide">
+                    ${row.criterion}
+                  </h4>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-lime">
+                  Mức chọn: ${levelNames[selectedLevel - 1]} (${selectedLevel}/4)
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                ${row.levels
+                  .map((desc, lIdx) => {
+                    const levelNum = lIdx + 1;
+                    const active = selectedLevel === levelNum;
+                    return `
+                      <button
+                        type="button"
+                        onclick="setRubricScore(${rIdx}, ${levelNum})"
+                        class="text-left p-3.5 rounded-[12px] border transition-all flex flex-col justify-between ${
+                          active
+                            ? 'bg-brand-lime text-brand-dark border-brand-lime shadow-md'
+                            : 'bg-[#141918] text-[#B5BEBB] border-white/10 hover:border-brand-lime/50 hover:text-white'
+                        }"
+                      >
+                        <span class="block text-[10px] font-extrabold uppercase tracking-wider mb-1.5 ${
+                          active ? 'text-brand-dark/80' : 'text-brand-lime'
+                        }">
+                          ${levelNames[lIdx]}
+                        </span>
+                        <span class="text-[12px] leading-relaxed ${
+                          active ? 'text-brand-dark font-medium' : ''
+                        }">
+                          ${desc}
+                        </span>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      updateAssessmentSummary();
+    }
+
+    function setRubricScore(rowIndex, levelNumber) {
+      userScores[rowIndex] = levelNumber;
+      renderRubric();
+    }
+
+    function resetAssessment(defaultLevel) {
+      userScores = Array(rubricData.length).fill(defaultLevel);
+      renderRubric();
+    }
+
+    function updateAssessmentSummary() {
+      const total = userScores.reduce((acc, val) => acc + val, 0);
+      const maxTotal = rubricData.length * 4;
+      const pct = Math.round((total / maxTotal) * 100);
+
+      const percentEl = document.getElementById('assessment-percent');
+      const badgeEl = document.getElementById('assessment-badge');
+      const titleEl = document.getElementById('assessment-title');
+      const descEl = document.getElementById('assessment-desc');
+
+      if (percentEl) percentEl.textContent = pct + '%';
+
+      if (pct < 50) {
+        badgeEl.textContent = 'CẦN CẢI THIỆN (DƯỚI 50%)';
+        titleEl.textContent = 'CẦN LUYỆN TẬP NHIỀU HƠN';
+        descEl.textContent =
+          'Bạn đang ở giai đoạn làm quen ban đầu. Hãy tập trung vào tư thế sẵn sàng, cách cầm vợt Eastern và các bài tập shadow swing 5–10 phút mỗi ngày cùng giáo trình Buổi 1–4.';
+      } else if (pct <= 70) {
+        badgeEl.textContent = 'ĐANG PHÁT TRIỂN (50% – 70%)';
+        titleEl.textContent = 'ĐANG TIẾN BỘ, TIẾP TỤC CỐ GẮNG';
+        descEl.textContent =
+          'Bạn đã nắm được khung kỹ thuật cơ bản nhưng độ ổn định chưa đều. Hãy chú trọng điểm tiếp xúc bóng trước thân và thói quen di chuyển split step.';
+      } else if (pct <= 85) {
+        badgeEl.textContent = 'ĐẠT (70% – 85%)';
+        titleEl.textContent = 'ĐẠT YÊU CẦU NEWBIE';
+        descEl.textContent =
+          'Chúc mừng bạn! Bạn đã nắm vững kỹ thuật nền tảng, luật chơi và kiểm soát bóng ổn định để tự tin tham gia các trận đấu thực tế.';
+      } else {
+        badgeEl.textContent = 'TỐT (TRÊN 85%)';
+        titleEl.textContent = 'SẴN SÀNG LÊN CẤP ĐỘ TIẾP THEO';
+        descEl.textContent =
+          'Xuất sắc! Bạn hoàn toàn làm chủ các kỹ năng Newbie và đã sẵn sàng bước tiếp lên lộ trình Beginner (2.5 – 3.0) hoặc tham gia giải đấu giao lưu Round Robin.';
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. MOBILE MENU & BOOKING MODAL CONTROLS
+    // -----------------------------------------------------------------------
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    function openBookingModal(preselectedGoal) {
+      const modal = document.getElementById('booking-modal');
+      const goalSelect = document.getElementById('booking-goal');
+      const feedback = document.getElementById('booking-feedback');
+      feedback.classList.add('hidden');
+
+      if (preselectedGoal && goalSelect) {
+        goalSelect.value = preselectedGoal;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const goal = document.getElementById('booking-goal').value;
+      const format = document.getElementById('booking-format').value;
+      const feedback = document.getElementById('booking-feedback');
+
+      if (!name || !phone) return;
+
+      feedback.innerHTML =
+        '<strong>Đăng ký thành công!</strong> Cảm ơn <strong>' +
+        name +
+        '</strong>. Mr Lụm đã ghi nhận đăng ký <em>"' +
+        goal +
+        '" (' +
+        format +
+        ')</em> và sẽ liên hệ qua số <strong>' +
+        phone +
+        '</strong> trong thời gian sớm nhất.';
+      feedback.classList.remove('hidden');
+      document.getElementById('booking-form').reset();
+    }
+
+    window.addEventListener('click', function (e) {
+      const bookingModal = document.getElementById('booking-modal');
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeBookingModal();
+    });
+
+    // Khởi tạo giao diện khi tải trang
+    document.addEventListener('DOMContentLoaded', function () {
+      renderOutcomesGrid();
+      renderSessionDetail();
+      renderRubric();
+    });
+  </script>
+</body>
+</html>
