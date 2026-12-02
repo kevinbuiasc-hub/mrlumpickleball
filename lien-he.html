@@ -767,34 +767,55 @@
     }
 
     // 4. Contact Form Submit Handler
-    function handleContactSubmit(event) {
+    async function handleContactSubmit(event) {
       event.preventDefault();
+
+      const form = document.getElementById('contact-main-form');
       const name = document.getElementById('contact-name').value.trim();
       const phone = document.getElementById('contact-phone').value.trim();
       const level = document.getElementById('contact-level').value;
       const program = document.getElementById('contact-program').value;
       const format = document.getElementById('contact-format').value;
       const area = document.getElementById('contact-area').value;
+      const note = document.getElementById('contact-note').value.trim();
       const feedback = document.getElementById('contact-form-feedback');
+      const submitButton = form.querySelector('button[type="submit"]');
 
       if (!name || !phone) return;
 
-      feedback.innerHTML =
-        '<strong>Gửi thông tin thành công!</strong> Cảm ơn <strong>' +
-        name +
-        '</strong>. Mr Lụm đã ghi nhận yêu cầu <em>"' +
-        program +
-        '"</em> (' +
-        format +
-        ' • Trình độ: ' +
-        level +
-        ' • Khu vực: ' +
-        area +
-        ') và sẽ liên hệ qua Zalo/SĐT <strong>' +
-        phone +
-        '</strong> trong vòng 30 phút.';
+      submitButton.disabled = true;
+      submitButton.textContent = 'ĐANG GỬI...';
+      feedback.textContent = 'Đang gửi thông tin tư vấn...';
       feedback.classList.remove('hidden');
-      document.getElementById('contact-main-form').reset();
+
+      const payload = new URLSearchParams({
+        name: name,
+        phone: phone,
+        level: level,
+        goal: program,
+        format: format,
+        source: 'Website MR LỤM – Trang liên hệ',
+        note: [ 'Khu vực & khung giờ: ' + area, note ? 'Mục tiêu / kỹ thuật: ' + note : '' ].filter(Boolean).join(' | ')
+      });
+
+      try {
+        // Apps Script Web App cross-origin form POST: no-cors avoids a preflight request.
+        // Verify the appended row in Google Sheets because the browser cannot read this opaque response.
+        await fetch('https://script.google.com/macros/s/AKfycbxut9tp4UuuZrvZ35j1q0Q9ihhGNzjCALbH3kjVNR7HAaKj7TSSF37r9IDYkGsfDKA/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        });
+
+        feedback.textContent = 'Đã gửi yêu cầu tư vấn. Mr Lụm sẽ liên hệ với bạn trong thời gian sớm nhất. Nếu chưa nhận được xác nhận, bạn có thể liên hệ trực tiếp với Mr Lụm.';
+        form.reset();
+      } catch (error) {
+        console.error('Contact form submission error:', error);
+        feedback.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = '<span>GỬI ĐĂNG KÝ NGAY</span><span aria-hidden="true">→</span>';
+      }
     }
 
     // 5. Interactive Court Clusters in Ho Chi Minh City
