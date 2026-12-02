@@ -2387,28 +2387,50 @@
       modal.classList.remove('flex');
     }
 
-    function handleBookingSubmit(event) {
+    async function handleBookingSubmit(event) {
       event.preventDefault();
+
+      const form = document.getElementById('booking-form');
       const name = document.getElementById('booking-name').value.trim();
       const phone = document.getElementById('booking-phone').value.trim();
       const goal = document.getElementById('booking-goal').value;
       const format = document.getElementById('booking-format').value;
       const feedback = document.getElementById('booking-feedback');
+      const submitButton = form.querySelector('button[type="submit"]');
 
       if (!name || !phone) return;
 
-      feedback.innerHTML =
-        '<strong>Đăng ký thành công!</strong> Cảm ơn <strong>' +
-        name +
-        '</strong>. Mr Lụm đã ghi nhận đăng ký <em>"' +
-        goal +
-        '" (' +
-        format +
-        ')</em> và sẽ liên hệ qua số <strong>' +
-        phone +
-        '</strong> trong thời gian sớm nhất.';
+      submitButton.disabled = true;
+      submitButton.textContent = 'ĐANG GỬI...';
+      feedback.textContent = 'Đang gửi thông tin đăng ký...';
       feedback.classList.remove('hidden');
-      document.getElementById('booking-form').reset();
+
+      const payload = new URLSearchParams({
+        name: name,
+        phone: phone,
+        goal: goal,
+        format: format,
+        source: 'Website MR LỤM – Giáo trình Nâng cao'
+      });
+
+      try {
+        // Apps Script Web App cross-origin form POST: no-cors avoids a preflight request.
+        // The opaque response cannot confirm server-side processing; verify the test row in Sheets.
+        await fetch('https://script.google.com/macros/s/AKfycbxHvbrNoKYR1a1FCJhYvIazPMfAu5oGkuo2BvEISK_T0MLxchPHLunNBs6jW9-tHZw/exec', {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        });
+
+        feedback.textContent = 'Đã gửi yêu cầu đăng ký Giáo trình Nâng cao. Mr Lụm sẽ liên hệ với bạn trong thời gian sớm nhất. Nếu chưa nhận được xác nhận, bạn có thể liên hệ trực tiếp với Mr Lụm.';
+        form.reset();
+      } catch (error) {
+        console.error('Booking submission error:', error);
+        feedback.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'XÁC NHẬN ĐĂNG KÝ →';
+      }
     }
 
     window.addEventListener('click', function (e) {
