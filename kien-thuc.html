@@ -1414,8 +1414,7 @@
           body: payload
         });
 
-        feedback.textContent = 'Đã gửi yêu cầu đăng ký. Mr Lụm sẽ liên hệ với bạn trong thời gian sớm nhất. Nếu chưa nhận được xác nhận, bạn có thể liên hệ trực tiếp với Mr Lụm.';
-        form.reset();
+        form.innerHTML = "<div class=\"text-center py-8 px-4\">\n          <div class=\"mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand-sage text-brand-green\">\n            <svg aria-hidden=\"true\" class=\"h-8 w-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m5 12 4 4L19 6\"/></svg>\n          </div>\n          <p class=\"mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-green\">MR LỤM PICKLEBALL</p>\n          <h3 class=\"mb-3 text-2xl font-black uppercase text-brand-dark\">Đăng ký thành công!</h3>\n          <p class=\"mx-auto mb-7 max-w-md text-sm leading-7 text-gray-600\">Cảm ơn quý khách đã quan tâm đến chương trình tập luyện tại Mr Lụm Pickleball. Thông tin đăng ký đã được ghi nhận. Mr Lụm sẽ chủ động liên hệ với quý khách trong thời gian sớm nhất để tư vấn và xác nhận lịch tập.</p>\n          <button type=\"button\" onclick=\"closeBookingModal()\" class=\"rounded-[12px] bg-brand-lime px-8 py-3 text-xs font-bold uppercase tracking-wider text-brand-dark transition-colors hover:bg-brand-limeHover\">ĐÃ HIỂU</button>\n        </div>";
       } catch (error) {
         console.error('Booking submission error:', error);
         feedback.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.';
