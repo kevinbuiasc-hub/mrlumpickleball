@@ -723,18 +723,52 @@
 
         <!-- Contact Links -->
         <div class="md:col-span-3">
-          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">LIÊN HỆ</h3>
-          <ul class="space-y-2.5 text-[14px]">
-            <li><a href="tel:+84966319179" class="hover:text-white transition-colors">Hotline: 0966 319 179</a></li>
-            <li><a href="mailto:mrlumpickleball@gmail.com" class="hover:text-white transition-colors">mrlumpickleball@gmail.com</a></li>
-            <li><button type="button" onclick="openBookingModal()" class="hover:text-white transition-colors">Đặt lịch tập</button></li>
-            <li><button type="button" onclick="openBookingModal('Tư vấn 1-1')" class="hover:text-white transition-colors">Tư vấn 1-1</button></li>
+          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
+            LIÊN HỆ
+          </h3>
+          <ul class="space-y-2.5 text-[12.5px]">
+            <li>
+              <button type="button" onclick="openBookingModal()" class="hover:text-white transition-colors">
+                Đặt lịch tập
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openBookingModal('Tư vấn 1-1')" class="hover:text-white transition-colors">
+                Tư vấn 1-1
+              </button>
+            </li>
             <li class="text-[#8E9895]">TP. Hồ Chí Minh</li>
           </ul>
-          <div class="flex items-center gap-3 mt-5" aria-label="Mạng xã hội">
-            <span class="text-xs text-[#8E9895]">Kết nối:</span>
-            <span class="text-xs text-[#8E9895]">Facebook · Instagram · TikTok</span>
-          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Strip -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.08em] uppercase text-[#66706D]">
+        <p>© 2026 MR LỤM PICKLEBALL. ALL RIGHTS RESERVED.</p>
+        <p>HỌC ĐÚNG KỸ THUẬT. CHƠI TỰ TIN HƠN.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVE BOOKING MODAL (Hidden by default, opens on CTA click)
+  ====================================================================== -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+  >
+    <div class="bg-white w-full max-w-md rounded-[12px] overflow-hidden shadow-2xl border border-gray-200">
+      <div class="bg-brand-dark text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase">
+            MR LỤM PICKLEBALL
+          </p>
+          <h3 id="booking-modal-title" class="font-display font-bold uppercase text-2xl tracking-tight">
+            ĐĂNG KÝ BUỔI TẬP &amp; ĐÁNH GIÁ
+          </h3>
         </div>
         <button
           type="button"
