@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="/" />
+  <title>Kiến thức Pickleball chuyên sâu | MR LỤM Pickleball</title>
+  <meta name="description" id="meta-description" content="Kiến thức Pickleball thực chiến từ MR LỤM: kỹ thuật, chiến thuật, luật chơi và bài tập giúp người chơi hiểu đúng, tập đúng và tiến bộ rõ ràng." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" id="canonical-url" href="https://mrlumpickleball.com/4-bai-tap-tu-cam-nhan-diem-tiep-xuc-bong-va-kiem-soat-mat-vot-tai-nha/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="MR LỤM Pickleball" />
+  <meta property="og:title" id="og-title" content="Kiến thức Pickleball chuyên sâu | MR LỤM Pickleball" />
+  <meta property="og:description" id="og-description" content="Kiến thức Pickleball thực chiến từ MR LỤM." />
+  <meta property="og:url" id="og-url" content="https://mrlumpickleball.com/" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#141918',
+              darker: '#101413',
+              green: '#0F5943',
+              greenDark: '#0B4232',
+              lime: '#C6EA54',
+              limeBright: '#CDE86A',
+              limeHover: '#B9DF42',
+              limeSoft: '#D5E6A5',
+              surface: '#F4F6F5',
+              sage: '#E5EBE8',
+              muted: '#5C6663',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-brand-surface text-brand-dark font-sans antialiased selection:bg-brand-lime selection:text-brand-dark overflow-x-hidden">
+
+  <!-- =====================================================================
+       1. TOP NAVIGATION BAR + READING PROGRESS INDICATOR
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200/80">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="index.html#trang-chu" class="inline-flex shrink-0 items-center" aria-label="MR Lụm Pickleball - Trang chủ"><img src="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/Logo%20MRLUM_Black_new.svg" alt="MR Lụm Pickleball" class="ml-0 h-10 w-[80px] sm:w-[90px] object-contain" /></a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Điều hướng chính" class="hidden md:flex items-center space-x-4 lg:space-x-5 text-[11px] font-semibold tracking-wider uppercase text-gray-500">
+        <a href="index.html#trang-chu" class="nav-link text-brand-dark hover:text-brand-green transition-colors">TRANG CHỦ</a>
+        <a href="giao-trinh-newbie.html" class="nav-link hover:text-brand-dark transition-colors">GIÁO TRÌNH NEWBIE</a>
+        <a href="giao-trinh-nang-cao.html" class="nav-link hover:text-brand-dark transition-colors">GIÁO TRÌNH NÂNG CAO</a>
+        <a href="kien-thuc.html" class="nav-link hover:text-brand-dark transition-colors">KIẾN THỨC</a>
+        <a href="lien-he.html" class="nav-link hover:text-brand-dark transition-colors">LIÊN HỆ</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="openBookingModal()"
+          class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] tracking-wider uppercase px-4 py-2.5 rounded-[12px] inline-flex items-center gap-1.5 transition-colors"
+        >
+          <span>ĐẶT LỊCH TẬP</span>
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Mở menu"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 text-brand-dark hover:bg-gray-100 rounded-[12px]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-5 py-4 space-y-3 text-xs font-semibold uppercase tracking-wider text-gray-600">
+      <a href="index.html#trang-chu" onclick="closeMobileMenu()" class="block py-1 text-brand-dark">TRANG CHỦ</a>
+      <a href="giao-trinh-newbie.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">GIÁO TRÌNH NEWBIE</a>
+      <a href="giao-trinh-nang-cao.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">GIÁO TRÌNH NÂNG CAO</a>
+      <a href="kien-thuc.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">KIẾN THỨC</a>
+      <a href="lien-he.html" onclick="closeMobileMenu()" class="block py-1 hover:text-brand-dark">LIÊN HỆ</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. SINGLE POST EDITORIAL HERO HEADER
+    ====================================================================== -->
+    <section class="relative bg-brand-dark text-white overflow-hidden">
+      <!-- Architectural Grid Pattern -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 opacity-[0.06]"
+        style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 48px 48px;"
+      ></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand-green/35 blur-3xl"></div>
+
+      <div class="relative max-w-[1120px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/60 mb-6">
+          <a href="index.html" class="hover:text-brand-lime transition-colors">TRANG CHỦ</a>
+          <span>/</span>
+          <a href="kien-thuc.html" class="hover:text-brand-lime transition-colors">KIẾN THỨC</a>
+          <span>/</span>
+          <a id="breadcrumb-category" href="kien-thuc.html" class="text-brand-lime hover:underline">CHIẾN THUẬT &amp; VỊ TRÍ</a>
+        </nav>
+
+        <!-- Post Badges Row -->
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span id="post-code-badge" class="bg-brand-lime text-brand-dark text-[10.5px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-[12px]">
+            04 / TACTICS
+          </span>
+          <span id="post-level-badge" class="bg-white/10 border border-white/15 text-white text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-[12px]">
+            NÂNG CAO 3.0–4.0
+          </span>
+          <span id="post-curriculum-badge" class="bg-brand-green/60 border border-brand-lime/30 text-brand-lime text-[10.5px] font-semibold uppercase tracking-wider px-3 py-1 rounded-[12px]">
+            LIÊN KẾT: BUỔI 03 &amp; 04 NÂNG CAO
+          </span>
+        </div>
+
+        <!-- Main Single Post Title -->
+        <h1 id="post-title" class="font-display font-bold text-[38px] sm:text-[50px] lg:text-[58px] leading-[1.1] tracking-tight text-white max-w-[920px] mb-5">
+          Drive vs Third-Shot Drop: Khi nào tấn công, khi nào kiểm soát?
+        </h1>
+
+        <!-- Lead Excerpt -->
+        <p id="post-excerpt" class="text-[#C8D1CE] text-[15px] sm:text-[16px] leading-[1.7] max-w-[780px] mb-8">
+          Bí quyết chuyển từ lối đánh bản năng sang lối chơi chiến thuật: đọc vị trí đối thủ và độ cao bóng để chọn cú đánh thứ 3 mở đường lên lưới hiệu quả.
+        </p>
+
+        <!-- Author & Reader Utilities Bar -->
+        <div class="pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <!-- Author & Meta -->
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-[12px] bg-brand-green border border-brand-lime/40 flex items-center justify-center font-display font-extrabold text-lg text-brand-lime shrink-0">
+              ML
+            </div>
+            <div>
+              <p class="text-[13px] font-bold text-white">
+                Coach Mr Lụm <span class="text-brand-lime font-semibold text-[11px] ml-1.5">• USPA Standard Coaching</span>
+              </p>
+              <p id="post-meta-line" class="text-[11.5px] text-[#9AA3A0] mt-0.5">
+                Cập nhật 18/11/2026 • 6 phút đọc • 1.650 lượt đọc
+              </p>
+            </div>
+          </div>
+
+          <!-- Action Controls: Font Size, Bookmark, Copy Link -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Font Size Toggle -->
+            <div class="inline-flex items-center bg-[#1B2220] border border-white/15 rounded-[12px] p-1" role="group" aria-label="Điều chỉnh cỡ chữ">
+              <button
+                type="button"
+                onclick="setReadingFontSize('normal')"
+                id="font-normal-btn"
+                class="px-2.5 py-1.5 rounded-[9px] text-[10.5px] font-bold uppercase tracking-wider bg-brand-green text-white transition-colors"
+              >
+                Cỡ chuẩn
+              </button>
+              <button
+                type="button"
+                onclick="setReadingFontSize('large')"
+                id="font-large-btn"
+                class="px-2.5 py-1.5 rounded-[9px] text-[10.5px] font-bold uppercase tracking-wider text-white/75 hover:text-white transition-colors"
+              >
+                Cỡ lớn A+
+              </button>
+            </div>
+
+            <!-- Bookmark Button -->
+            <button
+              id="post-bookmark-btn"
+              type="button"
+              onclick="toggleCurrentBookmark()"
+              class="bg-[#1B2220] border border-white/15 hover:border-brand-lime text-white text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-[12px] inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>☆ LƯU BÀI VIẾT</span>
+            </button>
+
+            <!-- Copy Link Button -->
+            <button
+              type="button"
+              onclick="copyArticleLink()"
+              class="bg-[#1B2220] border border-white/15 hover:border-brand-lime text-white text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-[12px] inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span id="copy-link-label">SAO CHÉP LINK</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. SUB-HERO GREEN QUICK NAVIGATION BAR
+    ====================================================================== -->
+    <div class="bg-brand-green text-white border-t border-white/10">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10px] tracking-[0.12em] uppercase">
+        <a href="kien-thuc.html" class="text-brand-lime hover:underline font-bold inline-flex items-center gap-1.5">
+          <span>← QUAY LẠI DANH SÁCH BÀI VIẾT</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 font-semibold">
+          <a href="#noi-dung-chi-tiet" class="hover:text-brand-lime transition-colors"><span class="text-brand-lime mr-1.5">/</span>PHÂN TÍCH CHUYÊN SÂU</a>
+          <a href="#diem-cot-loi" class="hover:text-brand-lime transition-colors"><span class="text-brand-lime mr-1.5">/</span>ĐIỂM CỐT LÕI</a>
+          <a href="#bai-tap-thuc-hanh" class="hover:text-brand-lime transition-colors"><span class="text-brand-lime mr-1.5">/</span>BÀI TẬP DRILLS</a>
+          <a href="#bai-viet-lien-quan" class="hover:text-brand-lime transition-colors"><span class="text-brand-lime mr-1.5">/</span>BÀI LIÊN QUAN</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         4. MAIN SINGLE POST CONTENT + STICKY EDITORIAL SIDEBAR
+    ====================================================================== -->
+    <section class="bg-brand-surface py-12 sm:py-16">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- ===============================================================
+               LEFT 8 COLUMNS: FULL SINGLE POST ARTICLE
+          ================================================================ -->
+          <article id="article-main-column" class="lg:col-span-8 space-y-7">
+            <!-- 4.1 Editorial Visual Cover & Tactical Diagram Card -->
+            <div class="bg-white border border-gray-200/80 rounded-[12px] overflow-hidden">
+              <div id="post-visual-banner" class="bg-brand-green p-6 sm:p-8 text-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <span id="visual-diagram-label" class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-brand-lime">
+                    SƠ ĐỒ MINH HỌA KỸ – CHIẾN THUẬT
+                  </span>
+                  <span class="text-[10.5px] font-semibold uppercase tracking-wider text-white/70">
+                    MR LỤM COACHING LAB
+                  </span>
+                </div>
+                <!-- Dynamic SVG Tactical / Technical Diagram -->
+                <div id="post-svg-diagram" class="w-full rounded-[12px] overflow-hidden border border-white/15 bg-brand-dark/90 p-3 sm:p-5">
+                  <!-- Rendered dynamically by JS -->
+                </div>
+              </div>
+              <div class="px-6 py-3.5 bg-brand-surface border-t border-gray-200/70 flex items-center justify-between gap-2 text-[11.5px] text-brand-muted">
+                <span id="visual-caption">Minh họa quỹ đạo bóng và vị trí đứng chuẩn theo giáo trình thực chiến của Mr Lụm.</span>
+              </div>
+            </div>
+
+            <!-- 4.2 Main Reading Card -->
+            <div id="noi-dung-chi-tiet" class="bg-white border border-gray-200/80 rounded-[12px] p-6 sm:p-9 space-y-7">
+              <!-- Coach Quote Callout -->
+              <blockquote id="post-quote" class="bg-brand-sage border-l-4 border-brand-green p-5 rounded-[12px] text-[14.5px] sm:text-[15.5px] font-medium text-brand-dark italic leading-relaxed">
+                “Không phải cứ đánh mạnh là tốt, mà biết chọn cú đánh phù hợp mới tạo ra khác biệt.” — Mr Lụm
+              </blockquote>
+
+              <!-- Structured Sections Container -->
+              <div id="article-body-content" class="space-y-8 text-[15px] text-[#333C39] leading-[1.8]">
+                <!-- Rendered dynamically by JS -->
+              </div>
+
+              <!-- Common Mistake vs Pro Fix Comparison Box -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                <div class="bg-red-50/80 border border-red-200/80 rounded-[12px] p-5">
+                  <p class="text-red-700 text-[10.5px] font-extrabold uppercase tracking-[0.12em] mb-2">
+                    ✕ SAI LẦM PHỔ BIẾN CẦN TRÁNH
+                  </p>
+                  <p id="post-mistake-text" class="text-[13.5px] text-brand-dark leading-relaxed"></p>
+                </div>
+                <div class="bg-brand-sage border border-brand-green/25 rounded-[12px] p-5">
+                  <p class="text-brand-green text-[10.5px] font-extrabold uppercase tracking-[0.12em] mb-2">
+                    ✓ GIẢI PHÁP CHUẨN TỪ MR LỤM
+                  </p>
+                  <p id="post-fix-text" class="text-[13.5px] text-brand-dark leading-relaxed"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4.3 Key Takeaways & Practice Drill Bento Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Key Takeaways -->
+              <div id="diem-cot-loi" class="bg-white border border-gray-200/80 rounded-[12px] p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+                    TÓM TẮT NHANH TRÊN SÂN
+                  </p>
+                  <h2 class="font-display font-bold text-[24px] text-brand-dark leading-tight mb-4">
+                    3 điểm cốt lõi cần nhớ
+                  </h2>
+                  <ul id="post-takeaways" class="space-y-3 text-[13.5px] text-brand-dark leading-relaxed">
+                    <!-- Rendered by JS -->
+                  </ul>
+                </div>
+                <div class="mt-6 pt-4 border-t border-gray-100 text-[11px] font-semibold uppercase tracking-wider text-brand-muted">
+                  Ghi nhớ trước mỗi buổi ra sân
+                </div>
+              </div>
+
+              <!-- Practice Drill Card -->
+              <div id="bai-tap-thuc-hanh" class="bg-brand-green text-white rounded-[12px] p-6 sm:p-7 flex flex-col justify-between">
+                <div>
+                  <span class="inline-block bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px] mb-3">
+                    THỰC HÀNH &amp; KPI ĐẠT CHUẨN
+                  </span>
+                  <h2 class="font-display font-bold text-[24px] text-white leading-tight mb-3">
+                    Bài tập Drill áp dụng ngay
+                  </h2>
+                  <p id="post-drill" class="text-white/90 text-[13.5px] leading-[1.7] mb-4"></p>
+                  <div class="bg-black/25 border border-white/10 rounded-[12px] p-3.5 text-[12px] text-brand-lime font-medium">
+                    <span class="uppercase font-bold tracking-wider block text-[10px] text-white/70 mb-0.5">MỤC TIÊU ĐẦU RA:</span>
+                    <span id="post-drill-kpi"></span>
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-white/15">
+                  <button
+                    id="drill-book-btn"
+                    type="button"
+                    class="w-full bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] uppercase tracking-wider px-4 py-3 rounded-[12px] inline-flex items-center justify-center gap-2 transition-colors"
+                  >
+                    <span>TẬP BÀI NÀY CÙNG MR LỤM</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4.4 Tags, Helpful Vote & Share Footer -->
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div id="post-tags-list" class="flex flex-wrap items-center gap-2">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="flex items-center gap-2.5 shrink-0">
+                <button
+                  id="helpful-btn"
+                  type="button"
+                  onclick="toggleHelpfulVote()"
+                  class="border border-gray-200 hover:border-brand-green text-brand-dark text-[11px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-[12px] inline-flex items-center gap-2 transition-colors"
+                >
+                  <span>👍 HỮU ÍCH</span>
+                  <span id="helpful-count" class="bg-brand-sage text-brand-green px-2 py-0.5 rounded-[8px] text-[10.5px]">48</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4.5 Previous / Next Single Post Navigation -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a
+                id="prev-post-card"
+                href="bai-viet.html?slug=5-loi-thuong-gap-voi-nguoi-moi-choi-pickleball-va-cach-sua-tan-goc"
+                class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-5 transition-all flex flex-col justify-between"
+              >
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-muted group-hover:text-brand-green mb-2">
+                  ← BÀI VIẾT TRƯỚC
+                </span>
+                <h3 id="prev-post-title" class="font-display font-bold text-[20px] text-brand-dark group-hover:text-brand-green leading-snug transition-colors">
+                  ...
+                </h3>
+              </a>
+
+              <a
+                id="next-post-card"
+                href="bai-viet.html?slug=lam-chu-khu-vuc-non-volley-zone-kitchen-luat-2-nay-chuan-xac"
+                class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-5 transition-all flex flex-col justify-between sm:text-right"
+              >
+                <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-muted group-hover:text-brand-green mb-2">
+                  BÀI VIẾT TIẾP THEO →
+                </span>
+                <h3 id="next-post-title" class="font-display font-bold text-[20px] text-brand-dark group-hover:text-brand-green leading-snug transition-colors">
+                  ...
+                </h3>
+              </a>
+            </div>
+          </article>
+
+          <!-- ===============================================================
+               RIGHT 4 COLUMNS: STICKY EDITORIAL SIDEBAR
+          ================================================================ -->
+          <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            <!-- Widget 1: Liên kết giáo trình thực hành -->
+            <div class="bg-gradient-to-br from-[#0F5943] via-[#113D31] to-[#141E1B] text-white rounded-[12px] p-6">
+              <span class="inline-block bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px] mb-3">
+                GIÁO TRÌNH ĐÀO TẠO
+              </span>
+              <h2 class="font-display font-bold text-[24px] leading-tight text-white mb-2">
+                Luyện tập trực tiếp trên sân
+              </h2>
+              <p class="text-white/80 text-[12.5px] leading-relaxed mb-4">
+                Áp dụng ngay kiến thức trong bài viết vào hệ thống bài tập có người hướng dẫn sửa lỗi chi tiết từng động tác.
+              </p>
+              <div class="space-y-2">
+                <a
+                  href="giao-trinh-newbie.html"
+                  class="w-full bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] uppercase tracking-wider px-4 py-3 rounded-[12px] flex items-center justify-between transition-colors"
+                >
+                  <span>Giáo trình Newbie (10 buổi)</span>
+                  <span>→</span>
+                </a>
+                <a
+                  href="giao-trinh-nang-cao.html"
+                  class="w-full bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] uppercase tracking-wider px-4 py-3 rounded-[12px] flex items-center justify-between transition-colors"
+                >
+                  <span>Giáo trình Nâng Cao (12 buổi)</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Widget 2: Đọc nhiều nhất trong thư viện -->
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
+              <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-1.5">
+                ĐIỀU HƯỚNG NHANH
+              </p>
+              <h2 class="font-display font-bold text-xl text-brand-dark mb-4">
+                Mục lục bài viết
+              </h2>
+              <nav id="toc-list" aria-label="Mục lục bài viết" class="space-y-2 text-[12.5px]">
+                <!-- Rendered by JS -->
+              </nav>
+            </div>
+
+            <!-- Widget 2: Liên kết giáo trình thực hành -->
+            <div class="bg-gradient-to-br from-[#0F5943] via-[#113D31] to-[#141E1B] text-white rounded-[12px] p-6">
+              <span class="inline-block bg-brand-lime text-brand-dark text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[12px] mb-3">
+                GIÁO TRÌNH ĐÀO TẠO
+              </span>
+              <h2 class="font-display font-bold text-[24px] leading-tight text-white mb-2">
+                Luyện tập trực tiếp trên sân
+              </h2>
+              <p class="text-white/80 text-[12.5px] leading-relaxed mb-4">
+                Áp dụng ngay kiến thức trong bài viết vào hệ thống bài tập có người hướng dẫn sửa lỗi chi tiết từng động tác.
+              </p>
+              <div class="space-y-2">
+                <a
+                  href="giao-trinh-newbie.html"
+                  class="w-full bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] uppercase tracking-wider px-4 py-3 rounded-[12px] flex items-center justify-between transition-colors"
+                >
+                  <span>Giáo trình Newbie (10 buổi)</span>
+                  <span>→</span>
+                </a>
+                <a
+                  href="giao-trinh-nang-cao.html"
+                  class="w-full bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-[11px] uppercase tracking-wider px-4 py-3 rounded-[12px] flex items-center justify-between transition-colors"
+                >
+                  <span>Giáo trình Nâng Cao (12 buổi)</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Widget 3: Đọc nhiều nhất trong thư viện -->
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
+              <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-1.5">
+                ĐỌC NHIỀU NHẤT
+              </p>
+              <h2 class="font-display font-bold text-xl text-brand-dark mb-4">
+                Chủ đề nổi bật khác
+              </h2>
+              <div id="sidebar-popular-list" class="space-y-4">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Widget 4: Checklist tự kiểm tra thực chiến (Tương tác theo từng bài viết) -->
+            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase">
+                  TỰ KIỂM TRA TRÊN SÂN
+                </p>
+                <span
+                  id="checklist-progress-badge"
+                  class="bg-brand-sage text-brand-green text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-[8px]"
+                >
+                  0/3 ĐẠT
+                </span>
+              </div>
+              <h2 class="font-display font-bold text-xl text-brand-dark mb-2">
+                Checklist áp dụng thực tế
+              </h2>
+              <p class="text-[12px] text-brand-muted leading-relaxed mb-4">
+                Đánh dấu các tiêu chí bạn đã thực hiện ổn định trong buổi tập gần nhất:
+              </p>
+
+              <!-- Thanh tiến độ checklist -->
+              <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden mb-4">
+                <div
+                  id="checklist-progress-bar"
+                  class="h-full bg-brand-green transition-all duration-300"
+                  style="width: 0%;"
+                ></div>
+              </div>
+
+              <div id="sidebar-checklist-items" class="space-y-2.5">
+                <!-- Rendered dynamically by JS -->
+              </div>
+            </div>
+
+            <!-- Widget 5: Thẻ chuyên gia biên soạn (Coach Profile) -->
+            <div class="bg-brand-dark text-white border border-white/10 rounded-[12px] p-6">
+              <div class="flex items-center gap-3.5 mb-3.5">
+                <div class="w-11 h-11 rounded-[12px] bg-brand-green border border-brand-lime/40 flex items-center justify-center font-display font-extrabold text-lg text-brand-lime shrink-0">
+                  ML
+                </div>
+                <div>
+                  <p class="text-brand-lime text-[10px] font-bold uppercase tracking-[0.14em]">
+                    BIÊN SOẠN CHUYÊN MÔN
+                  </p>
+                  <h3 class="font-display font-bold text-xl text-white leading-tight">
+                    Coach Mr Lụm
+                  </h3>
+                </div>
+              </div>
+              <p class="text-[#B5BEBB] text-[12.5px] leading-relaxed mb-4">
+                Hệ thống hóa kiến thức Pickleball chuẩn USPA giúp người chơi hiểu rõ bản chất kỹ thuật, sửa lỗi tận gốc và thi đấu tự tin hơn.
+              </p>
+              <a
+                href="lien-he.html"
+                class="w-full border border-white/20 hover:border-brand-lime text-white hover:text-brand-lime font-bold text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-[12px] flex items-center justify-between transition-colors"
+              >
+                <span>GỬI CÂU HỎI CHO MR LỤM</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. RELATED ARTICLES SECTION (3 CARDS)
+    ====================================================================== -->
+    <section id="bai-viet-lien-quan" class="bg-brand-sage py-16 sm:py-20">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2">
+              MỞ RỘNG KIẾN THỨC CHUYÊN MÔN
+            </p>
+            <h2 class="font-display font-bold text-[32px] sm:text-[38px] text-brand-dark leading-[1.1] tracking-tight">
+              Bài viết liên quan đề xuất
+            </h2>
+          </div>
+          <a
+            href="kien-thuc.html"
+            class="text-brand-green hover:text-brand-dark font-bold text-[11px] uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors"
+          >
+            <span>XEM TẤT CẢ 8 BÀI VIẾT</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div id="related-posts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. FULL-WIDTH LIME CTA BANNER (Đồng bộ toàn hệ thống)
+    ====================================================================== -->
+    <section class="bg-brand-lime text-brand-dark py-14 sm:py-16">
+      <div class="max-w-[1120px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display font-bold text-[32px] sm:text-[38px] leading-[1.1] tracking-tight mb-2">
+            Muốn áp dụng ngay kiến thức<br />này vào trận đấu thực tế?
+          </h2>
+          <p class="text-brand-dark/85 text-[13px] leading-[1.6] max-w-[490px]">
+            Đăng ký buổi đánh giá và luyện tập trực tiếp trên sân cùng Mr Lụm tại TP. Hồ Chí Minh để được chỉnh sửa chi tiết từng động tác.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="lien-he.html"
+            class="bg-white hover:bg-gray-100 text-brand-dark font-bold text-[11px] tracking-wider uppercase px-6 py-4 rounded-[12px] inline-flex items-center justify-center whitespace-nowrap transition-colors"
+          >
+            LIÊN HỆ
+          </a>
+          <button
+            type="button"
+            onclick="openBookingModal('Đặt lịch tập ứng dụng kiến thức')"
+            class="bg-brand-dark hover:bg-brand-greenDark text-white font-bold text-[11px] tracking-wider uppercase px-6 py-4 rounded-[12px] inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+          >
+            <span>ĐẶT LỊCH TẬP NGAY</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       7. FOOTER (Đồng bộ 100% toàn hệ thống MR LỤM)
+  ====================================================================== -->
+  <footer id="lien-he" class="bg-brand-dark text-[#8E9895] pt-16 pb-8">
+    <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+      <!-- Top Footer Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="md:col-span-6">
+          <a href="index.html#trang-chu" class="inline-flex items-center" aria-label="MR Lụm Pickleball - Trang chủ"><img src="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/Logo%20MRLUM_White_new.svg" alt="MR Lụm Pickleball" class="ml-0 h-14 w-[112px] object-contain object-left" /></a>
+          <p class="text-[12.5px] leading-[1.65] max-w-[290px] mt-3.5 text-[#8E9895]">
+            Đào tạo Pickleball bài bản, có hệ thống.<br />
+            Nền tảng vững chắc cho mọi cấp độ người chơi.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="md:col-span-3">
+          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
+            ĐIỀU HƯỚNG
+          </h3>
+          <ul class="space-y-2.5 text-[12.5px]">
+            <li><a href="index.html#trang-chu" class="hover:text-white transition-colors">Trang chủ</a></li>
+            <li><a href="#van-de" class="hover:text-white transition-colors">Vấn đề</a></li>
+            <li><a href="#lo-trinh" class="hover:text-white transition-colors">Lộ trình đào tạo</a></li>
+            <li><a href="giao-trinh-newbie.html" class="hover:text-white transition-colors">Giáo trình Newbie</a></li>
+            <li><a href="giao-trinh-nang-cao.html" class="hover:text-white transition-colors">Giáo trình Nâng cao</a></li>
+            <li><a href="kien-thuc.html" class="hover:text-white transition-colors">Kiến thức</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Links -->
+        <div class="md:col-span-3">
+          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
+            LIÊN HỆ
+          </h3>
+          <ul class="space-y-2.5 text-[12.5px]">
+            <li>
+              <button type="button" onclick="openBookingModal()" class="hover:text-white transition-colors">
+                Đặt lịch tập
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="openBookingModal('Tư vấn 1-1')" class="hover:text-white transition-colors">
+                Tư vấn 1-1
+              </button>
+            </li>
+            <li class="text-[#8E9895]">TP. Hồ Chí Minh</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Strip -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.08em] uppercase text-[#66706D]">
+        <p>© 2026 MR LỤM PICKLEBALL. ALL RIGHTS RESERVED.</p>
+        <p>HỌC ĐÚNG KỸ THUẬT. CHƠI TỰ TIN HƠN.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. INTERACTIVE BOOKING MODAL (Đồng bộ toàn hệ thống)
+  ====================================================================== -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="booking-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+  >
+    <div class="bg-white w-full max-w-md rounded-[12px] overflow-hidden shadow-2xl border border-gray-200">
+      <div class="bg-brand-dark text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <p class="text-brand-lime text-[10px] font-semibold tracking-[0.14em] uppercase">
+            MR LỤM PICKLEBALL
+          </p>
+          <h3 id="booking-modal-title" class="font-display font-bold text-2xl tracking-tight">
+            Đăng ký buổi tập &amp; tư vấn
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          aria-label="Đóng"
+          class="text-white/70 hover:text-white p-1.5 text-lg leading-none"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label for="booking-name" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Họ và tên *
+          </label>
+          <input
+            id="booking-name"
+            type="text"
+            required
+            placeholder="Nhập họ tên của bạn"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px]"
+          />
+        </div>
+
+        <div>
+          <label for="booking-phone" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Số điện thoại / Zalo *
+          </label>
+          <input
+            id="booking-phone"
+            type="tel"
+            required
+            placeholder="09xx xxx xxx"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px]"
+          />
+        </div>
+
+        <div>
+          <label for="booking-goal" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Chủ đề / Khóa học quan tâm
+          </label>
+          <input
+            id="booking-goal"
+            type="text"
+            value="Tư vấn lộ trình tập luyện"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px] bg-brand-surface"
+          />
+        </div>
+
+        <div>
+          <label for="booking-format" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Hình thức mong muốn
+          </label>
+          <select
+            id="booking-format"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px] bg-white"
+          >
+            <option value="1 kèm 1">Đào tạo cá nhân (1 kèm 1)</option>
+            <option value="Nhóm nhỏ (2–4 người)">Đào tạo nhóm nhỏ (2–4 người)</option>
+          </select>
+        </div>
+
+        <div id="booking-feedback" class="hidden bg-brand-sage border-l-4 border-brand-green p-3.5 text-xs text-brand-dark leading-relaxed rounded-[12px]"></div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onclick="closeBookingModal()"
+            class="px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-gray-500 hover:text-brand-dark"
+          >
+            Đóng
+          </button>
+          <button
+            type="submit"
+            class="bg-brand-lime hover:bg-brand-limeHover text-brand-dark font-bold text-xs tracking-wider uppercase px-6 py-3 rounded-[12px] transition-colors"
+          >
+            XÁC NHẬN ĐĂNG KÝ →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: SINGLE POST CONTENT ENGINE, DIAGRAMS, TOC & BOOKMARKS
+  ====================================================================== -->
+  <script>
+    // 1. Kho dữ liệu 8 bài viết chuyên sâu đồng bộ với trang Thư viện Kiến thức
+    const singlePostsData = [
+      {
+        id: 0,
+        code: '01 / BASICS',
+        category: 'Kỹ thuật nền tảng',
+        level: 'Newbie 2.0–2.5',
+        curriculumRef: 'LIÊN KẾT: BUỔI 01 & 02 NEWBIE',
+        date: '28/11/2026',
+        readTime: 5,
+        views: 1420,
+        likes: 64,
+        tags: ['Newbie 2.0', 'Eastern Grip', 'Contact Point', 'Split Step'],
+        title: '5 lỗi thường gặp với người mới chơi Pickleball và cách sửa tận gốc',
+        excerpt:
+          'Nhận diện sớm những thói quen sai về tư thế sẵn sàng, cách cầm vợt Eastern và biên độ vung tay để tránh chấn thương cổ tay và mất kiểm soát hướng bóng.',
+        quote:
+          '“Trước khi đánh hay, hãy đánh đúng. Sửa một thói quen sai ở tuần đầu tiên dễ hơn gấp 10 lần so với sau 6 tháng.” — Mr Lụm',
+        visualLabel: 'SƠ ĐỒ ĐIỂM TIẾP XÚC BÓNG (CONTACT POINT) & BIÊN ĐỘ VUNG VỢT',
+        visualCaption:
+          'Luôn đón bóng phía trước thân người 20–30 cm ở tầm hông với biên độ vung gọn từ thấp lên cao.',
+        diagramType: 'contact',
+        sections: [
+          {
+            heading: '1. Cầm vợt quá chặt hoặc sai góc mặt vợt ngay từ đầu',
+            paragraphs: [
+              'Nhiều người mới chuyển từ cầu lông hoặc tennis sang Pickleball thường mang theo thói quen bóp chặt cán vợt như cầm búa hoặc lắc cổ tay quá nhiều. Vì bóng Pickleball nhẹ, rỗng và có lỗ khí động học, biên độ vung lớn hoặc cổ tay lỏng lẻo khiến mặt vợt xoay lệch ở khoảnh khắc chạm bóng.',
+              'Giải pháp chuẩn là sử dụng Eastern Forehand Grip (đặt chữ V giữa ngón cái và ngón trỏ lên cạnh vát cán vợt như bắt tay). Giữ lực nắm ở mức 4/10: đủ chắc để mặt vợt không bị xoay khi chạm bóng, nhưng đủ thả lỏng để cổ tay và vai chuyển động mượt mà.'
+            ]
+          },
+          {
+            heading: '2. Đứng thẳng lưng, thiếu bước nhún Split Step trước khi chạm bóng',
+            paragraphs: [
+              'Sai lầm phổ biến thứ hai là đứng thẳng gối với trọng tâm cao (chân cứng) sau khi đánh bóng. Khi đối thủ tung cú đánh trả, đôi chân bị "đóng băng" khiến bạn phản ứng chậm nửa nhịp và phải với tay đỡ bóng trong tư thế mất thăng bằng.',
+              'Hãy duy trì Ready Position: hai chân rộng hơn vai một chút, đầu gối hơi khuỵu, trọng tâm dồn vào nửa bàn chân trước và thực hiện một nhịp nhún nhẹ (Split Step) đúng khoảnh khắc đối thủ chuẩn bị chạm bóng.'
+            ]
+          },
+          {
+            heading: '3. Để điểm tiếp xúc bóng lùi ra phía sau thân người',
+            paragraphs: [
+              'Khi không chuẩn bị mở vợt sớm, người chơi thường bị bóng ép sát người và buộc phải đánh bóng ngang hoặc lùi ra sau hông. Lúc này bạn không thể dùng lực xoay vai tự nhiên mà phải gồng cơ cẳng tay — nguyên nhân hàng đầu gây đau khuỷu tay (Tennis/Pickleball Elbow).',
+              'Hãy xoay vai đưa vợt ra sau ngay khi bóng vừa rời vợt đối thủ, và luôn tiếp xúc bóng ở phía trước thân người khoảng 20–30 cm ngang tầm thắt lưng.'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Vung tay quá rộng bằng lực cổ tay, đứng thẳng chân sau khi đánh và để bóng bay lùi ra sau hông mới vung vợt.',
+        fixSummary:
+          'Cầm Eastern Grip lực 4/10, nhún Split Step đúng nhịp đối thủ chạm bóng và đón bóng phía trước thân 20–30 cm từ thấp lên cao.',
+        takeaways: [
+          'Cầm vợt Eastern Forehand Grip thoải mái như bắt tay, tránh bóp chặt cán vợt.',
+          'Giữ biên độ vung vợt gọn từ thấp lên cao, kết thúc hướng về mục tiêu.',
+          'Luôn thực hiện Split Step đúng khoảnh khắc đối thủ chuẩn bị chạm bóng.'
+        ],
+        drill:
+          'Tập Shadow Swing trước gương 3 hiệp × 15 lần mỗi ngày cho cả Forehand và Backhand, kết hợp nhún chân Split Step giữ thăng bằng trong 30 giây.',
+        drillKpi: 'Đạt tối thiểu 8/10 bóng chạm đúng điểm tiếp xúc phía trước thân người trong bài tập feed ổn định.'
+      },
+      {
+        id: 1,
+        code: '02 / POSITION',
+        category: 'Chiến thuật & Vị trí',
+        level: 'Newbie 2.0–2.5',
+        curriculumRef: 'LIÊN KẾT: BUỔI 08 & 09 NEWBIE',
+        date: '25/11/2026',
+        readTime: 6,
+        views: 1290,
+        likes: 57,
+        tags: ['Kitchen NVZ', 'Luật 2 nảy', 'Lên lưới', 'Split Step'],
+        title: 'Làm chủ khu vực Non-Volley Zone (Kitchen) & Luật 2 nảy chuẩn xác',
+        excerpt:
+          'Phần lớn điểm số trong Pickleball được định đoạt ngay tại vạch Kitchen rộng 2,13 m. Hiểu đúng luật 2 nảy và cách chiếm lĩnh lưới giúp bạn làm chủ thế trận.',
+        quote:
+          '“Lưới là nơi tạo ra cơ hội. Người kiểm soát được khu vực Kitchen sẽ kiểm soát được nhịp độ trận đấu.” — Mr Lụm',
+        visualLabel: 'SƠ ĐỒ KHU VỰC NON-VOLLEY ZONE (2,13 M) & LỘ TRÌNH TIẾN LƯỚI',
+        visualCaption:
+          'Đội trả giao tiến lên sát vạch Kitchen ngay sau return; đội giao bóng đợi bóng thứ 3 nảy mới lên lưới.',
+        diagramType: 'kitchen',
+        sections: [
+          {
+            heading: '1. Bản chất của vùng Non-Volley Zone (Kitchen) rộng 2,13 m',
+            paragraphs: [
+              'Khu vực Non-Volley Zone (thường gọi là Kitchen) có chiều rộng 2,13 m (7 feet) tính từ lưới về mỗi bên sân. Mục đích của vùng này là ngăn người chơi đứng sát lưới đập bóng trực diện, tạo nên những pha đôi công chiến thuật đặc trưng của Pickleball.',
+              'Một hiểu lầm cực kỳ phổ biến của người mới là "không bao giờ được bước chân vào Kitchen". Thực tế, bạn hoàn toàn được phép đứng bên trong vùng Kitchen bất cứ lúc nào — miễn là bạn không thực hiện cú đánh bóng trên không (volley) khi chân, vợt hoặc trang phục chạm vạch/vùng này, kể cả theo quán tính sau khi bóng đã qua lưới.'
+            ]
+          },
+          {
+            heading: '2. Luật 2 nảy (Two-Bounce Rule) và nhịp tiến lên lưới',
+            paragraphs: [
+              'Luật 2 nảy quy định: bóng giao sang phải nảy 1 lần ở sân nhận, và bóng trả giao phải nảy 1 lần ở sân giao trước khi hai đội được phép đánh volley trên không.',
+              'Chính vì quy luật này, người trả giao bóng có lợi thế chiếm lĩnh vạch Kitchen trước: ngay sau khi thực hiện cú return sâu về cuối sân đối thủ, bạn nên lập tức chạy lên dừng thăng bằng sát vạch Kitchen. Trong khi đó, đội giao bóng bắt buộc phải ở lại sau baseline chờ bóng nảy, đánh cú thứ 3 (Third-Shot Drop/Drive) rồi mới tiến lên.'
+            ]
+          },
+          {
+            heading: '3. Tư thế đứng chuẩn tại vạch Kitchen',
+            paragraphs: [
+              'Khi đã đứng sát vạch Kitchen, hãy đặt mũi giày cách vạch khoảng 5–10 cm để tránh lỗi quán tính bước dẫm vạch khi đỡ bóng nhanh. Hạ thấp trọng tâm, giữ mặt vợt ngang tầm ngực và di chuyển ngang đồng bộ cùng đồng đội để bịt kín khoảng trống trung lộ.'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Đứng yên ở cuối sân sau khi trả giao bóng, hoặc lao theo quán tính dẫm chân vào vạch Kitchen sau cú volley.',
+        fixSummary:
+          'Lên lưới ngay sau cú return sâu, đặt mũi giày cách vạch Kitchen 5–10 cm và chỉ bước vào Kitchen khi bóng đã chạm đất nảy lên.',
+        takeaways: [
+          'Chỉ được bước vào Kitchen đánh bóng sau khi bóng đã chạm mặt sân nảy lên.',
+          'Người trả giao bóng lên lưới ngay sau return; đội giao bóng đợi bóng thứ 3 nảy mới tiến lên.',
+          'Đặt mũi giày cách vạch Kitchen 5–10 cm để tránh lỗi quán tính bước dẫm vạch.'
+        ],
+        drill:
+          'Bài tập Return → Lên Kitchen: Thực hiện 20 quả trả giao sâu về cuối sân và chạy lên dừng thăng bằng (Split Step) ngay sát vạch Kitchen.',
+        drillKpi: '100% không dẫm vạch Kitchen trong suốt 20 lần tiến lưới liên tiếp.'
+      },
+      {
+        id: 2,
+        code: '03 / PRACTICE',
+        category: 'Bài tập & Cảm giác bóng',
+        level: 'Tất cả trình độ',
+        curriculumRef: 'LIÊN KẾT: HOME PRACTICE DRILLS',
+        date: '21/11/2026',
+        readTime: 4,
+        views: 1180,
+        likes: 51,
+        tags: ['Wall Drill', 'Sweet Spot', 'Cảm giác bóng', 'Tập tại nhà'],
+        title: '4 bài tập tự cảm nhận điểm tiếp xúc bóng và kiểm soát mặt vợt tại nhà',
+        excerpt:
+          'Không cần ra sân mỗi ngày bạn vẫn có thể nâng cấp cảm giác bóng mềm mại và độ ổn định cổ tay với các bài tập tường và tâng bóng 15 phút.',
+        quote:
+          '“Cảm giác bóng tốt đến từ sự lặp lại có kiểm soát mỗi ngày, không phải từ những cú đánh hết sức.” — Mr Lụm',
+        visualLabel: 'MÔ HÌNH TẬP TƯỜNG CHUẨN LƯỚI 86,4 CM & CỰ LY KITCHEN 2,13 M',
+        visualCaption:
+          'Dán băng keo ngang tường ở độ cao 86,4 cm (chiều cao tâm lưới) và đứng cách tường 2,13 m để luyện Dink & Volley.',
+        diagramType: 'wall',
+        sections: [
+          {
+            heading: '1. Tâng bóng luân phiên thuận tay – trái tay tại tâm mặt vợt',
+            paragraphs: [
+              'Sự khác biệt lớn nhất giữa người chơi ổn định và người chơi hay đánh hỏng nằm ở khả năng giữ góc mặt vợt đồng nhất tại điểm tiếp xúc (sweet spot). Khi bóng chạm lệch tâm vợt, lực phản hồi giảm mạnh và hướng bóng bị lệch ngoài ý muốn.',
+              'Hãy đứng tại chỗ và tâng bóng luân phiên 1 nhịp Forehand – 1 nhịp Backhand ở độ cao 30–40 cm. Giữ mắt khóa chặt vào quả bóng cho đến khoảnh khắc bóng rời khỏi mặt vợt.'
+            ]
+          },
+          {
+            heading: '2. Tâng bóng bằng cạnh vợt (Edge Tap) rèn độ tập trung',
+            paragraphs: [
+              'Sau khi đã tâng mặt vợt thuần thục 100 nhịp không rơi, hãy nâng cấp độ khó bằng cách xoay cạnh vợt lên trên và tâng bóng liên tục 15–20 lần. Bài tập này buộc hệ thống mắt – tay của bạn phải điều chỉnh chính xác từng milimet góc nghiêng cổ tay.'
+            ]
+          },
+          {
+            heading: '3. Chuỗi Dink & Volley tường chuẩn kích thước sân thật',
+            paragraphs: [
+              'Chọn một bức tường phẳng, dán một dải băng keo ngang ở độ cao 86,4 cm (34 inches — chiều cao chính giữa lưới Pickleball tiêu chuẩn) và kẻ một vạch dưới sàn cách tường 2,13 m (7 feet).',
+              'Đứng sau vạch 2,13 m, thực hiện 50 cú Dink mềm để bóng nảy 1 lần trên sàn trước khi chạm tường trên vạch băng keo, sau đó chuyển sang 100 cú Volley liên tục không để bóng chạm đất.'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Đứng quá sát tường khi tập khiến nhịp bóng nhanh giả tạo và hình thành thói quen vẩy cổ tay.',
+        fixSummary:
+          'Đo đúng khoảng cách 2,13 m từ tường, dán mốc lưới 86,4 cm và dùng lực đẩy ngắn gọn từ vai thay vì vẩy cổ tay.',
+        takeaways: [
+          'Luôn giữ mắt nhìn vào bóng cho đến khoảnh khắc bóng rời khỏi tâm mặt vợt.',
+          'Khóa cổ tay chắc chắn khi tập Volley tường và thả mềm cổ tay khi tập Dink.',
+          'Duy trì đều đặn 15 phút/ngày giúp tăng rõ rệt độ ổn định chỉ sau 2 tuần.'
+        ],
+        drill:
+          'Thử thách tường 15 phút: 100 nhịp tâng bóng luân phiên + 50 cú Dink mềm trên vạch 86,4 cm + 100 cú Volley liên tiếp không rơi.',
+        drillKpi: 'Hoàn thành 100 nhịp Volley tường liên tiếp với biên độ vung vợt trước ngực.'
+      },
+      {
+        id: 3,
+        code: '04 / TACTICS',
+        category: 'Chiến thuật & Vị trí',
+        level: 'Nâng cao 3.0–4.0',
+        curriculumRef: 'LIÊN KẾT: BUỔI 03 & 04 NÂNG CAO',
+        date: '18/11/2026',
+        readTime: 6,
+        views: 1650,
+        likes: 82,
+        tags: ['Third-Shot Drop', 'Topspin Drive', 'Shot Selection', 'Chiến thuật'],
+        title: 'Drive vs Third-Shot Drop: Khi nào tấn công, khi nào kiểm soát?',
+        excerpt:
+          'Bí quyết chuyển từ lối đánh bản năng sang lối chơi chiến thuật: đọc vị trí đối thủ và độ cao bóng để chọn cú đánh thứ 3 mở đường lên lưới hiệu quả.',
+        quote:
+          '“Không phải cứ đánh mạnh là tốt, mà biết chọn cú đánh phù hợp mới tạo ra khác biệt.” — Mr Lụm',
+        visualLabel: 'SO SÁNH QUỸ ĐẠO THIRD-SHOT DROP VS TOPSPIN DRIVE',
+        visualCaption:
+          'Đỉnh quỹ đạo của cú Drop nằm bên sân của bạn để bóng cắm mềm vào Kitchen; Drive đi thấp và nhanh ép vào chân/backhand.',
+        diagramType: 'dropvsdrive',
+        sections: [
+          {
+            heading: '1. Vì sao cú đánh thứ 3 (Third Shot) quyết định thế trận?',
+            paragraphs: [
+              'Ở cấp độ 3.0 trở lên, cú đánh thứ 3 là bản lề quyết định đội giao bóng có thể tiến lên chiếm lĩnh vạch Kitchen hay bị khóa chặt ở cuối sân. Nếu bạn cố tình đánh Drive hết sức khi bóng nằm thấp dưới mép lưới và cả hai đối thủ đã đứng vững sát Kitchen, bóng sẽ dễ dàng bị chặn (block) hoặc phản công (counter) thẳng vào chân.',
+              'Ngược lại, một cú Third-Shot Drop với quỹ đạo bổng nhẹ (đỉnh bóng nằm bên phía sân của bạn) và rơi mềm vào vùng Kitchen sẽ buộc đối thủ phải đánh bóng từ dưới thấp lên, tạo khoảng thời gian vàng để bạn và đồng đội tiến lên lưới.'
+            ]
+          },
+          {
+            heading: '2. Khi nào nên dùng Drive thay vì Drop?',
+            paragraphs: [
+              'Đừng máy móc lúc nào cũng đánh Drop! Hãy tung cú Topspin Drive có kiểm soát khi: (1) Đối thủ trả giao bóng ngắn khiến bóng nảy cao trên thắt lưng; (2) Người trả giao bóng di chuyển chậm và còn đứng lùi sâu ở vùng chuyển đổi; hoặc (3) Bạn muốn nhắm thẳng vào Backhand hoặc hông của đối thủ để ép họ đỡ bóng bật cao.'
+            ]
+          },
+          {
+            heading: '3. Công thức "Shake & Bake" — Kết hợp cú thứ 3 Drive và cú thứ 5 Drop',
+            paragraphs: [
+              'Combo chiến thuật hiệu quả nhất của người chơi trình độ 3.5–4.0 là kết hợp cả hai: dùng cú thứ 3 Topspin Drive nhắm vào chân đối thủ để ép họ đỡ bóng ngắn vào giữa sân, sau đó dùng cú thứ 5 Drop mềm vào Kitchen và đồng bộ tiến lên lưới chiếm thế thượng phong.'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Cố tình đánh Drive hết sức từ bóng thấp khi đối thủ đã đứng sẵn trên lưới, hoặc đánh Drop quá mạnh làm bóng bay cao.',
+        fixSummary:
+          'Đọc độ cao bóng & vị trí đối thủ trước khi đánh: bóng cao/đối thủ lùi → Drive; bóng thấp/đối thủ ở lưới → Drop mềm vào Kitchen.',
+        takeaways: [
+          'Chọn Drive khi bóng nảy cao trên thắt lưng hoặc đối thủ còn đứng lùi sâu cuối sân.',
+          'Chọn Third-Shot Drop khi bóng thấp và đối thủ đã chiếm lĩnh vững vàng vạch Kitchen.',
+          'Đỉnh quỹ đạo của cú Drop nên nằm bên sân của bạn để bóng cắm xuống Kitchen đối phương.'
+        ],
+        drill:
+          'Bài tập Drive – Drop luân phiên: Thực hiện chuỗi 10 quả (5 Drive mục tiêu vào chân + 5 Third-Shot Drop rơi gọn vào Kitchen).',
+        drillKpi: 'Đạt tối thiểu 8/10 quả chuẩn xác và di chuyển lên lưới đồng bộ sau mỗi quả Drop.'
+      },
+      {
+        id: 4,
+        code: '05 / TRANSITION',
+        category: 'Chiến thuật & Vị trí',
+        level: 'Nâng cao 3.0–4.0',
+        curriculumRef: 'LIÊN KẾT: BUỔI 05 & 06 NÂNG CAO',
+        date: '14/11/2026',
+        readTime: 5,
+        views: 1120,
+        likes: 49,
+        tags: ['Transition Zone', 'Reset', 'Phòng thủ chủ động', 'Footwork'],
+        title: 'Vượt qua Transition Zone & Kỹ thuật Reset hóa giải bóng tấn công',        excerpt:
+          'Vùng chuyển đổi giữa cuối sân và Kitchen là nơi dễ mất điểm nhất. Học cách chia bước Split Step và hấp thụ lực bằng cú Reset để tái lập thế cân bằng.',
+        quote:
+          '“Reset không phải là đánh trả, mà là tạo cơ hội để quay lại thế chủ động.” — Mr Lụm',
+        visualLabel: 'VÙNG CHUYỂN ĐỔI (TRANSITION ZONE) & NGUYÊN TẮC DI CHUYỂN 3 NHỊP',
+        visualCaption:
+          'Tuyệt đối không vừa chạy lao tới vừa đánh bóng: Di chuyển → Dừng Split Step → Reset mềm vào Kitchen.',
+        diagramType: 'transition',
+        sections: [
+          {
+            heading: '1. Vì sao Transition Zone được gọi là "vùng nguy hiểm"?',
+            paragraphs: [
+              'Transition Zone (khoảng giữa sân từ baseline lên đến cách Kitchen 1–2 mét) là khu vực dễ mất điểm nhất trong Pickleball. Khi bạn đang di chuyển tiến lên, bóng của đối thủ thường rơi ngay dưới mũi giày khiến bạn không thể volley trên cao mà cũng khó lùi lại đánh cuối sân.',
+              'Sai lầm lớn nhất của người chơi phong trào là chạy thẳng một mạch không dừng lại, dẫn đến cơ thể lao về trước mất thăng bằng đúng lúc đối thủ tung cú đánh nhanh.'
+            ]
+          },
+          {
+            heading: '2. Quy tắc sống còn: Di chuyển – Dừng Split Step – Đánh',
+            paragraphs: [
+              'Ngay khi đối thủ chuẩn bị chạm bóng, bạn phải lập tức thực hiện bước nhún Split Step để khóa trọng tâm thấp, hai chân rộng bằng vai và đặt vợt sẵn sàng trước ngực. Khi cơ thể đã đứng vững cân bằng, bạn mới xử lý bóng rồi tiếp tục tiến thêm 1–2 bước lên Kitchen.'
+            ]
+          },
+          {
+            heading: '3. Kỹ thuật Reset hấp thụ lực từ bóng tấn công mạnh',
+            paragraphs: [
+              'Khi đối thủ đánh bóng mạnh từ trên cao xuống, đừng cố vung tay đánh trả ăn thua. Hãy dùng kỹ thuật Reset: giữ cổ tay vững, mặt vợt hơi mở và thả lỏng bàn tay cầm vợt để hấp thụ lực bóng, đưa bóng rơi mềm qua mép lưới vào Kitchen đối phương.'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Chạy lao một mạch không dừng Split Step và vung tay đánh trả mạnh theo tâm lý ăn thua khi đang đứng giữa sân.',
+        fixSummary:
+          'Dừng Split Step hạ thấp trọng tâm trước khi đối thủ chạm bóng, mở nhẹ mặt vợt hấp thụ lực (Reset) đưa bóng rơi mềm vào Kitchen.',
+        takeaways: [
+          'Không bao giờ vừa chạy lao về trước vừa đánh bóng trong vùng chuyển đổi.',
+          'Hạ thấp trọng tâm và đưa vợt lên trước ngực ngay khi dừng Split Step.',
+          'Reset ưu tiên độ mềm và điểm rơi thấp thay vì tốc độ.'
+        ],
+        drill:
+          'Bài tập Reset từ bóng cao: Đối tác đánh bóng tấn công từ trên lưới, học viên đứng ở Transition Zone thực hiện chuỗi 10 cú Reset mềm vào Kitchen.',
+        drillKpi: 'Hoàn thành 10 cú Reset liên tiếp qua lưới với tỷ lệ bóng hỏng dưới 20%.'
+      },
+      {
+        id: 5,
+        code: '06 / DOUBLES',
+        category: 'Chiến thuật & Vị trí',
+        level: 'Nâng cao 3.0–4.0',
+        curriculumRef: 'LIÊN KẾT: BUỔI 10 & 12 NÂNG CAO',
+        date: '10/11/2026',
+        readTime: 6,
+        views: 1340,
+        likes: 61,
+        tags: ['Đánh đôi', 'Doubles Positioning', 'Giao tiếp sân', 'Bọc lót'],
+        title: '4 nguyên tắc di chuyển đồng bộ trong đánh đôi: Sợi dây vô hình 1,5 – 2 m',
+        excerpt:
+          'Đánh đôi không phải là hai người giỏi đánh đơn ghép lại, mà là hai người hiểu nhau và di chuyển như một khối thống nhất để bịt kín khoảng trống.',
+        quote:
+          '“Một đội hiểu nhau và đứng đúng vị trí sẽ luôn mạnh hơn một đội toàn ngôi sao nhưng mạnh ai nấy đánh.” — Mr Lụm',
+        visualLabel: 'ĐỘI HÌNH SONG SONG & SỢI DÂY VÔ HÌNH 1,5 – 2 M TRONG ĐÁNH ĐÔI',
+        visualCaption:
+          'Hai đồng đội luôn di chuyển ngang đồng bộ theo hướng bóng để bịt kín đường dọc biên và trung lộ.',
+        diagramType: 'doubles',
+        sections: [
+          {
+            heading: '1. Luôn duy trì đội hình song song ngang hàng (Không đứng lệch tầng)',
+            paragraphs: [
+              'Trong thi đấu đánh đôi, hơn 70% điểm thua đến từ việc hai đồng đội đứng lệch hàng: một người đứng sát vạch Kitchen trong khi người kia vẫn đứng lùi sâu ở cuối sân. Đội hình lệch tầng này tạo ra một khoảng trống khổng lồ ở giữa sân để đối thủ dễ dàng tấn công vào chân người đứng trên hoặc góc trống phía sau.',
+              'Hãy luôn tiến lên cùng nhau và lùi về phòng thủ cùng nhau trên một đường ngang.'
+            ]
+          },
+          {
+            heading: '2. Quy tắc sợi dây vô hình dài 1,5 – 2 mét',
+            paragraphs: [
+              'Hãy tưởng tượng có một sợi dây vô hình dài khoảng 1,5 – 2 m nối giữa bạn và đồng đội. Khi bóng được đánh sang góc trái của đối thủ, người bên trái tiến sát che đường dọc biên (down-the-line), đồng thời người bên phải dịch chuyển sang giữa sân để bịt góc chéo (cross-court).'
+            ]
+          },
+          {
+            heading: '3. Giao tiếp gọi bóng dứt khoát ở trung lộ',
+            paragraphs: [
+              'Những pha bóng bay vào giữa sân luôn gây lưỡng lự nếu hai người không giao tiếp. Quy tắc chuẩn là ưu tiên người đang có góc thuận tay (Forehand) xử lý bóng giữa sân và gọi to, ngắn gọn ("Của anh!", "Để em!") ngay khi bóng vừa rời vợt đối phương.'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Một người lên lưới còn một người đứng cuối sân, hoặc cả hai cùng chạy dồn về một góc bỏ trống nửa sân còn lại.',
+        fixSummary:
+          'Giữ đội hình ngang hàng, duy trì cự ly 1,5–2 m di chuyển đồng bộ theo bóng và gọi tên/khẩu lệnh rõ ràng ở bóng giữa sân.',
+        takeaways: [
+          'Luôn giữ đội hình song song ngang hàng (cùng ở cuối sân hoặc cùng ở vạch Kitchen).',
+          'Duy trì khoảng cách ngang 1,5 – 2 m và dịch chuyển đồng bộ theo hướng bóng.',
+          'Ưu tiên người có góc thuận tay (Forehand) xử lý bóng giữa sân và gọi bóng dứt khoát.'
+        ],
+        drill:
+          'Di chuyển đồng bộ theo cặp: Hai học viên đứng tại vạch Kitchen giữ khoảng cách 1,8 m, di chuyển ngang trái – phải theo hướng bóng feed của HLV trong 3 hiệp × 5 phút.',
+        drillKpi: 'Không để lọt bóng trung lộ do nhường nhau hoặc hở góc biên trong suốt 3 set tập.'
+      },
+      {
+        id: 6,
+        code: '07 / RULES',
+        category: 'Luật USA Pickleball',
+        level: 'Tất cả trình độ',
+        curriculumRef: 'LIÊN KẾT: USA PICKLEBALL RULEBOOK',
+        date: '05/11/2026',
+        readTime: 5,
+        views: 980,
+        likes: 43,
+        tags: ['Luật giao bóng', 'Cách gọi điểm', 'USA Pickleball', 'Double Bounce'],
+        title: 'Cẩm nang Luật Giao bóng & Cách gọi điểm 3 số trong đánh đôi chuẩn quốc tế',
+        excerpt:
+          'Giải thích dễ hiểu cách gọi 3 con số điểm số, vị trí đứng đúng theo điểm chẵn/lẻ và những lỗi giao bóng thường gặp theo USA Pickleball Rulebook.',
+        quote:
+          '“Nắm vững luật chơi giúp bạn tự tin bước vào mọi sân giao lưu và giải đấu phong trào.” — Mr Lụm',
+        visualLabel: 'CẤU TRÚC GỌI ĐIỂM 3 SỐ & Ô ĐỨNG CHẴN / LẺ TRONG ĐÁNH ĐÔI',
+        visualCaption:
+          'Điểm đội giao là số chẵn (0, 2, 4...) → Người giao đầu ván đứng ô phải; Số lẻ (1, 3, 5...) → Đứng ô trái.',
+        diagramType: 'rules',
+        sections: [
+          {
+            heading: '1. Ý nghĩa của 3 con số khi gọi điểm trong đánh đôi',
+            paragraphs: [
+              'Trước mỗi lượt giao bóng trong đánh đôi, người giao bóng phải đọc to 3 con số theo thứ tự: [Điểm của đội giao] – [Điểm của đội nhận] – [Thứ tự người giao: 1 hoặc 2]. Ví dụ "4 – 2 – 1" nghĩa là đội giao đang có 4 điểm, đội nhận có 2 điểm, và đây là người giao bóng thứ nhất của lượt.',
+              'Riêng ở lượt giao bóng đầu tiên ngay khi bắt đầu ván đấu, đội giao chỉ có 1 lượt giao duy nhất nên điểm số luôn được gọi là "0 – 0 – 2". Khi người giao này mất điểm, quyền giao bóng chuyển ngay sang đội đối phương.'
+            ]
+          },
+          {
+            heading: '2. Cách nhớ vị trí đứng đúng theo điểm số chẵn / lẻ',
+            paragraphs: [
+              'Để không bao giờ đứng nhầm ô khi giao hoặc nhận bóng, hãy nhớ quy tắc vàng: Khi điểm số của đội bạn là số chẵn (0, 2, 4, 6, 8, 10), người bắt đầu ván đấu ở ô bên phải sẽ đứng ở ô bên phải. Khi điểm của đội bạn là số lẻ (1, 3, 5, 7, 9), người đó sẽ đứng ở ô bên trái.'
+            ]
+          },
+          {
+            heading: '3. 3 điều kiện bắt buộc của cú giao bóng hợp lệ (Volley Serve)',
+            paragraphs: [
+              'Theo luật USA Pickleball hiện hành: (1) Cả hai chân phải ở phía sau đường biên cuối sân khi chạm bóng; (2) Điểm tiếp xúc bóng phải nằm dưới thắt lưng (dưới rốn); và (3) Đầu vợt phải nằm thấp hơn cổ tay lúc chạm bóng. Bóng giao chạm mép trên lưới và rơi vào đúng ô giao bóng chéo sân vẫn được tính hợp lệ (không giao lại).'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Quên gọi số thứ 3 (Server 1 hoặc 2), vung vợt ngang hông khiến đầu vợt cao hơn cổ tay hoặc giao bóng chạm vạch Kitchen.',
+        fixSummary:
+          'Đọc rõ 3 số trước khi tung bóng, tiếp xúc bóng dưới rốn với đầu vợt chúc thấp dưới cổ tay và giao sâu vào ô chéo sân.',
+        takeaways: [
+          'Khi điểm đội bạn là số chẵn (0, 2, 4...), người bắt đầu ván ở ô phải sẽ đứng ở ô phải.',
+          'Bóng giao chạm mép trên lưới và rơi vào đúng ô chéo sân vẫn tính hợp lệ (không giao lại).',
+          'Chỉ đội đang nắm quyền giao bóng mới được ghi điểm khi thắng pha bóng.'
+        ],
+        drill:
+          'Luyện tập giao bóng có mục tiêu: Thực hiện 30 quả giao bóng đúng luật rơi sâu vào nửa sau ô giao bóng chéo sân.',
+        drillKpi: 'Đạt tỷ lệ giao bóng hợp lệ vào ô mục tiêu ≥ 90% (tối thiểu 27/30 quả).'
+      },
+      {
+        id: 7,
+        code: '08 / DINK & COUNTER',
+        category: 'Kỹ thuật nền tảng',
+        level: 'Nâng cao 3.0–4.0',
+        curriculumRef: 'LIÊN KẾT: BUỔI 07 & 08 NÂNG CAO',
+        date: '01/11/2026',
+        readTime: 6,
+        views: 1210,
+        likes: 55,
+        tags: ['Dink chiến thuật', 'Counter', 'Continental Grip', 'Kitchen Mastery'],
+        title: 'Dink chiến thuật & Counter phản công: Nghệ thuật kiên nhẫn trên lưới',
+        excerpt:
+          'Cách dùng Continental Grip điều khiển nhịp độ trên lưới, mở góc kéo giãn đối thủ và tung cú Counter gọn gàng khi đối phương nóng vội tấn công.',
+        quote:
+          '“Dink là nghệ thuật của sự kiên nhẫn. Ai kiểm soát được nhịp độ, người đó kiểm soát được trận đấu.” — Mr Lụm',
+        visualLabel: 'CHIẾN THUẬT DINK MỞ GÓC CHÉO SÂN & COUNTER PHẢN CÔNG NHANH',
+        visualCaption:
+          'Dink chéo sân kéo giãn đối thủ mở khoảng trống trung lộ; Counter dùng biên độ ngắn ép bóng ngược về chân đối thủ.',
+        diagramType: 'dink',
+        sections: [
+          {
+            heading: '1. Dink không phải là đánh qua lưới cho xong — Dink là để mở góc',
+            paragraphs: [
+              'Ở trình độ cao, một pha đôi công tại Kitchen có thể kéo dài 20–40 chạm. Mục đích của Dink chiến thuật là ép đối thủ phải di chuyển liên tục và đánh bóng từ dưới thấp lên cho đến khi họ mất kiên nhẫn hoặc đánh bóng nảy cao trên mép lưới.',
+              'Hãy sử dụng Continental Grip để chuyển đổi linh hoạt giữa Forehand Dink và Backhand Dink mà không cần đổi tay cầm. Thay đổi điểm rơi luân phiên giữa dink chéo sân mở góc, dink thẳng khóa trung lộ và dink sâu sát vạch Kitchen.'
+            ]
+          },
+          {
+            heading: '2. Khi nào nên kết thúc chuỗi Dink bằng đòn tăng tốc (Speed-up)?',
+            paragraphs: [
+              'Chỉ tung cú tăng tốc (speed-up) hoặc dứt điểm khi bóng nảy cao trên mép lưới (vùng màu xanh). Nếu bóng còn nằm thấp dưới mép lưới, việc cố tình đánh mạnh sẽ khiến bóng bay lên cao hoặc rúc lưới.'
+            ]
+          },
+          {
+            heading: '3. Kỹ thuật Counter phản công trước ngực',
+            paragraphs: [
+              'Khi đối thủ nóng vội tung cú speed-up từ bóng thấp, đừng lùi lại hay vung tay lớn. Giữ cổ tay cực kỳ chắc chắn trước ngực, rút ngắn biên độ vung vợt tối đa để thực hiện cú Counter mượn lực đưa bóng cắm ngược về hông hoặc chân đối thủ.'
+            ]
+          }
+        ],
+        mistakeSummary:
+          'Chỉ dink lặp lại một hướng dễ bị bắt bài, hoặc vung tay lớn khi đối thủ tung cú speed-up tốc độ cao.',
+        fixSummary:
+          'Dùng Continental Grip đổi hướng dink chéo – thẳng linh hoạt, khóa chắc cổ tay trước ngực khi Counter mượn lực.',
+        takeaways: [
+          'Dùng lực đẩy ngắn từ vai và cánh tay khi Dink, tránh vẩy cổ tay làm bóng bay cao.',
+          'Chỉ tung đòn tấn công dứt điểm khi bóng nảy cao trên mép lưới.',
+          'Khi Counter, rút ngắn biên độ vung vợt tối đa và nhắm vào hông hoặc chân đối thủ.'
+        ],
+        drill:
+          'Thử thách Kitchen Mastery: Thực hiện chuỗi 50 cú Dink liên tục không lỗi (đổi hướng ≥ 3 lần/rally) và Counter thành công 7/10 cú bóng mạnh.',
+        drillKpi: 'Tỷ lệ Dink rơi gọn trong Kitchen > 90% và phản công Counter chính xác ≥ 70%.'
+      }
+    ];
+
+    // 2. Tạo sơ đồ SVG kỹ – chiến thuật chuyên biệt cho từng bài viết
+    function getArticleSvgDiagram(type) {
+      if (type === 'dropvsdrive') {
+        return `
+          <svg viewBox="0 0 640 230" class="w-full h-auto select-none" role="img" aria-label="So sánh quỹ đạo Third-Shot Drop và Topspin Drive">
+            <defs>
+              <marker id="arrowLime" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#C6EA54" />
+              </marker>
+              <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#38BDF8" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="640" height="230" rx="8" fill="#101413" />
+            <!-- Mặt sân -->
+            <line x1="36" y1="186" x2="604" y2="186" stroke="#FFFFFF" stroke-width="2.5" />
+            <!-- Vùng Kitchen đối phương -->
+            <rect x="320" y="180" width="115" height="6" fill="#C6EA54" />
+            <text x="378" y="206" text-anchor="middle" fill="#C6EA54" font-size="10" font-weight="700" font-family="Inter, sans-serif">KITCHEN (2,13 m)</text>
+            <text x="80" y="206" text-anchor="middle" fill="#9AA3A0" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">BASELINE</text>
+            <!-- Lưới -->
+            <line x1="320" y1="118" x2="320" y2="186" stroke="#FFFFFF" stroke-width="4" />
+            <circle cx="320" cy="118" r="4" fill="#C6EA54" />
+            <text x="320" y="106" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Inter, sans-serif">LƯỚI (86,4 cm)</text>
+            <!-- Vị trí người chơi -->
+            <circle cx="76" cy="160" r="13" fill="#0F5943" stroke="#C6EA54" stroke-width="2" />
+            <text x="76" y="164" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700" font-family="Inter, sans-serif">BẠN</text>
+            <circle cx="452" cy="158" r="13" fill="#1B2220" stroke="#FFFFFF" stroke-width="1.8" />
+            <text x="452" y="162" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700" font-family="Inter, sans-serif">Đ.THỦ</text>
+            <!-- Quỹ đạo Third-Shot Drop -->
+            <path d="M 92 154 Q 230 34 386 177" fill="none" stroke="#C6EA54" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#arrowLime)" />
+            <circle cx="228" cy="95" r="4" fill="#C6EA54" />
+            <text x="192" y="38" text-anchor="middle" fill="#C6EA54" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">THIRD-SHOT DROP</text>
+            <text x="192" y="53" text-anchor="middle" fill="#C8D1CE" font-size="9.5" font-family="Inter, sans-serif">(Đỉnh quỹ đạo nằm bên sân bạn)</text>
+            <!-- Quỹ đạo Topspin Drive -->
+            <path d="M 92 148 Q 315 102 436 164" fill="none" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arrowBlue)" />
+            <text x="502" y="88" text-anchor="middle" fill="#38BDF8" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">TOPSPIN DRIVE</text>
+            <text x="502" y="103" text-anchor="middle" fill="#C8D1CE" font-size="9.5" font-family="Inter, sans-serif">(Thấp, nhanh &amp; cắm vào chân)</text>
+          </svg>
+        `;
+      }
+
+      if (type === 'transition') {
+        return `
+          <svg viewBox="0 0 640 220" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ vượt vùng chuyển đổi Transition Zone">
+            <defs>
+              <marker id="arrowTrans" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#C6EA54" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="640" height="220" rx="8" fill="#101413" />
+            <!-- 3 Zones -->
+            <rect x="44" y="42" width="150" height="132" rx="6" fill="#0F5943" stroke="#FFFFFF" stroke-width="1.5" />
+            <rect x="194" y="42" width="160" height="132" fill="#F59E0B" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.5" />
+            <rect x="354" y="42" width="110" height="132" fill="#C6EA54" fill-opacity="0.25" stroke="#C6EA54" stroke-width="2" />
+            <rect x="464" y="42" width="132" height="132" rx="6" fill="#0B4232" stroke="#FFFFFF" stroke-width="1.5" />
+            <!-- Net -->
+            <line x1="464" y1="28" x2="464" y2="188" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="5 3" />
+            <!-- Progression Steps -->
+            <circle cx="96" cy="108" r="12" fill="#FFFFFF" />
+            <text x="96" y="112" text-anchor="middle" fill="#141918" font-size="10" font-weight="800" font-family="Inter, sans-serif">1</text>
+            <path d="M 114 108 L 246 108" stroke="#C6EA54" stroke-width="2.5" stroke-dasharray="5 3" marker-end="url(#arrowTrans)" />
+            <circle cx="274" cy="108" r="14" fill="#FBBF24" stroke="#141918" stroke-width="2" />
+            <text x="274" y="112" text-anchor="middle" fill="#141918" font-size="10" font-weight="800" font-family="Inter, sans-serif">2</text>
+            <path d="M 294 108 L 418 108" stroke="#C6EA54" stroke-width="2.5" marker-end="url(#arrowTrans)" />
+            <circle cx="442" cy="108" r="13" fill="#C6EA54" stroke="#141918" stroke-width="2" />
+            <text x="442" y="112" text-anchor="middle" fill="#141918" font-size="10" font-weight="800" font-family="Inter, sans-serif">3</text>
+            <!-- Labels -->
+            <text x="119" y="64" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">CUỐI SÂN</text>
+            <text x="274" y="64" text-anchor="middle" fill="#FDE68A" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">TRANSITION ZONE</text>
+            <text x="274" y="146" text-anchor="middle" fill="#FDE68A" font-size="9" font-weight="700" font-family="Inter, sans-serif">Dừng Split Step &amp; Reset</text>
+            <text x="409" y="64" text-anchor="middle" fill="#C6EA54" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">KITCHEN</text>
+            <text x="530" y="112" text-anchor="middle" fill="#C6EA54" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">ĐIỂM RƠI RESET</text>
+          </svg>
+        `;
+      }
+
+      if (type === 'kitchen' || type === 'doubles' || type === 'dink' || type === 'rules') {
+        return `
+          <svg viewBox="0 0 640 220" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ chiến thuật sân Pickleball">
+            <defs>
+              <marker id="arrowCourt" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 Z" fill="#C6EA54" />
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="640" height="220" rx="8" fill="#0B4232" />
+            <rect x="45" y="24" width="550" height="172" fill="#0F5943" stroke="#FFFFFF" stroke-width="2.5" />
+            <!-- Kitchen Zones -->
+            <rect x="235" y="24" width="85" height="172" fill="#C6EA54" fill-opacity="0.28" stroke="#C6EA54" stroke-width="2" />
+            <rect x="320" y="24" width="85" height="172" fill="#C6EA54" fill-opacity="0.28" stroke="#C6EA54" stroke-width="2" />
+            <!-- Centerlines -->
+            <line x1="45" y1="110" x2="235" y2="110" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6" />
+            <line x1="405" y1="110" x2="595" y2="110" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.6" />
+            <!-- Net -->
+            <line x1="320" y1="14" x2="320" y2="206" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="5 3" />
+            <!-- Players P1 & P2 Parallel -->
+            <circle cx="218" cy="68" r="12" fill="#C6EA54" stroke="#141918" stroke-width="2" />
+            <text x="218" y="72" text-anchor="middle" fill="#141918" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">P1</text>
+            <circle cx="218" cy="152" r="12" fill="#C6EA54" stroke="#141918" stroke-width="2" />
+            <text x="218" y="156" text-anchor="middle" fill="#141918" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">P2</text>
+            <line x1="218" y1="82" x2="218" y2="138" stroke="#C6EA54" stroke-width="2" stroke-dasharray="4 3" />
+            <!-- Cross-court tactical arrow -->
+            <path d="M 234 72 L 382 150" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowCourt)" />
+            <circle cx="386" cy="152" r="5" fill="#C6EA54" />
+            <text x="277" y="106" text-anchor="middle" fill="#C6EA54" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">KITCHEN</text>
+            <text x="362" y="106" text-anchor="middle" fill="#C6EA54" font-size="9.5" font-weight="800" font-family="Inter, sans-serif">KITCHEN</text>
+            <text x="135" y="186" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">ĐỘI HÌNH SONG SONG 1,5 – 2 M</text>
+            <text x="495" y="186" text-anchor="middle" fill="#C6EA54" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">MỞ GÓC CHÉO SÂN</text>
+          </svg>
+        `;
+      }
+
+      // Default Contact Point / Wall Practice Diagram
+      return `
+        <svg viewBox="0 0 640 210" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ điểm tiếp xúc bóng chuẩn">
+          <defs>
+            <marker id="arrowSwing" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,1 L7,4 L0,7 Z" fill="#C6EA54" />
+            </marker>
+          </defs>
+          <rect x="0" y="0" width="640" height="210" rx="8" fill="#101413" />
+          <line x1="40" y1="175" x2="600" y2="175" stroke="#FFFFFF" stroke-width="2" />
+          <!-- Player Torso Top-Down / Side Guide -->
+          <circle cx="185" cy="108" r="26" fill="#0F5943" stroke="#FFFFFF" stroke-width="2.5" />
+          <text x="185" y="112" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">THÂN NGƯỜI</text>
+          <!-- Ideal Contact Zone 20-30cm in front -->
+          <rect x="260" y="58" width="96" height="98" rx="10" fill="#C6EA54" fill-opacity="0.18" stroke="#C6EA54" stroke-width="2" stroke-dasharray="5 3" />
+          <circle cx="308" cy="107" r="10" fill="#C6EA54" />
+          <text x="308" y="42" text-anchor="middle" fill="#C6EA54" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">CONTACT POINT (20–30 CM PHÍA TRƯỚC)</text>
+          <!-- Swing Path Low to High -->
+          <path d="M 225 148 Q 282 122 392 64" fill="none" stroke="#C6EA54" stroke-width="3" marker-end="url(#arrowSwing)" />
+          <text x="490" y="74" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">ĐƯỜNG VUNG TỪ THẤP LÊN CAO</text>
+          <text x="490" y="92" text-anchor="middle" fill="#9AA3A0" font-size="9.5" font-family="Inter, sans-serif">(Low-to-High Swing Path)</text>
+        </svg>
+      `;
+    }
+
+    // 3. State & LocalStorage Bookmarks
+    const STORAGE_KEY = 'mrlum_saved_posts_v1';
+    let savedIds = [0, 3];
+    let currentPostId = 3;
+    let hasVotedHelpful = false;
+    let checkedChecklistIndices = [];
+
+    function loadSavedBookmarks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            savedIds = parsed;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in sandboxed iframes
+      }
+    }
+
+    function persistSavedBookmarks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedIds));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function slugifyPostTitle(title) {
+      return title.toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 72).replace(/-[^-]*$/, '').replace(/-+$/, '');
+    }
+
+    // 4. Render Full Single Post Page Content
+    function renderSinglePost(postId) {
+      const post = singlePostsData.find((p) => p.id === postId) || singlePostsData[3];
+      currentPostId = post.id;
+      hasVotedHelpful = false;
+
+      document.title = `${post.title} | MR LỤM Pickleball`;
+      const seoDescription = (post.seoDescription || post.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 155);
+      const canonical = 'https://mrlumpickleball.com/' + slugifyPostTitle(post.title) + '/';
+      const descEl = document.getElementById('meta-description');
+      const ogTitle = document.getElementById('og-title');
+      const ogDesc = document.getElementById('og-description');
+      const ogUrl = document.getElementById('og-url');
+      const canonicalEl = document.getElementById('canonical-url');
+      if (descEl) descEl.setAttribute('content', seoDescription);
+      if (ogTitle) ogTitle.setAttribute('content', post.title + ' | MR LỤM Pickleball');
+      if (ogDesc) ogDesc.setAttribute('content', seoDescription);
+      if (ogUrl) ogUrl.setAttribute('content', canonical);
+      if (canonicalEl) canonicalEl.setAttribute('href', canonical);
+
+      // Hero & Breadcrumb
+      const breadcrumbCat = document.getElementById('breadcrumb-category');
+      if (breadcrumbCat) {
+        breadcrumbCat.textContent = post.category.toUpperCase();
+        breadcrumbCat.href = `kien-thuc.html?cat=${encodeURIComponent(post.category)}`;
+      }
+
+      document.getElementById('post-code-badge').textContent = post.code;
+      document.getElementById('post-level-badge').textContent = post.level.toUpperCase();
+      document.getElementById('post-curriculum-badge').textContent = post.curriculumRef;
+      document.getElementById('post-title').textContent = post.title;
+      document.getElementById('post-excerpt').textContent = post.excerpt;
+      document.getElementById('post-meta-line').textContent = `Cập nhật ${post.date} • ${post.readTime} phút đọc • ${post.views.toLocaleString('vi-VN')} lượt đọc`;
+
+      // Diagram & Visual Caption
+      document.getElementById('visual-diagram-label').textContent = post.visualLabel;
+      document.getElementById('visual-caption').textContent = post.visualCaption;
+      document.getElementById('post-svg-diagram').innerHTML = getArticleSvgDiagram(post.diagramType);
+
+      // Quote & Sections
+      document.getElementById('post-quote').textContent = post.quote;
+      const bodyContainer = document.getElementById('article-body-content');
+      bodyContainer.innerHTML = post.sections
+        .map(
+          (sec, idx) => `
+          <section id="sec-${idx}" class="scroll-mt-24 space-y-3.5">
+            <h2 class="font-display font-bold text-[24px] sm:text-[28px] text-brand-dark leading-tight tracking-tight">
+              ${sec.heading}
+            </h2>
+            ${sec.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+          </section>
+        `
+        )
+        .join('');
+
+      // Mistake vs Pro Fix
+      document.getElementById('post-mistake-text').textContent = post.mistakeSummary;
+      document.getElementById('post-fix-text').textContent = post.fixSummary;
+
+      // Key Takeaways
+      document.getElementById('post-takeaways').innerHTML = post.takeaways
+        .map(
+          (t) => `
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-brand-sage text-brand-green font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">✓</span>
+            <span>${t}</span>
+          </li>
+        `
+        )
+        .join('');
+
+      // Practice Drill & Booking Button
+      document.getElementById('post-drill').textContent = post.drill;
+      document.getElementById('post-drill-kpi').textContent = post.drillKpi;
+      const drillBookBtn = document.getElementById('drill-book-btn');
+      if (drillBookBtn) {
+        drillBookBtn.onclick = function () {
+          openBookingModal(`Tập bài Drill: ${post.title}`);
+        };
+      }
+
+      // Tags & Helpful Counter
+      document.getElementById('post-tags-list').innerHTML = post.tags
+        .map(
+          (tag) => `
+          <a
+            href="kien-thuc.html?q=${encodeURIComponent(tag)}"
+            class="bg-brand-surface hover:bg-brand-sage border border-gray-200/80 text-brand-dark text-[11px] font-semibold px-3 py-1.5 rounded-[10px] transition-colors"
+          >
+            #${tag}
+          </a>
+        `
+        )
+        .join('');
+
+      const helpfulBtn = document.getElementById('helpful-btn');
+      const helpfulCount = document.getElementById('helpful-count');
+      if (helpfulCount) helpfulCount.textContent = post.likes;
+      if (helpfulBtn) {
+        helpfulBtn.classList.remove('bg-brand-green', 'border-brand-green', 'text-white');
+        helpfulBtn.classList.add('border-gray-200', 'text-brand-dark');
+      }
+
+      // Prev / Next Navigation
+      const currentIdx = singlePostsData.findIndex((p) => p.id === post.id);
+      const prevPost = singlePostsData[(currentIdx - 1 + singlePostsData.length) % singlePostsData.length];
+      const nextPost = singlePostsData[(currentIdx + 1) % singlePostsData.length];
+
+      document.getElementById('prev-post-card').href = `/${slugifyPostTitle(prevPost.title)}/`;
+      document.getElementById('prev-post-title').textContent = prevPost.title;
+      document.getElementById('next-post-card').href = `/${slugifyPostTitle(nextPost.title)}/`;
+      document.getElementById('next-post-title').textContent = nextPost.title;
+
+      // Sidebar Popular Posts (exclude current post)
+      const popularEl = document.getElementById('sidebar-popular-list');
+      if (popularEl) {
+        const topOthers = [...singlePostsData]
+          .filter((p) => p.id !== post.id)
+          .sort((a, b) => b.views - a.views)
+          .slice(0, 3);
+
+        popularEl.innerHTML = topOthers
+          .map(
+            (item, idx) => `
+            <a
+              href="bai-viet.html?slug=${slugifyPostTitle(item.title)}"
+              class="group flex items-start gap-3 pb-3.5 border-b border-gray-100 last:border-b-0 last:pb-0"
+            >
+              <span class="w-7 h-7 rounded-full bg-brand-sage group-hover:bg-brand-green text-brand-green group-hover:text-brand-lime font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                0${idx + 1}
+              </span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-wider text-brand-green mb-0.5">
+                  ${item.category}
+                </p>
+                <h3 class="font-bold text-[13px] text-brand-dark group-hover:text-brand-green leading-snug transition-colors">
+                  ${item.title}
+                </h3>
+                <p class="text-[11px] text-brand-muted mt-1">
+                  ${item.readTime} phút đọc • ${item.views.toLocaleString('vi-VN')} lượt đọc
+                </p>
+              </div>
+            </a>
+          `
+          )
+          .join('');
+      }
+
+      // Related Articles Section (3 cards)
+      const relatedGrid = document.getElementById('related-posts-grid');
+      if (relatedGrid) {
+        const sameCategory = singlePostsData.filter((p) => p.id !== post.id && p.category === post.category);
+        const otherCategory = singlePostsData.filter((p) => p.id !== post.id && p.category !== post.category);
+        const relatedItems = [...sameCategory, ...otherCategory].slice(0, 3);
+
+        relatedGrid.innerHTML = relatedItems
+          .map(
+            (rel) => `
+            <a
+              href="bai-viet.html?slug=${slugifyPostTitle(rel.title)}"
+              class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-6 transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="bg-brand-sage text-brand-green text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[10px]">
+                    ${rel.code}
+                  </span>
+                  <span class="text-[10.5px] font-semibold uppercase tracking-wider text-brand-muted">
+                    ${rel.level}
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-[22px] text-brand-dark group-hover:text-brand-green leading-snug mb-2.5 transition-colors">
+                  ${rel.title}
+                </h3>
+                <p class="text-brand-muted text-[13px] leading-relaxed mb-4">
+                  ${rel.excerpt}
+                </p>
+              </div>
+              <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-brand-dark group-hover:text-brand-green">
+                <span>${rel.readTime} PHÚT ĐỌC</span>
+                <span>ĐỌC BÀI VIẾT →</span>
+              </div>
+            </a>
+          `
+          )
+          .join('');
+      }
+
+      // Reset & Render Sidebar Practical Checklist
+      checkedChecklistIndices = [];
+      renderSidebarChecklist(post);
+
+      updateBookmarkButtonUI();
+    }
+
+    // Render Interactive Checklist in Sidebar
+    function renderSidebarChecklist(post) {
+      const listEl = document.getElementById('sidebar-checklist-items');
+      const badgeEl = document.getElementById('checklist-progress-badge');
+      const barEl = document.getElementById('checklist-progress-bar');
+      if (!listEl || !post) return;
+
+      const total = post.takeaways.length;
+      const done = checkedChecklistIndices.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      if (badgeEl) {
+        badgeEl.textContent = `${done}/${total} ĐẠT`;
+        if (done === total && total > 0) {
+          badgeEl.classList.remove('bg-brand-sage', 'text-brand-green');
+          badgeEl.classList.add('bg-brand-lime', 'text-brand-dark');
+        } else {
+          badgeEl.classList.remove('bg-brand-lime', 'text-brand-dark');
+          badgeEl.classList.add('bg-brand-sage', 'text-brand-green');
+        }
+      }
+
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+      }
+
+      listEl.innerHTML = post.takeaways
+        .map((item, idx) => {
+          const isChecked = checkedChecklistIndices.includes(idx);
+          return `
+            <button
+              type="button"
+              onclick="toggleChecklistItem(${idx})"
+              class="w-full text-left p-3 rounded-[10px] border transition-all flex items-start gap-2.5 ${
+                isChecked
+                  ? 'bg-brand-sage/80 border-brand-green/40 text-brand-dark'
+                  : 'bg-brand-surface border-gray-200/80 hover:border-brand-green/50 text-brand-dark'
+              }"
+            >
+              <span
+                class="w-4 h-4 rounded-[4px] border flex items-center justify-center text-[10px] font-bold shrink-0 mt-0.5 transition-colors ${
+                  isChecked
+                    ? 'bg-brand-green border-brand-green text-brand-lime'
+                    : 'bg-white border-gray-300 text-transparent'
+                }"
+              >
+                ✓
+              </span>
+              <span class="text-[12px] leading-snug ${isChecked ? 'line-through text-brand-muted' : ''}">
+                ${item}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleChecklistItem(idx) {
+      const post = singlePostsData.find((p) => p.id === currentPostId);
+      if (!post) return;
+
+      const pos = checkedChecklistIndices.indexOf(idx);
+      if (pos > -1) {
+        checkedChecklistIndices.splice(pos, 1);
+      } else {
+        checkedChecklistIndices.push(idx);
+      }
+      renderSidebarChecklist(post);
+    }
+
+    // 5. Font Size Toggle, Bookmark, Helpful Vote & Copy Link
+    function setReadingFontSize(mode) {
+      const bodyEl = document.getElementById('article-body-content');
+      const quoteEl = document.getElementById('post-quote');
+      const normalBtn = document.getElementById('font-normal-btn');
+      const largeBtn = document.getElementById('font-large-btn');
+
+      if (!bodyEl || !normalBtn || !largeBtn) return;
+
+      if (mode === 'large') {
+        bodyEl.classList.remove('text-[15px]');
+        bodyEl.classList.add('text-[17.5px]');
+        if (quoteEl) {
+          quoteEl.classList.remove('text-[14.5px]', 'sm:text-[15.5px]');
+          quoteEl.classList.add('text-[16.5px]', 'sm:text-[17.5px]');
+        }
+        largeBtn.classList.add('bg-brand-green', 'text-white');
+        largeBtn.classList.remove('text-white/75');
+        normalBtn.classList.remove('bg-brand-green', 'text-white');
+        normalBtn.classList.add('text-white/75');
+      } else {
+        bodyEl.classList.remove('text-[17.5px]');
+        bodyEl.classList.add('text-[15px]');
+        if (quoteEl) {
+          quoteEl.classList.remove('text-[16.5px]', 'sm:text-[17.5px]');
+          quoteEl.classList.add('text-[14.5px]', 'sm:text-[15.5px]');
+        }
+        normalBtn.classList.add('bg-brand-green', 'text-white');
+        normalBtn.classList.remove('text-white/75');
+        largeBtn.classList.remove('bg-brand-green', 'text-white');
+        largeBtn.classList.add('text-white/75');
+      }
+    }
+
+    function updateBookmarkButtonUI() {
+      const btn = document.getElementById('post-bookmark-btn');
+      if (!btn) return;
+      const isSaved = savedIds.includes(currentPostId);
+      if (isSaved) {
+        btn.classList.remove('bg-[#1B2220]', 'border-white/15', 'text-white');
+        btn.classList.add('bg-brand-lime', 'border-brand-lime', 'text-brand-dark');
+        btn.innerHTML = '<span>★ ĐÃ LƯU BÀI VIẾT</span>';
+      } else {
+        btn.classList.remove('bg-brand-lime', 'border-brand-lime', 'text-brand-dark');
+        btn.classList.add('bg-[#1B2220]', 'border-white/15', 'text-white');
+        btn.innerHTML = '<span>☆ LƯU BÀI VIẾT</span>';
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      const idx = savedIds.indexOf(currentPostId);
+      if (idx > -1) {
+        savedIds.splice(idx, 1);
+      } else {
+        savedIds.push(currentPostId);
+      }
+      persistSavedBookmarks();
+      updateBookmarkButtonUI();
+    }
+
+    function copyArticleLink() {
+      const label = document.getElementById('copy-link-label');
+      const tempInput = document.createElement('textarea');
+      tempInput.value = window.location.href;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+
+      if (label) {
+        label.textContent = '✓ ĐÃ SAO CHÉP LINK';
+        setTimeout(() => {
+          label.textContent = 'SAO CHÉP LINK';
+        }, 2500);
+      }
+    }
+
+    function toggleHelpfulVote() {
+      const post = singlePostsData.find((p) => p.id === currentPostId);
+      const btn = document.getElementById('helpful-btn');
+      const countEl = document.getElementById('helpful-count');
+      if (!post || !btn || !countEl) return;
+
+      hasVotedHelpful = !hasVotedHelpful;
+      const nextCount = hasVotedHelpful ? post.likes + 1 : post.likes;
+      countEl.textContent = nextCount;
+
+      if (hasVotedHelpful) {
+        btn.classList.remove('border-gray-200', 'text-brand-dark');
+        btn.classList.add('bg-brand-green', 'border-brand-green', 'text-white');
+      } else {
+        btn.classList.remove('bg-brand-green', 'border-brand-green', 'text-white');
+        btn.classList.add('border-gray-200', 'text-brand-dark');
+      }
+    }
+
+    // 6. Scroll Reading Progress Bar
+    function updateReadingProgress() {
+      const bar = document.getElementById('reading-progress-bar');
+      const articleCol = document.getElementById('article-main-column');
+      if (!bar || !articleCol) return;
+
+      const rect = articleCol.getBoundingClientRect();
+      const windowHeight = window.innerHeight || document.documentElement.clientHeight;
+      const totalScrollable = rect.height - windowHeight * 0.5;
+
+      if (totalScrollable <= 0) {
+        bar.style.width = '100%';
+        return;
+      }
+
+      const scrolled = Math.min(Math.max(-rect.top, 0), totalScrollable);
+      const pct = Math.round((scrolled / totalScrollable) * 100);
+      bar.style.width = `${pct}%`;
+    }
+
+    // 7. Mobile Menu & Booking Modal Controls
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function openBookingModal(goalText) {
+      const modal = document.getElementById('booking-modal');
+      const goalInput = document.getElementById('booking-goal');
+      const feedback = document.getElementById('booking-feedback');
+
+      if (feedback) feedback.classList.add('hidden');
+      if (goalText && goalInput) goalInput.value = goalText;
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function handleBookingSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById('booking-form');
+      const name = document.getElementById('booking-name').value.trim();
+      const phone = document.getElementById('booking-phone').value.trim();
+      const goal = document.getElementById('booking-goal').value.trim();
+      const format = document.getElementById('booking-format').value;
+      const feedback = document.getElementById('booking-feedback');
+      const submitButton = form?.querySelector('button[type="submit"]');
+      if (!name || !phone || !feedback) return;
+
+      const endpoint = 'https://script.google.com/macros/s/AKfycbxut9tp4UuuZrvZ35j1q0Q9ihhGNzjCALbH3kjVNR7HAaKj7TSSF37r9IDYkGsfDKA/exec';
+      if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'ĐANG GỬI...'; }
+      feedback.textContent = 'Đang gửi thông tin đăng ký...';
+      feedback.classList.remove('hidden');
+
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: new URLSearchParams({
+            name, phone, goal, program: goal, format,
+            source: 'Website MR LỤM – Single Post',
+            note: 'Đăng ký từ bài viết: ' + (document.getElementById('post-title')?.textContent || '')
+          })
+        });
+        feedback.innerHTML = '<strong>Đã gửi yêu cầu!</strong> Cảm ơn <strong>' +
+          name.replace(/[&<>"]/g, '') + '</strong>. MR LỤM đã nhận thông tin đăng ký và sẽ liên hệ qua số <strong>' +
+          phone.replace(/[&<>"]/g, '') + '</strong> trong thời gian sớm nhất.';
+        form.reset();
+      } catch (error) {
+        feedback.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với MR LỤM.';
+      } finally {
+        if (submitButton) { submitButton.disabled = false; submitButton.textContent = 'XÁC NHẬN ĐĂNG KÝ →'; }
+      }
+    }
+    window.addEventListener('click', function (e) {
+      const bookingModal = document.getElementById('booking-modal');
+      if (e.target === bookingModal) closeBookingModal();
+    });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeBookingModal();
+    });
+
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    window.addEventListener('resize', updateReadingProgress);
+
+    // 8. Initialize Page on Load
+    document.addEventListener('DOMContentLoaded', function () {
+      loadSavedBookmarks();
+
+      const params = new URLSearchParams(window.location.search);
+      const pathSlug = decodeURIComponent(window.location.pathname.split('/').filter(Boolean).pop() || '');
+      const slugParam = params.get('slug') || (pathSlug && pathSlug !== 'bai-viet.html' ? pathSlug : '');
+      const idParam = parseInt(params.get('id'), 10);
+      const slugMatch = slugParam ? singlePostsData.find((post) => slugifyPostTitle(post.title) === slugParam) : null;
+      const initialId = slugMatch ? slugMatch.id : (!Number.isNaN(idParam) && idParam >= 0 && idParam < singlePostsData.length ? idParam : 3);
+      renderSinglePost(initialId);
+      if (slugMatch && (window.location.pathname === '/bai-viet.html' || window.location.search)) window.history.replaceState({}, '', '/' + slugifyPostTitle(slugMatch.title) + '/');
+      updateReadingProgress();
+    });
+  </script>
+</body>
+</html>
