@@ -431,13 +431,6 @@
           </div>
         </div>
 
-        <!-- Session Selector Tabs (Buổi 01 -> Buổi 10) -->
-        <div id="session-tabs-wrapper" class="mb-8">
-          <div id="session-tabs" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
         <!-- Dynamic Session Detail Container -->
         <div id="session-detail-container" class="space-y-8">
           <!-- Populated by JS -->
@@ -1665,38 +1658,6 @@
         .join('');
     }
 
-    // Render Session Tabs (01 -> 10)
-    function renderSessionTabs() {
-      const tabsEl = document.getElementById('session-tabs');
-      if (!tabsEl) return;
-
-      tabsEl.innerHTML = sessionsData
-        .map((s, idx) => {
-          const isActive = idx === activeSessionIndex;
-          return `
-            <button
-              type="button"
-              onclick="selectSession(${idx})"
-              class="text-left px-3.5 py-3 rounded-[12px] border transition-all ${
-                isActive
-                  ? 'bg-brand-lime text-brand-dark border-brand-lime font-bold shadow-lg'
-                  : 'bg-[#1B2220] text-white/80 border-white/10 hover:border-brand-lime/50 hover:text-white'
-              }"
-            >
-              <span class="block text-[9.5px] uppercase tracking-wider ${
-                isActive ? 'text-brand-dark/75 font-extrabold' : 'text-brand-lime font-semibold'
-              }">
-                BUỔI ${s.num}
-              </span>
-              <span class="block text-[11.5px] font-semibold truncate mt-0.5">
-                ${s.shortTitle}
-              </span>
-            </button>
-          `;
-        })
-        .join('');
-    }
-
     // Build HTML for a Single Session Card
     function buildSessionCardHTML(session, index, showNavControls) {
       const prevDisabled = index === 0;
@@ -1904,20 +1865,16 @@
 
     function renderSessionDetail() {
       const container = document.getElementById('session-detail-container');
-      const tabsWrapper = document.getElementById('session-tabs-wrapper');
       const modeBtn = document.getElementById('view-mode-btn');
       if (!container) return;
 
       if (isAllSessionsMode) {
-        tabsWrapper.classList.add('hidden');
         modeBtn.textContent = 'CHẾ ĐỘ XEM TỪNG BUỔI';
         container.innerHTML = sessionsData
           .map((s, idx) => buildSessionCardHTML(s, idx, false))
           .join('');
       } else {
-        tabsWrapper.classList.remove('hidden');
         modeBtn.textContent = 'HIỂN THỊ TẤT CẢ 10 BUỔI';
-        renderSessionTabs();
         container.innerHTML = buildSessionCardHTML(
           sessionsData[activeSessionIndex],
           activeSessionIndex,
