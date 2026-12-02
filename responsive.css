@@ -83,3 +83,12 @@ body > header #mobile-menu {
 @media (min-width: 1440px) {
   .max-w-\[1120px\] { max-width: 1120px; }
 }
+
+/* Consistent 14px reading text; retain intentionally small captions and labels. */
+body { font-size: 14px; }
+main p:not([class*="text-[10px]"]):not([class*="text-[11px]"]),
+main li:not([class*="text-[10px]"]):not([class*="text-[11px]"]),
+footer p:not([class*="text-[10px]"]):not([class*="text-[11px]"]),
+footer li:not([class*="text-[10px]"]):not([class*="text-[11px]"]) {
+  font-size: 14px;
+}
