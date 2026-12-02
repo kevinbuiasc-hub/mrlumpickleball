@@ -807,8 +807,7 @@
           body: payload
         });
 
-        feedback.textContent = 'Đã gửi yêu cầu tư vấn. Mr Lụm sẽ liên hệ với bạn trong thời gian sớm nhất. Nếu chưa nhận được xác nhận, bạn có thể liên hệ trực tiếp với Mr Lụm.';
-        form.reset();
+        form.innerHTML = "<div class=\"rounded-[12px] border border-brand-lime/40 bg-brand-green/20 px-6 py-10 text-center\">\n          <div class=\"mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime/15 text-brand-lime\">\n            <svg aria-hidden=\"true\" class=\"h-8 w-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m5 12 4 4L19 6\"/></svg>\n          </div>\n          <p class=\"mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-lime\">MR LỤM PICKLEBALL</p>\n          <h3 class=\"mb-3 text-2xl font-black uppercase text-white\">Đăng ký thành công!</h3>\n          <p class=\"mx-auto max-w-xl text-sm leading-7 text-white/75\">Cảm ơn quý khách đã tin tưởng và gửi thông tin đến Mr Lụm Pickleball. Yêu cầu tư vấn đã được ghi nhận. Mr Lụm sẽ chủ động liên hệ với quý khách trong thời gian sớm nhất.</p>\n        </div>";
       } catch (error) {
         console.error('Contact form submission error:', error);
         feedback.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.';
