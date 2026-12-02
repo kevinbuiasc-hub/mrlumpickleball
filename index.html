@@ -736,6 +736,29 @@
             <span class="text-xs text-[#8E9895]">Facebook · Instagram · TikTok</span>
           </div>
         </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          aria-label="Đóng"
+          class="text-white/70 hover:text-white p-1.5 text-lg leading-none"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label for="booking-name" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
+            Họ và tên *
+          </label>
+          <input
+            id="booking-name"
+            type="text"
+            required
+            placeholder="Nhập họ tên của bạn"
+            class="w-full border border-gray-300 focus:border-brand-green focus:outline-none px-3.5 py-2.5 text-sm rounded-[12px]"
+          />
+        </div>
 
         <div>
           <label for="booking-phone" class="block text-[11px] font-bold uppercase tracking-wider text-brand-dark mb-1.5">
