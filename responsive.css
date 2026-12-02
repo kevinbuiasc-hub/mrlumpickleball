@@ -23,7 +23,7 @@ iframe { width: 100%; }
   #mobile-menu:not(.hidden) { display: block !important; }
   .grid.md\:grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .grid.lg\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  .max-w-\[1120px\\] { max-width: 100%; }
+  .max-w-\[1120px\] { max-width: 100%; }
 }
 
 /* Mobile and small tablets: one-column content, comfortable gutters and no overflow. */
@@ -43,8 +43,8 @@ iframe { width: 100%; }
   .grid.grid-cols-2 { grid-template-columns: minmax(0, 1fr) !important; }
   .flex.flex-wrap { row-gap: .75rem; }
   section { max-width: 100%; }
-  [class*="max-w-\["] { max-width: 100%; }
-  [class*="w-\["]:not([class*="max-w-"]) { max-width: 100%; }
+  [class*="max-w-[] { max-width: 100%; }
+  [class*="w-[]:not([class*="max-w-"]) { max-width: 100%; }
   .overflow-x-auto { overflow-x: auto; }
   .text-justify { text-align: left; }
   input, select, textarea { font-size: 16px !important; }
@@ -63,5 +63,5 @@ iframe { width: 100%; }
 
 /* Large desktop: preserve readable line lengths while using available space. */
 @media (min-width: 1440px) {
-  .max-w-\[1120px\\] { max-width: 1120px; }
+  .max-w-\[1120px\] { max-width: 1120px; }
 }
