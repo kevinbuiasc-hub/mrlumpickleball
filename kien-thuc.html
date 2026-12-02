@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MR LỤM — Thư Viện Kiến Thức &amp; Blog Pickleball</title>
+  <title>Kiến Thức Pickleball: Kỹ Thuật, Luật & Chiến Thuật | MR Lụm</title>
+  <meta name="description" content="Tìm hiểu Pickleball qua bài viết về kỹ thuật, luật chơi, bài tập và chiến thuật thực tế. Thư viện kiến thức dành cho người mới đến người chơi nâng cao." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MR Lụm Pickleball" />
+  <meta property="og:title" content="Kiến Thức Pickleball: Kỹ Thuật, Luật & Chiến Thuật | MR Lụm" />
+  <meta property="og:description" content="Tìm hiểu Pickleball qua bài viết về kỹ thuật, luật chơi, bài tập và chiến thuật thực tế. Thư viện kiến thức dành cho người mới đến người chơi nâng cao." />
+  <meta property="og:url" content="https://kevinbuiasc-hub.github.io/mrlumpickleball/kien-thuc.html" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
@@ -76,9 +82,7 @@
   <header class="sticky top-0 z-40 bg-white border-b border-gray-200/80">
     <div class="max-w-[1120px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
       <!-- Brand Logo -->
-      <a href="index.html" class="font-display font-extrabold text-[26px] tracking-tight text-brand-dark uppercase leading-none">
-        MR LỤM
-      </a>
+      <a href="index.html" class="inline-flex shrink-0 items-center" aria-label="MR Lụm Pickleball - Trang chủ"><img src="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/Logo%20MRLUM.svg" alt="MR Lụm Pickleball" class="h-10 w-[80px] sm:w-[90px] object-contain" /></a>
 
       <!-- Desktop Navigation Links -->
       <nav aria-label="Điều hướng chính" class="hidden md:flex items-center space-x-4 lg:space-x-5 text-[11px] font-semibold tracking-wider uppercase text-gray-500">
@@ -406,9 +410,7 @@
       <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <!-- Brand Info -->
         <div class="md:col-span-6">
-          <a href="index.html" class="font-display font-extrabold text-[26px] text-white uppercase tracking-tight leading-none">
-            MR LỤM
-          </a>
+          <a href="index.html" class="inline-flex items-center" aria-label="MR Lụm Pickleball - Trang chủ"><img src="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/Logo%20MRLUM_White.svg" alt="MR Lụm Pickleball" class="h-14 w-[112px] object-contain object-left" /></a>
           <p class="text-[12.5px] leading-[1.65] max-w-[320px] mt-3.5 text-[#8E9895]">
             Đào tạo Pickleball bài bản, có hệ thống.<br />
             Giáo trình chuẩn hóa từ Newbie (2.0–2.5) đến Nâng Cao (3.0–4.0).
@@ -1289,11 +1291,39 @@
     }
 
     // 8. Trình đọc bài viết chi tiết (Article Reader Modal)
+    function updateArticleSeo(post) {
+      const pageTitle = post.title + ' | Kiến thức Pickleball - MR Lụm';
+      const pageDescription = (post.excerpt || post.title).replace(/\s+/g, ' ').trim().slice(0, 160);
+      document.title = pageTitle;
+      let descriptionTag = document.querySelector('meta[name="description"]');
+      if (!descriptionTag) {
+        descriptionTag = document.createElement('meta');
+        descriptionTag.name = 'description';
+        document.head.appendChild(descriptionTag);
+      }
+      descriptionTag.content = pageDescription;
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      if (ogTitle) ogTitle.content = pageTitle;
+      if (ogDescription) ogDescription.content = pageDescription;
+    }
+
+    function resetArticleSeo() {
+      document.title = "Kiến Thức Pickleball: Kỹ Thuật, Luật & Chiến Thuật | MR Lụm";
+      const descriptionTag = document.querySelector('meta[name="description"]');
+      if (descriptionTag) descriptionTag.content = "Tìm hiểu Pickleball qua bài viết về kỹ thuật, luật chơi, bài tập và chiến thuật thực tế. Thư viện kiến thức dành cho người mới đến người chơi nâng cao.";
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDescription = document.querySelector('meta[property="og:description"]');
+      if (ogTitle) ogTitle.content = "Kiến Thức Pickleball: Kỹ Thuật, Luật & Chiến Thuật | MR Lụm";
+      if (ogDescription) ogDescription.content = "Tìm hiểu Pickleball qua bài viết về kỹ thuật, luật chơi, bài tập và chiến thuật thực tế. Thư viện kiến thức dành cho người mới đến người chơi nâng cao.";
+    }
+
     function openArticleReader(id) {
       const post = blogPosts.find((p) => p.id === id);
       if (!post) return;
 
       state.activeReaderId = id;
+      updateArticleSeo(post);
       const modal = document.getElementById('article-reader-modal');
       const scrollArea = document.getElementById('reader-scroll-area');
 
@@ -1334,6 +1364,7 @@
     }
 
     function closeArticleReader() {
+      resetArticleSeo();
       const modal = document.getElementById('article-reader-modal');
       if (modal) {
         modal.classList.add('hidden');
