@@ -43,8 +43,6 @@ iframe { width: 100%; }
   .grid.grid-cols-2 { grid-template-columns: minmax(0, 1fr) !important; }
   .flex.flex-wrap { row-gap: .75rem; }
   section { max-width: 100%; }
-  [class*="max-w-[] { max-width: 100%; }
-  [class*="w-[]:not([class*="max-w-"]) { max-width: 100%; }
   .overflow-x-auto { overflow-x: auto; }
   .text-justify { text-align: left; }
   input, select, textarea { font-size: 16px !important; }
