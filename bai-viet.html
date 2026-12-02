@@ -362,7 +362,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <a
                 id="prev-post-card"
-                href="bai-viet.html?id=0"
+                href="bai-viet.html?slug=5-loi-thuong-gap-voi-nguoi-moi-choi-pickleball-va-cach-sua-tan-goc"
                 class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-5 transition-all flex flex-col justify-between"
               >
                 <span class="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-muted group-hover:text-brand-green mb-2">
@@ -1375,6 +1375,15 @@
       }
     }
 
+    function slugifyPostTitle(title) {
+      return title.toLowerCase()
+        .normalize('NFD')
+        .replace(/[\\u0300-\\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
     // 4. Render Full Single Post Page Content
     function renderSinglePost(postId) {
       const post = singlePostsData.find((p) => p.id === postId) || singlePostsData[3];
@@ -1383,7 +1392,7 @@
 
       document.title = `${post.title} | MR LỤM Pickleball`;
       const seoDescription = (post.seoDescription || post.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 155);
-      const canonical = 'https://kevinbuiasc-hub.github.io/mrlumpickleball/bai-viet.html?id=' + post.id;
+      const canonical = 'https://kevinbuiasc-hub.github.io/mrlumpickleball/bai-viet.html?slug=' + slugifyPostTitle(post.title);
       const descEl = document.getElementById('meta-description');
       const ogTitle = document.getElementById('og-title');
       const ogDesc = document.getElementById('og-description');
@@ -1483,9 +1492,9 @@
       const prevPost = singlePostsData[(currentIdx - 1 + singlePostsData.length) % singlePostsData.length];
       const nextPost = singlePostsData[(currentIdx + 1) % singlePostsData.length];
 
-      document.getElementById('prev-post-card').href = `bai-viet.html?id=${prevPost.id}`;
+      document.getElementById('prev-post-card').href = `bai-viet.html?slug=${slugifyPostTitle(prevPost.title)}`;
       document.getElementById('prev-post-title').textContent = prevPost.title;
-      document.getElementById('next-post-card').href = `bai-viet.html?id=${nextPost.id}`;
+      document.getElementById('next-post-card').href = `bai-viet.html?slug=${slugifyPostTitle(nextPost.title)}`;
       document.getElementById('next-post-title').textContent = nextPost.title;
 
       // Sidebar Popular Posts (exclude current post)
@@ -1500,7 +1509,7 @@
           .map(
             (item, idx) => `
             <a
-              href="bai-viet.html?id=${item.id}"
+              href="bai-viet.html?slug=${slugifyPostTitle(item.title)}"
               class="group flex items-start gap-3 pb-3.5 border-b border-gray-100 last:border-b-0 last:pb-0"
             >
               <span class="w-7 h-7 rounded-full bg-brand-sage group-hover:bg-brand-green text-brand-green group-hover:text-brand-lime font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">
@@ -1534,7 +1543,7 @@
           .map(
             (rel) => `
             <a
-              href="bai-viet.html?id=${rel.id}"
+              href="bai-viet.html?slug=${slugifyPostTitle(rel.title)}"
               class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-6 transition-all flex flex-col justify-between"
             >
               <div>
@@ -1847,8 +1856,14 @@
       loadSavedBookmarks();
 
       const params = new URLSearchParams(window.location.search);
+      const slugParam = params.get('slug');
       const idParam = parseInt(params.get('id'), 10);
-      const initialId = !Number.isNaN(idParam) && idParam >= 0 && idParam < singlePostsData.length ? idParam : 3;
+      const slugMatch = slugParam
+        ? singlePostsData.find((post) => slugifyPostTitle(post.title) === slugParam)
+        : null;
+      const initialId = slugMatch
+        ? slugMatch.id
+        : (!Number.isNaN(idParam) && idParam >= 0 && idParam < singlePostsData.length ? idParam : 3);
 
       renderSinglePost(initialId);
       updateReadingProgress();
