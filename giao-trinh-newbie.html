@@ -920,61 +920,51 @@
        10. FOOTER (Đồng bộ 100% với trang chủ MR LỤM)
   ====================================================================== -->
   <footer id="lien-he" class="bg-brand-dark text-[#8E9895] pt-16 pb-8">
-    <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
-      <!-- Top Footer Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-        <!-- Brand Info -->
-        <div class="md:col-span-6">
-          <a href="/" class="inline-flex items-center" aria-label="MR Lụm Pickleball - Trang chủ"><img src="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/MRLUMNobg_White.png?v=20261202-logo-png" alt="MR Lụm Pickleball" class="ml-0 h-[50px] w-[100px] max-w-none object-contain object-left sm:h-14 sm:w-[112px]" /></a>
-          <p class="text-[12.5px] leading-[1.65] max-w-[290px] mt-3.5 text-[#8E9895]">
-            Đào tạo Pickleball bài bản, có hệ thống.<br />
-            Nền tảng vững chắc cho mọi cấp độ người chơi.
-          </p>
-        </div>
-
-        <!-- Navigation Links -->
-        <div class="md:col-span-3">
-          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
-            ĐIỀU HƯỚNG
-          </h3>
-          <ul class="space-y-2.5 text-[12.5px]">
-            <li><a href="/" class="hover:text-white transition-colors">Trang chủ</a></li>
-            <li><a href="index.html#van-de" class="hover:text-white transition-colors">Vấn đề</a></li>
-            <li><a href="index.html#lo-trinh" class="hover:text-white transition-colors">Lộ trình đào tạo</a></li>
-            <li><a href="giao-trinh-newbie.html" class="hover:text-white transition-colors">Giáo trình Newbie</a></li>
-            <li><a href="giao-trinh-nang-cao.html" class="hover:text-white transition-colors">Giáo trình Nâng cao</a></li>
-            <li><a href="kien-thuc.html" class="hover:text-white transition-colors">Kiến thức</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact Links -->
-        <div class="md:col-span-3">
-          <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">
-            LIÊN HỆ
-          </h3>
-          <ul class="space-y-2.5 text-[12.5px]">
-            <li>
-              <button type="button" onclick="openBookingModal()" class="hover:text-white transition-colors">
-                Đặt lịch tập
-              </button>
-            </li>
-            <li>
-              <button type="button" onclick="openBookingModal('Tư vấn 1-1')" class="hover:text-white transition-colors">
-                Tư vấn 1-1
-              </button>
-            </li>
-            <li class="text-[#8E9895]">TP. Hồ Chí Minh</li>
-          </ul>
-        </div>
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <!-- Brand Info -->
+      <div class="md:col-span-5">
+        <a href="/" class="inline-flex items-center" aria-label="MR Lụm Pickleball - Trang chủ">
+          <img src="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/MRLUMNobg_White.png?v=20261202-logo-png" alt="MR Lụm Pickleball" class="ml-0 h-[50px] w-[100px] max-w-none object-contain object-left sm:h-14 sm:w-[112px]" />
+        </a>
+        <p class="text-[12.5px] leading-[1.65] max-w-[320px] mt-3.5 text-[#8E9895]">
+          Đào tạo Pickleball bài bản, có hệ thống.<br />
+          Nền tảng vững chắc cho mọi cấp độ người chơi.
+        </p>
       </div>
 
-      <!-- Bottom Copyright Strip -->
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.08em] uppercase text-[#66706D]">
-        <p>© 2026 MR LỤM PICKLEBALL. ALL RIGHTS RESERVED.</p>
-        <p>HỌC ĐÚNG KỸ THUẬT. CHƠI TỰ TIN HƠN.</p>
+      <!-- Navigation Links: identical across all pages -->
+      <div class="md:col-span-3">
+        <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">ĐIỀU HƯỚNG</h3>
+        <ul class="space-y-2.5 text-[12.5px]">
+          <li><a href="/" class="hover:text-white transition-colors">Trang chủ</a></li>
+          <li><a href="/giao-trinh-newbie.html" class="hover:text-white transition-colors">Giáo trình Newbie (10 buổi)</a></li>
+          <li><a href="/giao-trinh-nang-cao.html" class="hover:text-white transition-colors">Giáo trình Nâng cao (12 buổi)</a></li>
+          <li><a href="/kien-thuc.html" class="hover:text-white transition-colors">Thư viện kiến thức</a></li>
+          <li><a href="/lien-he.html" class="hover:text-white transition-colors">Liên hệ</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info: identical across all pages -->
+      <div class="md:col-span-4">
+        <h3 class="text-white text-[11px] font-bold tracking-[0.12em] uppercase mb-4">LIÊN HỆ</h3>
+        <ul class="space-y-2.5 text-[12.5px]">
+          <li><a href="tel:+84966319179" class="hover:text-white transition-colors">Hotline: 0966 319 179</a></li>
+          <li><a href="mailto:mrlumpickleball@gmail.com" class="hover:text-white transition-colors">mrlumpickleball@gmail.com</a></li>
+          <li class="text-[#8E9895]">TP. Hồ Chí Minh</li>
+          <li><a href="/lien-he.html#form-lien-he" class="hover:text-white transition-colors">Đặt lịch tập / Tư vấn 1-1 →</a></li>
+          <li class="pt-1 text-[#8E9895]">Kết nối: Facebook · Instagram · TikTok</li>
+        </ul>
       </div>
     </div>
-  </footer>
+
+    <!-- Bottom Copyright Strip -->
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] tracking-[0.08em] uppercase text-[#66706D]">
+      <p>© 2026 MR LỤM PICKLEBALL. ALL RIGHTS RESERVED.</p>
+      <p>HỌC ĐÚNG KỸ THUẬT. CHƠI TỰ TIN HƠN.</p>
+    </div>
+  </div>
+</footer>
 
   <!-- =====================================================================
        INTERACTIVE BOOKING MODAL
