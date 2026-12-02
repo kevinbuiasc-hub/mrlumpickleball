@@ -6,12 +6,12 @@
   <title>Kiến thức Pickleball chuyên sâu | MR LỤM Pickleball</title>
   <meta name="description" id="meta-description" content="Kiến thức Pickleball thực chiến từ MR LỤM: kỹ thuật, chiến thuật, luật chơi và bài tập giúp người chơi hiểu đúng, tập đúng và tiến bộ rõ ràng." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
-  <link rel="canonical" id="canonical-url" href="https://kevinbuiasc-hub.github.io/mrlumpickleball/bai-viet.html" />
+  <link rel="canonical" id="canonical-url" href="https://mrlumpickleball.com/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="MR LỤM Pickleball" />
   <meta property="og:title" id="og-title" content="Kiến thức Pickleball chuyên sâu | MR LỤM Pickleball" />
   <meta property="og:description" id="og-description" content="Kiến thức Pickleball thực chiến từ MR LỤM." />
-  <meta property="og:url" id="og-url" content="https://kevinbuiasc-hub.github.io/mrlumpickleball/bai-viet.html" />
+  <meta property="og:url" id="og-url" content="https://mrlumpickleball.com/" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
@@ -1381,7 +1381,8 @@
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/đ/g, 'd')
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
+        .replace(/^-|-$/g, '')
+        .slice(0, 72).replace(/-[^-]*$/, '').replace(/-+$/, '');
     }
 
     // 4. Render Full Single Post Page Content
@@ -1392,7 +1393,7 @@
 
       document.title = `${post.title} | MR LỤM Pickleball`;
       const seoDescription = (post.seoDescription || post.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 155);
-      const canonical = 'https://kevinbuiasc-hub.github.io/mrlumpickleball/bai-viet.html?slug=' + slugifyPostTitle(post.title);
+      const canonical = 'https://mrlumpickleball.com/' + slugifyPostTitle(post.title) + '/';
       const descEl = document.getElementById('meta-description');
       const ogTitle = document.getElementById('og-title');
       const ogDesc = document.getElementById('og-description');
@@ -1492,9 +1493,9 @@
       const prevPost = singlePostsData[(currentIdx - 1 + singlePostsData.length) % singlePostsData.length];
       const nextPost = singlePostsData[(currentIdx + 1) % singlePostsData.length];
 
-      document.getElementById('prev-post-card').href = `bai-viet.html?slug=${slugifyPostTitle(prevPost.title)}`;
+      document.getElementById('prev-post-card').href = `/${slugifyPostTitle(prevPost.title)}/`;
       document.getElementById('prev-post-title').textContent = prevPost.title;
-      document.getElementById('next-post-card').href = `bai-viet.html?slug=${slugifyPostTitle(nextPost.title)}`;
+      document.getElementById('next-post-card').href = `/${slugifyPostTitle(nextPost.title)}/`;
       document.getElementById('next-post-title').textContent = nextPost.title;
 
       // Sidebar Popular Posts (exclude current post)
@@ -1856,16 +1857,13 @@
       loadSavedBookmarks();
 
       const params = new URLSearchParams(window.location.search);
-      const slugParam = params.get('slug');
+      const pathSlug = decodeURIComponent(window.location.pathname.split('/').filter(Boolean).pop() || '');
+      const slugParam = params.get('slug') || (pathSlug && pathSlug !== 'bai-viet.html' ? pathSlug : '');
       const idParam = parseInt(params.get('id'), 10);
-      const slugMatch = slugParam
-        ? singlePostsData.find((post) => slugifyPostTitle(post.title) === slugParam)
-        : null;
-      const initialId = slugMatch
-        ? slugMatch.id
-        : (!Number.isNaN(idParam) && idParam >= 0 && idParam < singlePostsData.length ? idParam : 3);
-
+      const slugMatch = slugParam ? singlePostsData.find((post) => slugifyPostTitle(post.title) === slugParam) : null;
+      const initialId = slugMatch ? slugMatch.id : (!Number.isNaN(idParam) && idParam >= 0 && idParam < singlePostsData.length ? idParam : 3);
       renderSinglePost(initialId);
+      if (slugMatch && (window.location.pathname === '/bai-viet.html' || window.location.search)) window.history.replaceState({}, '', '/' + slugifyPostTitle(slugMatch.title) + '/');
       updateReadingProgress();
     });
   </script>
