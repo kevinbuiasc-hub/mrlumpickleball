@@ -57,6 +57,12 @@
     gtag('js', new Date());
   </script>
   <link rel="stylesheet" href="/responsive.css?v=20261202" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Luật giao bóng Pickleball: Cách gọi điểm 3 số" />
+  <meta property="og:description" content="Hướng dẫn cách gọi điểm 3 số và luật giao bóng Pickleball đánh đôi." />
+  <meta property="og:image" content="https://mrlumpickleball.com/Images/thumbnail-luat-giao-bong-pickleball-diem-3-so.svg?v=20261203" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mrlumpickleball.com/Images/thumbnail-luat-giao-bong-pickleball-diem-3-so.svg?v=20261203" />
 </head>
 <body class="bg-brand-surface text-brand-dark font-sans antialiased selection:bg-brand-lime selection:text-brand-dark overflow-x-hidden">
 
@@ -1475,7 +1481,14 @@
       // Diagram & Visual Caption
       document.getElementById('visual-diagram-label').textContent = post.visualLabel;
       document.getElementById('visual-caption').textContent = post.visualCaption;
-      document.getElementById('post-svg-diagram').innerHTML = getArticleSvgDiagram(post.diagramType);
+      const diagramContainer = document.getElementById('post-svg-diagram');
+      if (post.id === 6) {
+        diagramContainer.className = 'w-full rounded-[12px] overflow-hidden border border-white/15 bg-brand-dark';
+        diagramContainer.innerHTML = '<img src="https://mrlumpickleball.com/Images/thumbnail-luat-giao-bong-pickleball-diem-3-so.svg?v=20261203" alt="Luật giao bóng Pickleball và cách gọi điểm 3 số trong đánh đôi" width="1280" height="440" class="block w-full h-auto" loading="eager" decoding="async" />';
+      } else {
+        diagramContainer.className = 'w-full rounded-[12px] overflow-hidden border border-white/15 bg-brand-dark/90 p-3 sm:p-5';
+        diagramContainer.innerHTML = getArticleSvgDiagram(post.diagramType);
+      }
 
       // Quote & Sections
       document.getElementById('post-quote').textContent = post.quote;
