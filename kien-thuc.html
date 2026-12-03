@@ -816,33 +816,6 @@
           'Bài tập Reset từ bóng cao: Đối tác đánh bóng tấn công từ trên lưới, học viên đứng ở Transition Zone thực hiện chuỗi 10 cú Reset mềm vào giữa sân với tỷ lệ lỗi dưới 20%.'
       },
       {
-        id: 5,
-        code: '06 / DOUBLES',
-        category: 'Chiến thuật & Vị trí',
-        level: 'Nâng cao 3.0–4.0',
-        coverBg: 'bg-brand-green',
-        coverAccent: 'text-brand-lime',
-        date: '10/11/2026',
-        readTime: 6,
-        views: 1340,
-        title: '4 nguyên tắc di chuyển đồng bộ trong đánh đôi: Sợi dây vô hình 1-5-2 1,5 – 2 m',
-        excerpt:
-          'Đánh đôi không phải là hai người giỏi đánh đơn ghép lại, mà là hai người hiểu nhau và di chuyển như một khối thống nhất để bịt kín khoảng trống.',
-        quote: '“Một đội hiểu nhau và đứng đúng vị trí sẽ luôn mạnh hơn một đội toàn ngôi sao nhưng mạnh ai nấy đánh.” — Mr Lụm',
-        paragraphs: [
-          'Trong thi đấu đánh đôi, hơn 70% điểm thua đến từ việc hai đồng đội đứng lệch hàng (một người đứng sát lưới, một người đứng cuối sân) hoặc cùng chạy dồn về một phía theo bóng, để lộ khoảng trống mênh mông ở trung lộ và góc biên.',
-          'Hãy tưởng tượng có một sợi dây vô hình dài khoảng 1,5 – 2 m nối giữa bạn và đồng đội. Khi bóng được đánh sang góc trái của đối thủ, người bên trái tiến sát che đường dọc biên, đồng thời người bên phải dịch chuyển sang giữa sân để bịt góc chéo.',
-          'Bên cạnh vị trí, giao tiếp bằng lời nói ngắn gọn (“Của anh!”, “Để em!”, “Chuyển!”) giúp loại bỏ hoàn toàn tình huống cả hai cùng nhường bóng hoặc va chạm vợt ở những pha bóng giữa sân.'
-        ],
-        takeaways: [
-          'Luôn giữ đội hình song song ngang hàng (cùng ở cuối sân hoặc cùng ở vạch Kitchen).',
-          'Duy trì khoảng cách ngang 1,5 – 2 m và dịch chuyển đồng bộ theo hướng bóng.',
-          'Ưu tiên người có góc thuận tay (Forehand) xử lý bóng giữa sân và gọi bóng dứt khoát.'
-        ],
-        drill:
-          'Di chuyển đồng bộ theo cặp: Hai học viên đứng tại vạch Kitchen giữ khoảng cách 1,8 m, di chuyển ngang trái – phải theo hướng bóng feed của HLV trong 3 hiệp × 5 phút.'
-      },
-      {
         id: 6,
         code: '07 / RULES',
         category: 'Luật USA Pickleball',
@@ -967,7 +940,13 @@
       } else if (state.sortBy === 'shortest') {
         filtered.sort((a, b) => a.readTime - b.readTime);
       } else {
-        filtered.sort((a, b) => a.id - b.id);
+        const toTimestamp = (value) => {
+          const parts = String(value || '').split('/').map(Number);
+          if (parts.length !== 3 || parts.some((part) => !Number.isFinite(part))) return 0;
+          const [day, month, year] = parts;
+          return new Date(year, month - 1, day).getTime();
+        };
+        filtered.sort((a, b) => toTimestamp(b.date) - toTimestamp(a.date) || b.id - a.id);
       }
 
       return filtered;
