@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="title desc">
+<title id="title">Luật giao bóng Pickleball – Cách gọi điểm 3 số</title>
+<desc id="desc">Minh họa luật gọi điểm ba số trong đánh đôi Pickleball với bảng điểm 4-2-1.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071A15"/><stop offset=".55" stop-color="#0B4232"/><stop offset="1" stop-color="#0F5943"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#C6EA54" stop-opacity=".24"/><stop offset="1" stop-color="#C6EA54" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E6FF8A"/><stop offset=".55" stop-color="#C6EA54"/><stop offset="1" stop-color="#8EBE25"/></linearGradient>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" opacity=".06"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1280" height="440" fill="url(#bg)"/><rect width="1280" height="440" fill="url(#dots)"/>
+<circle cx="180" cy="215" r="270" fill="url(#glow)"/><circle cx="1040" cy="220" r="260" fill="url(#glow)"/>
+<path d="M0 360 Q330 315 650 355 T1280 330 V440 H0Z" fill="#0F5943" opacity=".7"/>
+<path d="M0 390 L1280 345" stroke="#D5E6A5" stroke-width="5" opacity=".7"/>
+<!-- paddle -->
+<g transform="translate(70 38) rotate(-17 145 175)">
+ <rect x="70" y="20" width="180" height="275" rx="88" fill="#071A15" stroke="#C6EA54" stroke-width="7"/>
+ <rect x="133" y="270" width="54" height="130" rx="20" fill="#101413" stroke="#5C6663" stroke-width="5"/>
+ <path d="M95 60 Q160 30 225 60" fill="none" stroke="#fff" stroke-opacity=".15" stroke-width="3"/>
+ <g fill="#5C6663" opacity=".6"><circle cx="115" cy="100" r="4"/><circle cx="160" cy="85" r="4"/><circle cx="205" cy="100" r="4"/><circle cx="105" cy="150" r="4"/><circle cx="150" cy="145" r="4"/><circle cx="195" cy="150" r="4"/><circle cx="115" cy="205" r="4"/><circle cx="160" cy="205" r="4"/><circle cx="205" cy="205" r="4"/></g>
+</g>
+<!-- ball -->
+<circle cx="290" cy="337" r="70" fill="#C6EA54" opacity=".22" filter="url(#shadow)"/>
+<circle cx="290" cy="320" r="58" fill="url(#ball)" stroke="#D5E6A5" stroke-width="3"/>
+<g fill="#0B4232" opacity=".8"><ellipse cx="270" cy="295" rx="7" ry="10"/><ellipse cx="312" cy="292" rx="7" ry="10"/><ellipse cx="250" cy="325" rx="7" ry="10"/><ellipse cx="291" cy="330" rx="7" ry="10"/><ellipse cx="329" cy="326" rx="7" ry="10"/><ellipse cx="273" cy="356" rx="7" ry="10"/><ellipse cx="312" cy="355" rx="7" ry="10"/></g>
+<!-- title -->
+<rect x="390" y="55" width="190" height="42" rx="5" fill="#C6EA54" transform="skewX(-8)"/>
+<text x="485" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="800" font-style="italic" fill="#10251F">PICKLEBALL</text>
+<text x="390" y="178" font-family="Arial,sans-serif" font-size="58" font-weight="900" letter-spacing="-1.5" fill="#FFFFFF">LUẬT GIAO BÓNG</text>
+<text x="390" y="248" font-family="Arial,sans-serif" font-size="53" font-weight="900" letter-spacing="-1.5" fill="#FFFFFF">CÁCH GỌI ĐIỂM <tspan fill="#C6EA54">3 SỐ</tspan></text>
+<rect x="392" y="280" width="470" height="55" rx="27" fill="none" stroke="#C6EA54" stroke-width="2.5"/>
+<text x="627" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing=".5" fill="#D5E6A5">ĐÁNH ĐÔI CHUẨN QUỐC TẾ</text>
+<text x="392" y="388" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#D5E6A5">MR LỤM PICKLEBALL  /  RULES GUIDE</text>
+<!-- score board -->
+<rect x="900" y="92" width="325" height="190" rx="20" fill="#071A15" stroke="#C6EA54" stroke-width="3"/>
+<g font-family="Arial,sans-serif" font-weight="900" font-size="76" fill="#FFFFFF" text-anchor="middle">
+ <text x="958" y="207">4</text><text x="1062" y="207">2</text><text x="1166" y="207">1</text>
+</g>
+<path d="M1010 118 V252 M1114 118 V252" stroke="#5C6663" stroke-width="2" opacity=".65"/>
+<g fill="#C6EA54"><circle cx="958" cy="238" r="6"/><circle cx="1062" cy="238" r="6"/><circle cx="1166" cy="238" r="6"/></g>
+<g font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">
+ <text x="958" y="322">Điểm đội giao</text><text x="1062" y="322">Điểm đội nhận</text><text x="1166" y="322">Số server</text>
+ <text x="958" y="347" font-size="14" fill="#D5E6A5">SỐ 1</text><text x="1062" y="347" font-size="14" fill="#D5E6A5">SỐ 2</text><text x="1166" y="347" font-size="14" fill="#D5E6A5">1 HOẶC 2</text>
+</g>
+<path d="M900 380 H1225" stroke="#C6EA54" stroke-width="2" opacity=".7"/>
+</svg>
