@@ -782,6 +782,7 @@
     const singlePostsData = [
       {
         id: 6,
+        slug: 'cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te',
         code: '07 / RULES',
         category: 'Luật USA Pickleball',
         level: 'Tất cả trình độ',
@@ -880,6 +881,7 @@
       },
       {
         id: 8,
+        slug: '4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2',
         code: '09 / DOUBLES MOVEMENT',
         category: 'Chiến thuật đánh đôi',
         level: 'Mọi trình độ',
@@ -1207,13 +1209,13 @@
 
     // 4. Render Full Single Post Page Content
     function renderSinglePost(postId) {
-      const post = singlePostsData.find((p) => p.id === postId) || singlePostsData[3];
+      const post = singlePostsData.find((p) => p.id === postId) || singlePostsData[0];
       currentPostId = post.id;
       hasVotedHelpful = false;
 
       document.title = `${post.title} | MR LỤM Pickleball`;
       const seoDescription = (post.seoDescription || post.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 155);
-      const canonical = 'https://mrlumpickleball.com/' + slugifyPostTitle(post.title) + '/';
+      const canonical = 'https://mrlumpickleball.com/' + (post.slug || slugifyPostTitle(post.title)) + '/';
       const descEl = document.getElementById('meta-description');
       const ogTitle = document.getElementById('og-title');
       const ogDesc = document.getElementById('og-description');
@@ -1313,9 +1315,9 @@
       const prevPost = singlePostsData[(currentIdx - 1 + singlePostsData.length) % singlePostsData.length];
       const nextPost = singlePostsData[(currentIdx + 1) % singlePostsData.length];
 
-      document.getElementById('prev-post-card').href = `/${slugifyPostTitle(prevPost.title)}/`;
+      document.getElementById('prev-post-card').href = `/${prevPost.slug || slugifyPostTitle(prevPost.title)}/`;
       document.getElementById('prev-post-title').textContent = prevPost.title;
-      document.getElementById('next-post-card').href = `/${slugifyPostTitle(nextPost.title)}/`;
+      document.getElementById('next-post-card').href = `/${nextPost.slug || slugifyPostTitle(nextPost.title)}/`;
       document.getElementById('next-post-title').textContent = nextPost.title;
 
       // Sidebar Popular Posts (exclude current post)
@@ -1680,10 +1682,11 @@
       const pathSlug = decodeURIComponent(window.location.pathname.split('/').filter(Boolean).pop() || '');
       const slugParam = params.get('slug') || (pathSlug && pathSlug !== 'bai-viet.html' ? pathSlug : '');
       const idParam = parseInt(params.get('id'), 10);
-      const slugMatch = slugParam ? singlePostsData.find((post) => slugifyPostTitle(post.title) === slugParam) : null;
-      const initialId = slugMatch ? slugMatch.id : (!Number.isNaN(idParam) && idParam >= 0 && idParam < singlePostsData.length ? idParam : 3);
+      const slugMatch = slugParam ? singlePostsData.find((post) => post.slug === slugParam || slugifyPostTitle(post.title) === slugParam) : null;
+      const idMatch = singlePostsData.find((post) => post.id === idParam);
+      const initialId = slugMatch ? slugMatch.id : (idMatch ? idMatch.id : singlePostsData[0].id);
       renderSinglePost(initialId);
-      if (slugMatch && (window.location.pathname === '/bai-viet.html' || window.location.search)) window.history.replaceState({}, '', '/' + slugifyPostTitle(slugMatch.title) + '/');
+      if (slugMatch && (window.location.pathname === '/bai-viet.html' || window.location.search)) window.history.replaceState({}, '', '/' + (slugMatch.slug || slugifyPostTitle(slugMatch.title)) + '/');
       updateReadingProgress();
     });
   </script>
