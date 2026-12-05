@@ -450,35 +450,22 @@
     <!-- =====================================================================
          6. CẤU TRÚC SÂN CHUẨN & 4 QUY TẮC NỀN TẢNG (Từ Buổi 1 & Buổi 8 PDF)
     ====================================================================== -->
-    <section id="san-va-luat" class="bg-brand-sage py-20 sm:py-24">
-      <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
-        <!-- Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">
-              KIẾN THỨC NỀN TẢNG • USA PICKLEBALL STANDARD
-            </p>
-            <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">
-              CẤU TRÚC SÂN &amp; QUY TẮC<br />NGƯỜI MỚI CẦN NẮM
-            </h2>
-          </div>
-          <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[340px]">
-            Nhấn vào từng khu vực trên sơ đồ sân bên dưới để xem kích thước chuẩn và quy định thi đấu tương ứng.
-          </p>
-        </div>
+    <section id="san-va-luat" class="bg-brand-sage py-16 sm:py-20">
+  <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+      <div>
+        <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-2.5">KIẾN THỨC NỀN TẢNG • USA PICKLEBALL STANDARD</p>
+        <h2 class="font-display font-bold uppercase text-brand-dark text-[34px] sm:text-[42px] leading-[1.06] tracking-tight">CẤU TRÚC SÂN &amp; 4 QUY TẮC PICKLEBALL CƠ BẢN</h2>
+      </div>
+      <p class="text-brand-muted text-[13px] leading-[1.65] max-w-[380px]">Tìm hiểu kích thước sân và 4 quy tắc quan trọng trước khi bắt đầu chơi Pickleball. Nắm đúng luật để tự tin hơn trong từng trận đấu.</p>
+    </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <!-- Left 7 Cols: Interactive SVG Pickleball Court Blueprint -->
-          <div class="lg:col-span-7 bg-white border border-gray-200/80 rounded-[12px] p-6 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-dark">
-                SƠ ĐỒ KÍCH THƯỚC SÂN PICKLEBALL CHUẨN
-              </span>
-              <span class="bg-brand-sage text-brand-green text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-[12px]">
-                13,41 m (44 ft) × 6,10 m (20 ft)
-              </span>
-            </div>
-
+    <!-- Court diagram: full-width horizontal row -->
+    <div class="bg-white border border-gray-200/80 rounded-[12px] p-5 sm:p-7 mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <span class="text-[12px] font-bold uppercase tracking-wider text-brand-dark">KÍCH THƯỚC SÂN PICKLEBALL TIÊU CHUẨN</span>
+        <span class="bg-brand-sage text-brand-green text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px]">13,41 m × 6,10 m (44 ft × 20 ft)</span>
+      </div>
             <!-- Interactive SVG Court -->
             <div class="w-full overflow-hidden rounded-[12px] border border-gray-200 bg-[#0F5943] p-4 sm:p-6">
               <svg viewBox="0 0 680 340" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ sân Pickleball chuẩn">
@@ -593,70 +580,105 @@
               </svg>
             </div>
 
-            <!-- Interactive Zone Selector Pills + Info Box -->
-            <div class="mt-5">
-              <div class="flex flex-wrap gap-2 mb-3">
-                <button type="button" onclick="selectCourtZone('kitchen')" id="zone-btn-kitchen" class="zone-pill bg-brand-green text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
-                  Kitchen / NVZ (2,13 m)
-                </button>
-                <button type="button" onclick="selectCourtZone('service')" id="zone-btn-service" class="zone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
-                  Ô Giao Bóng (Service Court)
-                </button>
-                <button type="button" onclick="selectCourtZone('net')" id="zone-btn-net" class="zone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">
-                  Lưới &amp; Đường Biên
-                </button>
-              </div>
-              <div id="court-zone-info" class="bg-brand-surface border-l-4 border-brand-green p-4 rounded-[12px] text-[13px] text-brand-dark leading-relaxed">
-                <strong>Kitchen / Non-Volley Zone (2,13 m / 7 ft tính từ lưới):</strong> Là vùng cấm đánh bóng trên không (volley). Bạn được phép đứng trong kitchen, nhưng tuyệt đối không để chân, vợt hoặc trang phục chạm vạch/vùng kitchen khi thực hiện cú volley (kể cả quán tính sau cú đánh). Chỉ được đánh bóng trong kitchen sau khi bóng đã nảy.
-              </div>
-            </div>
-          </div>
 
-          <!-- Right 5 Cols: 4 Fundamental Rules -->
-          <div class="lg:col-span-5 space-y-4">
-            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
-              <div class="flex items-center gap-3 mb-2">
-                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">01</span>
-                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">LUẬT GIAO BÓNG (SERVE)</h3>
-              </div>
-              <p class="text-brand-muted text-[13px] leading-relaxed">
-                Đứng sau đường biên cuối sân (baseline), giao chéo sân vào ô đối diện. Điểm tiếp xúc bóng phải <strong>dưới thắt lưng</strong> và <strong>đầu vợt thấp hơn cổ tay</strong>. Không giao vào vùng kitchen.
-              </p>
-            </div>
-
-            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
-              <div class="flex items-center gap-3 mb-2">
-                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">02</span>
-                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">LUẬT 2 NẢY (TWO-BOUNCE RULE)</h3>
-              </div>
-              <p class="text-brand-muted text-[13px] leading-relaxed">
-                Bóng giao sang phải <strong>nảy 1 lần</strong> ở sân nhận; bóng trả giao phải <strong>nảy 1 lần</strong> ở sân giao. Sau 2 lần nảy đầu tiên này, hai bên mới được phép đánh volley trên không.
-              </p>
-            </div>
-
-            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
-              <div class="flex items-center gap-3 mb-2">
-                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">03</span>
-                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">VÙNG CẤM VOLLEY (KITCHEN)</h3>
-              </div>
-              <p class="text-brand-muted text-[13px] leading-relaxed">
-                Khu vực rộng <strong>2,13 m (7 ft)</strong> mỗi bên lưới. Không được volley khi chạm vạch kitchen hoặc để đà di chuyển làm chân bước vào kitchen ngay sau khi volley.
-              </p>
-            </div>
-
-            <div class="bg-white border border-gray-200/80 rounded-[12px] p-6">
-              <div class="flex items-center gap-3 mb-2">
-                <span class="w-7 h-7 rounded-[12px] bg-brand-green text-brand-lime font-display font-bold text-sm flex items-center justify-center">04</span>
-                <h3 class="font-display font-bold uppercase text-xl text-brand-dark">TÍNH ĐIỂM CƠ BẢN</h3>
-              </div>
-              <p class="text-brand-muted text-[13px] leading-relaxed">
-                Chỉ đội đang giao bóng mới được ghi điểm. Mỗi set thường thi đấu đến <strong>11 điểm</strong> và phải thắng cách biệt tối thiểu <strong>2 điểm</strong>. Khi giao lỗi, quyền giao chuyển sang đối phương.
-              </p>
-            </div>
-          </div>
+      <div class="mt-5">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <button type="button" onclick="selectCourtZone('kitchen')" id="zone-btn-kitchen" class="zone-pill bg-brand-green text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">Kitchen / NVZ (2,13 m)</button>
+          <button type="button" onclick="selectCourtZone('service')" id="zone-btn-service" class="zone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">Ô giao bóng (Service Court)</button>
+          <button type="button" onclick="selectCourtZone('net')" id="zone-btn-net" class="zone-pill bg-brand-surface text-brand-dark hover:bg-gray-200 text-[11px] font-bold uppercase tracking-wider px-3.5 py-2 rounded-[12px] transition-colors">Lưới &amp; đường biên</button>
+        </div>
+        <div id="court-zone-info" class="bg-brand-surface border-l-4 border-brand-green p-4 rounded-[12px] text-[13px] text-brand-dark leading-relaxed">
+          <strong>Kitchen / Non-Volley Zone (2,13 m tính từ lưới):</strong> Bạn được đứng trong Kitchen, nhưng không được volley khi chân chạm vạch hoặc đứng trong khu vực này. Nếu đà sau cú volley khiến bạn chạm Kitchen, đó cũng là lỗi. Bạn vẫn có thể đánh bóng trong Kitchen sau khi bóng đã nảy.
         </div>
       </div>
-    </section>
+    </div>
+
+    <!-- Four rule cards: one horizontal row on desktop -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+      <div>
+        <p class="text-brand-green text-[10px] font-bold tracking-[0.14em] uppercase mb-1">GHI NHỚ TRƯỚC KHI VÀO SÂN</p>
+        <h3 class="font-display font-bold uppercase text-brand-dark text-[28px] sm:text-[32px] leading-none">4 QUY TẮC CƠ BẢN</h3>
+      </div>
+      <p class="text-brand-muted text-[12px] leading-relaxed max-w-[360px]">Bốn điều người mới nên nắm để bắt đầu trận đấu đúng luật.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <article class="bg-white border border-gray-200/80 rounded-[12px] overflow-hidden flex flex-col">
+        <div class="h-[150px] sm:h-[136px] bg-[#0B4232] overflow-hidden">
+          <svg viewBox="0 0 400 190" class="w-full h-full" role="img" aria-label="Minh họa người chơi chuẩn bị giao bóng Pickleball">
+            <defs><linearGradient id="serve-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0B4232"/><stop offset="1" stop-color="#0F5943"/></linearGradient></defs>
+            <rect width="400" height="190" fill="url(#serve-bg)"/><path d="M0 150H400M0 166H400" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2"/>
+            <path d="M80 190L145 85L210 190" fill="#C6EA54" fill-opacity=".12"/>
+            <circle cx="180" cy="48" r="19" fill="#E7B58C"/><path d="M160 44q20-35 42-2l-3 10h-39z" fill="#17221E"/>
+            <path d="M158 72q23-14 45 2l21 68-74 0z" fill="#E87532"/><path d="M165 83L120 120L93 113M197 83L236 109L260 95" fill="none" stroke="#E7B58C" stroke-width="12" stroke-linecap="round"/>
+            <path d="M172 140L145 190M208 140L239 190" stroke="#101413" stroke-width="20" stroke-linecap="round"/>
+            <path d="M255 92l36 14-9 20-36-14z" fill="#C6EA54" stroke="#FFFFFF" stroke-width="3"/><circle cx="286" cy="72" r="10" fill="#C6EA54"/>
+            <path d="M265 68q18-15 33 0" stroke="#C6EA54" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+            <text x="22" y="28" fill="#C6EA54" font-size="12" font-weight="700" font-family="Inter,sans-serif">01 / SERVE</text>
+          </svg>
+        </div>
+        <div class="p-5 flex-1">
+          <div class="flex items-start gap-3 mb-3"><span class="w-8 h-8 shrink-0 rounded-full bg-brand-green text-brand-lime font-display font-bold text-base flex items-center justify-center">01</span><h4 class="font-display font-bold uppercase text-[21px] leading-[1.05] text-brand-dark">LUẬT GIAO BÓNG</h4></div>
+          <p class="text-brand-muted text-[13px] leading-[1.65]">Giao bóng chéo sân vào ô đối diện. Khi đánh, điểm tiếp xúc bóng phải ở dưới thắt lưng và đầu vợt thấp hơn cổ tay.</p>
+        </div>
+      </article>
+
+      <article class="bg-white border border-gray-200/80 rounded-[12px] overflow-hidden flex flex-col">
+        <div class="h-[150px] sm:h-[136px] bg-[#0B4232] overflow-hidden">
+          <svg viewBox="0 0 400 190" class="w-full h-full" role="img" aria-label="Minh họa bóng nảy hai lần ở hai bên sân">
+            <rect width="400" height="190" fill="#0B4232"/><path d="M0 95H400" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="3"/><path d="M200 12V178" stroke="#C6EA54" stroke-opacity=".7" stroke-width="2" stroke-dasharray="6 6"/>
+            <path d="M36 150Q90 135 144 150T252 150T364 150" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="2"/>
+            <circle cx="92" cy="110" r="13" fill="#C6EA54"/><circle cx="310" cy="110" r="13" fill="#C6EA54"/>
+            <path d="M92 75V95M84 87L92 96L100 87M310 75V95M302 87L310 96L318 87" stroke="#C6EA54" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M54 50q38-26 76 0M272 50q38-26 76 0" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 5"/>
+            <text x="92" y="30" fill="#FFFFFF" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">LẦN NẢY 1</text><text x="310" y="30" fill="#FFFFFF" font-size="12" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700">LẦN NẢY 2</text>
+            <text x="22" y="178" fill="#C6EA54" font-size="11" font-weight="700" font-family="Inter,sans-serif">02 / TWO-BOUNCE</text>
+          </svg>
+        </div>
+        <div class="p-5 flex-1">
+          <div class="flex items-start gap-3 mb-3"><span class="w-8 h-8 shrink-0 rounded-full bg-brand-green text-brand-lime font-display font-bold text-base flex items-center justify-center">02</span><h4 class="font-display font-bold uppercase text-[21px] leading-[1.05] text-brand-dark">LUẬT 2 LẦN NẢY</h4></div>
+          <p class="text-brand-muted text-[13px] leading-[1.65]">Bóng giao phải nảy một lần bên sân nhận. Cú trả giao cũng phải nảy một lần bên sân giao. Sau đó, hai bên mới được đánh volley.</p>
+        </div>
+      </article>
+
+      <article class="bg-white border border-gray-200/80 rounded-[12px] overflow-hidden flex flex-col">
+        <div class="h-[150px] sm:h-[136px] bg-[#0B4232] overflow-hidden">
+          <svg viewBox="0 0 400 190" class="w-full h-full" role="img" aria-label="Minh họa vùng Kitchen và vạch cấm volley">
+            <rect width="400" height="190" fill="#0B4232"/><path d="M0 35H400M0 155H400" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2"/>
+            <rect x="95" y="36" width="210" height="118" rx="5" fill="#C6EA54" fill-opacity=".3" stroke="#C6EA54" stroke-width="3"/>
+            <path d="M200 25V165" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="6 5"/>
+            <text x="200" y="95" fill="#C6EA54" font-size="25" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,sans-serif">KITCHEN</text>
+            <text x="200" y="118" fill="#FFFFFF" font-size="13" font-weight="600" text-anchor="middle" font-family="Inter,sans-serif">NVZ • 2,13 m</text>
+            <path d="M55 65L85 65M75 55L85 65L75 75M345 65L315 65M325 55L315 65L325 75" stroke="#C6EA54" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <text x="22" y="178" fill="#C6EA54" font-size="11" font-weight="700" font-family="Inter,sans-serif">03 / NON-VOLLEY ZONE</text>
+          </svg>
+        </div>
+        <div class="p-5 flex-1">
+          <div class="flex items-start gap-3 mb-3"><span class="w-8 h-8 shrink-0 rounded-full bg-brand-green text-brand-lime font-display font-bold text-base flex items-center justify-center">03</span><h4 class="font-display font-bold uppercase text-[21px] leading-[1.05] text-brand-dark">VÙNG CẤM VOLLEY</h4></div>
+          <p class="text-brand-muted text-[13px] leading-[1.65]">Không được volley khi đang đứng trong Kitchen hoặc chạm vạch Kitchen. Đà sau cú đánh cũng không được khiến bạn bước vào khu vực này.</p>
+        </div>
+      </article>
+
+      <article class="bg-white border border-gray-200/80 rounded-[12px] overflow-hidden flex flex-col">
+        <div class="h-[150px] sm:h-[136px] bg-[#0B4232] overflow-hidden">
+          <svg viewBox="0 0 400 190" class="w-full h-full" role="img" aria-label="Minh họa bảng điểm Pickleball 11 điểm">
+            <rect width="400" height="190" fill="#0B4232"/><path d="M0 150H400" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2"/>
+            <rect x="94" y="36" width="212" height="112" rx="10" fill="#151C19" stroke="#C6EA54" stroke-width="2"/>
+            <rect x="112" y="52" width="78" height="76" rx="5" fill="#252E29"/><rect x="210" y="52" width="78" height="76" rx="5" fill="#252E29"/>
+            <text x="151" y="112" fill="#C6EA54" font-size="54" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,sans-serif">11</text><text x="249" y="112" fill="#FFFFFF" font-size="54" font-weight="800" text-anchor="middle" font-family="Barlow Condensed,sans-serif">9</text>
+            <text x="200" y="24" fill="#C6EA54" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">ĐIỂM SỐ</text>
+            <text x="22" y="178" fill="#C6EA54" font-size="11" font-weight="700" font-family="Inter,sans-serif">04 / SCORING</text>
+          </svg>
+        </div>
+        <div class="p-5 flex-1">
+          <div class="flex items-start gap-3 mb-3"><span class="w-8 h-8 shrink-0 rounded-full bg-brand-green text-brand-lime font-display font-bold text-base flex items-center justify-center">04</span><h4 class="font-display font-bold uppercase text-[21px] leading-[1.05] text-brand-dark">CÁCH TÍNH ĐIỂM</h4></div>
+          <p class="text-brand-muted text-[13px] leading-[1.65]">Theo cách tính điểm truyền thống, chỉ đội đang giao bóng mới được ghi điểm. Set thường kết thúc ở 11 điểm và phải thắng cách biệt ít nhất 2 điểm.</p>
+        </div>
+      </article>
+    </div>
+    <p class="mt-5 text-[11px] text-brand-muted leading-relaxed">* Lưu ý: Nội dung tính điểm áp dụng theo thể thức truyền thống; một số giải đấu có thể sử dụng thể thức tính điểm khác.</p>
+  </div>
+</section>
 
     <!-- =====================================================================
          7. LỘ TRÌNH SAU NEWBIE (4 CẤP ĐỘ: 2.0 -> 4.0+, Từ Page 14 PDF)
