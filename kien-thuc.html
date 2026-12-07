@@ -732,7 +732,33 @@
         ],
         drill: 'Luyện Mirror Movement, dịch chuyển theo bóng, tiến lên có kiểm soát và Freeze Frame trong 22 phút.'
       }
-
+      ,
+{
+        "id": 9,
+        "slug": "pickleball-la-gi-huong-dan-tim-hieu-mon-the-thao-pickleball",
+        "code": "01 / PICKLEBALL BASICS",
+        "category": "Kiến thức Pickleball",
+        "level": "Người mới bắt đầu",
+        "coverBg": "bg-brand-green",
+        "coverAccent": "text-brand-lime",
+        "coverImage": "https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/pickleball-la-gi-thumbnail.svg",
+        "date": "07/12/2026",
+        "readTime": 9,
+        "views": 0,
+        "title": "Pickleball là gì? Hướng dẫn tìm hiểu môn thể thao Pickleball",
+        "excerpt": "Tìm hiểu nguồn gốc, dụng cụ, kích thước sân, bốn quy tắc cơ bản và cách bắt đầu tập luyện Pickleball dành cho người mới.",
+        "quote": "Hiểu đúng luật, làm chủ dụng cụ và xây dựng kỹ thuật nền tảng.",
+        "paragraphs": [
+          "Pickleball kết hợp những nét đặc trưng của tennis, cầu lông và bóng bàn.",
+          "Tìm hiểu dụng cụ, kích thước sân và bốn quy tắc cơ bản trước khi bắt đầu."
+        ],
+        "takeaways": [
+          "Nắm nguồn gốc, dụng cụ và hai hình thức thi đấu Pickleball.",
+          "Hiểu kích thước sân và khu vực Kitchen.",
+          "Ghi nhớ bốn quy tắc cơ bản trước khi ra sân."
+        ],
+        "drill": "Làm quen với vợt, bóng, tư thế sẵn sàng và bốn quy tắc cơ bản."
+      }
     ];
 
     // 2. Trạng thái lọc & phân trang của trang Blog List
@@ -750,7 +776,8 @@
     const categories = [
       'Tất cả',
       'Luật USA Pickleball',
-      'Chiến thuật đánh đôi'
+      'Chiến thuật đánh đôi',
+      'Kiến thức Pickleball'
     ];
 
     // 3. Lọc và sắp xếp danh sách bài viết
@@ -823,7 +850,7 @@
           (post, idx) => `
           <button
             type="button"
-            onclick="window.location.href='/${slugifyPostTitle(post.title)}/'"
+            onclick="window.location.href='/${post.slug || slugifyPostTitle(post.title)}/'"
             class="w-full text-left group flex items-start gap-3 pb-3.5 border-b border-gray-100 last:border-b-0 last:pb-0"
           >
             <span class="w-7 h-7 rounded-full bg-brand-sage group-hover:bg-brand-green text-brand-green group-hover:text-brand-lime font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">
@@ -929,14 +956,14 @@
               class="cursor-pointer group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-5 sm:p-6 transition-all flex flex-col sm:flex-row gap-5"
             >
               <!-- Left Visual Tag Panel -->
-              <div class="${post.coverBg} rounded-[12px] p-5 sm:w-44 shrink-0 flex sm:flex-col justify-between min-h-[116px] sm:min-h-[195px]">
-                <div class="flex items-center justify-between">
+              <div class="${post.coverBg} rounded-[12px] p-5 sm:w-44 shrink-0 flex sm:flex-col justify-between min-h-[116px] sm:min-h-[195px] relative overflow-hidden" style="${post.coverImage ? 'background-image:linear-gradient(135deg,rgba(11,66,50,.24),rgba(20,25,24,.82)),url(' + post.coverImage + ');background-size:cover;background-position:center' : ''}">
+                <div class="flex items-center justify-between relative z-10">
                   <span class="font-display font-bold text-sm tracking-wider uppercase ${post.coverAccent}">
                     ${post.code}
                   </span>
-                  <span aria-hidden="true" class="${post.coverAccent} opacity-30 font-light text-lg select-none">//</span>
+                  <span aria-hidden="true" class="${post.coverAccent} opacity-60 font-light text-lg select-none">//</span>
                 </div>
-                <span class="self-start sm:self-stretch text-center bg-black/20 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[10px]">
+                <span class="relative z-10 self-start sm:self-stretch text-center bg-black/35 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-[10px]">
                   ${post.level}
                 </span>
               </div>
