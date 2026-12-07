@@ -161,19 +161,6 @@
           Bí quyết chuyển từ lối đánh bản năng sang lối chơi chiến thuật: đọc vị trí đối thủ và độ cao bóng để chọn cú đánh thứ 3 mở đường lên lưới hiệu quả.
         </p>
 
-        <!-- Featured Article Thumbnail -->
-        <figure id="post-cover-figure" class="mt-8 mb-2 max-w-[920px] overflow-hidden rounded-[18px] border border-white/15 bg-white/5 shadow-xl">
-          <img
-            id="post-cover-image"
-            src="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg"
-            alt="Người chơi Pickleball bên sân xanh tươi"
-            fetchpriority="high"
-            loading="eager"
-            decoding="async"
-            class="block w-full aspect-[16/9] object-cover"
-          />
-        </figure>
-
         <!-- Author & Reader Utilities Bar -->
         <div class="pt-6 border-t border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <!-- Author & Meta -->
@@ -1062,6 +1049,7 @@
         "visualLabel": "PICKLEBALL BASICS • KIẾN THỨC DÀNH CHO NGƯỜI MỚI",
         "visualCaption": "Từ dụng cụ, cấu trúc sân đến luật chơi cơ bản – những điều cần biết trước khi bước vào sân Pickleball.",
         "diagramType": "pickleballIntro",
+        "visualImage": "https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg",
         "coverImage": "https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg",
         "sections": [
           {
@@ -1404,7 +1392,10 @@
       // Diagram & Visual Caption
       document.getElementById('visual-diagram-label').textContent = post.visualLabel;
       document.getElementById('visual-caption').textContent = post.visualCaption;
-      document.getElementById('post-svg-diagram').innerHTML = getArticleSvgDiagram(post.diagramType);
+      const visualDiagram = document.getElementById('post-svg-diagram');
+      visualDiagram.innerHTML = post.visualImage
+        ? '<img src="' + post.visualImage + '" alt="Người chơi Pickleball bên sân xanh tươi" loading="eager" decoding="async" class="block w-full h-auto rounded-[8px] object-cover" />'
+        : getArticleSvgDiagram(post.diagramType);
 
       // Quote & Sections
       document.getElementById('post-quote').textContent = post.quote;
