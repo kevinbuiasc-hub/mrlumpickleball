@@ -1256,6 +1256,38 @@
         )
         .join('');
 
+      // Table of Contents: lấy duy nhất các tiêu đề H2 trong nội dung bài viết
+      const tocList = document.getElementById('toc-list');
+      if (tocList) {
+        const h2Headings = Array.from(bodyContainer.querySelectorAll('h2'));
+        tocList.innerHTML = '';
+
+        h2Headings.forEach((heading, index) => {
+          const section = heading.closest('section');
+          const targetId = section?.id || heading.id || `toc-section-${index + 1}`;
+          if (!section && !heading.id) heading.id = targetId;
+
+          const row = document.createElement('div');
+          row.className = 'flex items-start gap-2.5';
+
+          const number = document.createElement('span');
+          number.className = 'mt-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-sage px-1 text-[10px] font-bold text-brand-green';
+          number.textContent = String(index + 1).padStart(2, '0');
+
+          const link = document.createElement('a');
+          link.href = `#${targetId}`;
+          link.className = 'block flex-1 rounded-[8px] px-2 py-1 text-[12.5px] leading-relaxed text-brand-dark transition-colors hover:bg-brand-sage hover:text-brand-green';
+          link.textContent = heading.textContent.trim();
+
+          row.append(number, link);
+          tocList.appendChild(row);
+        });
+
+        if (h2Headings.length === 0) {
+          tocList.innerHTML = '<p class="text-[12px] text-brand-muted">Bài viết chưa có mục lục.</p>';
+        }
+      }
+
       // Mistake vs Pro Fix
       document.getElementById('post-mistake-text').textContent = post.mistakeSummary;
       document.getElementById('post-fix-text').textContent = post.fixSummary;
