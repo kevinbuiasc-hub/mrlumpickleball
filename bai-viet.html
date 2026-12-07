@@ -1404,7 +1404,7 @@
               ${sec.heading}
             </h2>
             ${sec.paragraphs.map((p) => `<p>${p}</p>`).join('')}
-            \${sec.image ? '<figure class="my-6 space-y-2"><img src="' + sec.image + '" alt="' + (sec.imageAlt || sec.heading) + '" loading="lazy" class="w-full h-auto rounded-[12px] border border-gray-200/80" /><figcaption class="text-[12px] text-brand-muted text-center">' + (sec.imageCaption || '') + '</figcaption></figure>' : ''}
+            ${sec.image ? '<figure class="my-6 space-y-2"><img src="' + sec.image + '" alt="' + (sec.imageAlt || sec.heading) + '" loading="lazy" class="w-full h-auto rounded-[12px] border border-gray-200/80" /><figcaption class="text-[12px] text-brand-muted text-center">' + (sec.imageCaption || '') + '</figcaption></figure>' : ''}
           </section>
         `
         )
