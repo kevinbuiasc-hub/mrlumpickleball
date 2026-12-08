@@ -1850,9 +1850,28 @@
       // Related Articles Section (3 cards)
       const relatedGrid = document.getElementById('related-posts-grid');
       if (relatedGrid) {
+        const normalizeRelatedIdentity = (value) => String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '');
+        const pathSlug = decodeURIComponent(window.location.pathname.split('/').filter(Boolean).pop() || '').toLowerCase();
+        const currentSlug = (post.slug || pathSlug || slugifyPostTitle(post.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
+        const currentTitleKey = normalizeRelatedIdentity(post.title);
         const sameCategory = singlePostsData.filter((p) => p.id !== post.id && p.category === post.category);
         const otherCategory = singlePostsData.filter((p) => p.id !== post.id && p.category !== post.category);
-        const relatedItems = [...sameCategory, ...otherCategory].slice(0, 3);
+        const seenSlugs = new Set();
+        const seenTitles = new Set();
+        const relatedItems = [...sameCategory, ...otherCategory].filter((p) => {
+          const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
+          const candidateTitleKey = normalizeRelatedIdentity(p.title);
+          if (!candidateSlug || candidateSlug === currentSlug || !candidateTitleKey || candidateTitleKey === currentTitleKey) return false;
+          if (seenSlugs.has(candidateSlug) || seenTitles.has(candidateTitleKey)) return false;
+          seenSlugs.add(candidateSlug);
+          seenTitles.add(candidateTitleKey);
+          return true;
+        }).slice(0, 3);
 
         relatedGrid.innerHTML = relatedItems
           .map(
