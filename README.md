@@ -1,9 +1,20 @@
-# AnLaundry website demo
+# MR LỤM Pickleball
 
-Static HTML/CSS/JavaScript landing page for learning GitHub and GitHub Pages.
+Static website for MR LỤM Pickleball coaching, learning programs and educational articles.
 
-## Preview
-Open `index.html` in a browser, or deploy the repository via Settings > Pages > Deploy from a branch > main / (root).
+## Main pages
+- `index.html` — homepage and coaching overview
+- `giao-trinh-newbie.html` — beginner 10-session curriculum
+- `giao-trinh-nang-cao.html` — advanced 12-session curriculum
+- `kien-thuc.html` — Pickleball knowledge hub
+- `lien-he.html` — contact and booking
+- `bai-viet/` — standalone educational articles
 
-## Before production
-Replace placeholder address and add verified opening hours, contact details, business policies and pricing. GitHub Pages is intended here for a learning demo, not production business hosting.
+## SEO and routing
+- `sitemap.xml` lists canonical pages and articles.
+- `robots.txt` references the sitemap.
+- `_redirects` preserves legacy article URLs and routes them to canonical article paths.
+- Shared responsive styles are in `responsive.css`.
+
+## Deployment
+Deploy the repository root with a static hosting provider that supports the `_redirects` file, or configure equivalent 301 redirects on the chosen host.
