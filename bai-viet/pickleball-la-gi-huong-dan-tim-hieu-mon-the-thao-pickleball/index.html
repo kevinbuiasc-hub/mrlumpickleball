@@ -1669,16 +1669,16 @@
       // Related Articles Section (3 cards)
       const relatedGrid = document.getElementById('related-posts-grid');
       if (relatedGrid) {
-        const currentPostSlug = (post.slug || slugifyPostTitle(post.title)).replace(/^\\/+|\\/+$/g, '').toLowerCase();
+        const currentPostSlug = (post.slug || slugifyPostTitle(post.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
         const sameCategory = singlePostsData.filter((p) => p.id !== post.id && p.category === post.category);
         const otherCategory = singlePostsData.filter((p) => p.id !== post.id && p.category !== post.category);
         const relatedCandidates = [...sameCategory, ...otherCategory].filter((p) => {
-          const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\\/+|\\/+$/g, '').toLowerCase();
+          const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
           return candidateSlug && candidateSlug !== currentPostSlug;
         });
         const uniqueRelated = new Map();
         relatedCandidates.forEach((p) => {
-          const key = (p.slug || slugifyPostTitle(p.title)).replace(/^\\/+|\\/+$/g, '').toLowerCase();
+          const key = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
           if (!uniqueRelated.has(key)) uniqueRelated.set(key, p);
         });
         const relatedItems = Array.from(uniqueRelated.values()).slice(0, 3);
