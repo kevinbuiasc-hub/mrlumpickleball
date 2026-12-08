@@ -13,8 +13,12 @@ Static website for MR LỤM Pickleball coaching, learning programs and education
 ## SEO and routing
 - `sitemap.xml` lists canonical pages and articles.
 - `robots.txt` references the sitemap.
-- `_redirects` preserves legacy article URLs and routes them to canonical article paths.
+- Legacy paths have static HTML fallback pages with an immediate meta refresh, JavaScript redirect, canonical URL and a clickable fallback link.
+- `_redirects` is retained as a route map for hosts that support that format. **GitHub Pages does not process this file.**
+- See `REDIRECTS.md` for the redirect inventory, GitHub Pages limitations and live verification steps.
 - Shared responsive styles are in `responsive.css`.
 
 ## Deployment
-Deploy the repository root with a static hosting provider that supports the `_redirects` file, or configure equivalent 301 redirects on the chosen host.
+The production host is GitHub Pages with the custom domain in `CNAME`. GitHub Pages serves static files and does not provide configurable per-path HTTP 301 rules. The legacy HTML pages preserve visitor navigation and provide an immediate redirect signal to crawlers, but they are not HTTP 301 responses.
+
+For actual server-side 301 responses, put a redirect-capable edge/CDN in front of the domain (for example, Cloudflare Redirect Rules or a Worker) and configure the DNS/proxy and TLS deliberately. Do not assume the `_redirects` file is active on GitHub Pages.
