@@ -1507,19 +1507,31 @@
       // Related Articles Section (3 cards)
       const relatedGrid = document.getElementById('related-posts-grid');
       if (relatedGrid) {
+        const normalizeRelatedIdentity = (value) => String(value || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '');
         const currentPostSlug = (post.slug || slugifyPostTitle(post.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
+        const currentPostTitleKey = normalizeRelatedIdentity(post.title);
         const sameCategory = singlePostsData.filter((p) => p.id !== post.id && p.category === post.category);
         const otherCategory = singlePostsData.filter((p) => p.id !== post.id && p.category !== post.category);
         const relatedCandidates = [...sameCategory, ...otherCategory].filter((p) => {
           const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
-          return candidateSlug && candidateSlug !== currentPostSlug;
+          const candidateTitleKey = normalizeRelatedIdentity(p.title);
+          return candidateSlug && candidateSlug !== currentPostSlug && candidateTitleKey !== currentPostTitleKey;
         });
-        const uniqueRelated = new Map();
-        relatedCandidates.forEach((p) => {
-          const key = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
-          if (!uniqueRelated.has(key)) uniqueRelated.set(key, p);
-        });
-        const relatedItems = Array.from(uniqueRelated.values()).slice(0, 3);
+        const seenRelatedSlugs = new Set();
+        const seenRelatedTitles = new Set();
+        const relatedItems = relatedCandidates.filter((p) => {
+          const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
+          const candidateTitleKey = normalizeRelatedIdentity(p.title);
+          if (!candidateSlug || seenRelatedSlugs.has(candidateSlug) || !candidateTitleKey || seenRelatedTitles.has(candidateTitleKey)) return false;
+          seenRelatedSlugs.add(candidateSlug);
+          seenRelatedTitles.add(candidateTitleKey);
+          return true;
+        }).slice(0, 3);
 
         relatedGrid.innerHTML = relatedItems
           .map(
