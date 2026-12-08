@@ -1,3 +1,5 @@
+# Route inventory for hosts that support the _redirects format.
+# GitHub Pages ignores this file; legacy HTML fallback pages are used there.
 /4-bai-tap-tu-cam-nhan-diem-tiep-xuc-bong-va-kiem-soat-mat-vot-tai-nha/ /kien-thuc.html 301
 /4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/ /bai-viet/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2/ 301
 /5-loi-thuong-gap-voi-nguoi-moi-choi-pickleball-va-cach-sua-tan-goc/ /kien-thuc.html 301
