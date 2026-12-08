@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <base href="/" />
-  <title>Luật giao bóng Pickleball đôi | MR LỤM Pickleball</title>
+  <title>Luật giao bóng &amp; cách gọi điểm Pickleball đôi | MR LỤM</title>
   <meta name="description" id="meta-description" content="Hướng dẫn luật giao bóng Pickleball đôi, cách gọi điểm 3 số, ý nghĩa server 1 và 2, quy tắc 0-0-2 và cách đứng đúng theo điểm chẵn lẻ." />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <link rel="canonical" id="canonical-url" href="https://mrlumpickleball.com/bai-viet/cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te/" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="MR LỤM Pickleball" />
-  <meta property="og:title" id="og-title" content="Luật giao bóng Pickleball đôi | MR LỤM Pickleball" />
+  <meta property="og:title" id="og-title" content="Luật giao bóng &amp; cách gọi điểm Pickleball đôi | MR LỤM" />
   <meta property="og:description" id="og-description" content="Hướng dẫn cách gọi điểm 3 số, luật giao bóng đôi và vị trí đứng đúng theo USA Pickleball 2026." />
   <meta property="og:url" id="og-url" content="https://mrlumpickleball.com/bai-viet/cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg" />
@@ -795,6 +795,7 @@
         views: 980,
         likes: 43,
         tags: ['Luật Pickleball', 'Luật giao bóng', 'Cách gọi điểm 3 số', 'Đánh đôi', 'USA Pickleball 2026'],
+        seoTitle: 'Luật giao bóng & cách gọi điểm Pickleball đôi',
         title: 'Cẩm nang Luật Giao bóng & Cách gọi điểm 3 số trong đánh đôi chuẩn quốc tế',
         seoDescription: 'Hướng dẫn luật giao bóng Pickleball đôi, cách gọi điểm 3 số, ý nghĩa server 1 và 2, quy tắc 0-0-2 và cách đứng đúng theo điểm chẵn lẻ.',
         excerpt: 'Bạn thường nhầm số 1, số 2 khi giao bóng Pickleball đôi? Tìm hiểu cách đọc điểm 3 số, thứ tự giao bóng và mẹo xác định vị trí đứng theo luật USA Pickleball 2026.',
@@ -1216,7 +1217,7 @@
       currentPostId = post.id;
       hasVotedHelpful = false;
 
-      document.title = `${post.title} | MR LỤM Pickleball`;
+      document.title = `${post.seoTitle || post.title} | MR LỤM Pickleball`;
       const seoDescription = (post.seoDescription || post.excerpt || '').replace(/\s+/g, ' ').trim().slice(0, 155);
       const canonical = 'https://mrlumpickleball.com/bai-viet/' + (post.slug || slugifyPostTitle(post.title)) + '/';
       const descEl = document.getElementById('meta-description');
@@ -1225,7 +1226,7 @@
       const ogUrl = document.getElementById('og-url');
       const canonicalEl = document.getElementById('canonical-url');
       if (descEl) descEl.setAttribute('content', seoDescription);
-      if (ogTitle) ogTitle.setAttribute('content', post.title + ' | MR LỤM Pickleball');
+      if (ogTitle) ogTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM Pickleball');
       if (ogDesc) ogDesc.setAttribute('content', seoDescription);
       if (ogUrl) ogUrl.setAttribute('content', canonical);
       if (canonicalEl) canonicalEl.setAttribute('href', canonical);
@@ -1367,7 +1368,7 @@
           .map(
             (item, idx) => `
             <a
-              href="/bai-viet.html?slug=${slugifyPostTitle(item.title)}"
+              href="/bai-viet/${item.slug || slugifyPostTitle(item.title)}/"
               class="group flex items-start gap-3 pb-3.5 border-b border-gray-100 last:border-b-0 last:pb-0"
             >
               <span class="w-7 h-7 rounded-full bg-brand-sage group-hover:bg-brand-green text-brand-green group-hover:text-brand-lime font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">
@@ -1401,7 +1402,7 @@
           .map(
             (rel) => `
             <a
-              href="/bai-viet.html?slug=${slugifyPostTitle(rel.title)}"
+              href="/bai-viet/${rel.slug || slugifyPostTitle(rel.title)}/"
               class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-6 transition-all flex flex-col justify-between"
             >
               <div>
@@ -1721,7 +1722,7 @@
       const idMatch = singlePostsData.find((post) => post.id === idParam);
       const initialId = slugMatch ? slugMatch.id : (idMatch ? idMatch.id : singlePostsData[0].id);
       renderSinglePost(initialId);
-      if (slugMatch && (window.location.pathname === '/bai-viet.html' || window.location.search)) window.history.replaceState({}, '', '/' + (slugMatch.slug || slugifyPostTitle(slugMatch.title)) + '/');
+      if (slugMatch && (window.location.pathname === '/bai-viet.html' || window.location.search)) window.history.replaceState({}, '', '/bai-viet/' + (slugMatch.slug || slugifyPostTitle(slugMatch.title)) + '/');
       updateReadingProgress();
     });
   </script>
