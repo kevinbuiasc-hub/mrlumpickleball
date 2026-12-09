@@ -238,6 +238,23 @@ if (fs.existsSync(knowledgePathForArticleCheck)) {
 
 for (const file of articleFiles) validateArticleFile(file);
 
+const legacyPagePath = path.join(root, 'bai-viet.html');
+if (fs.existsSync(legacyPagePath)) {
+  const html = fs.readFileSync(legacyPagePath, 'utf8');
+  validateScripts(html, 'bai-viet.html');
+  try {
+    const records = readArrayDeclaration(html, 'singlePostsData');
+    if (!Array.isArray(records)) fail('bai-viet.html: singlePostsData is missing or not an array.');
+    else {
+      checkUnique(records, (item) => String(item.id ?? ''), 'legacy article ID', 'bai-viet.html');
+      checkUnique(records, (item) => String(item.slug || '').toLowerCase(), 'legacy article slug', 'bai-viet.html');
+      checkUnique(records, (item) => normalizeTitle(item.title), 'legacy article title', 'bai-viet.html');
+    }
+  } catch (error) {
+    fail('bai-viet.html: cannot parse singlePostsData: ' + error.message);
+  }
+}
+
 const knowledgePath = path.join(root, 'kien-thuc.html');
 if (fs.existsSync(knowledgePath)) {
   const html = fs.readFileSync(knowledgePath, 'utf8');
