@@ -123,7 +123,7 @@ function validateScripts(html, file) {
     const attrs = match[1] || '';
     const body = match[2] || '';
     if (/\bsrc\s*=/.test(attrs)) continue;
-    if (/application\\/(?:ld\\+)?json/i.test(attrs)) {
+    if (/application\/(?:ld\+)?json/i.test(attrs)) {
       try {
         JSON.parse(body);
       } catch (error) {
