@@ -12,6 +12,7 @@
 - Kept the article URL slugs unchanged.
 - Set SEO titles to concise variants and shortened the generated brand suffix to `| MR LỤM`; the resulting title tags are within 60 characters for the audited article pages.
 - Synchronized title data across the five standalone article templates and the knowledge hub.
+- Corrected the Pickleball basics card image mapping to use its dedicated article thumbnail, and made the per-slug image map take priority over generic fallback images.
 - Added dynamic Twitter title and description tags to article pages and static Twitter title/description tags to the main site pages.
 - Added `CollectionPage` + `BreadcrumbList` to the knowledge hub.
 - Added `ContactPage` + `BreadcrumbList` to the contact page.
