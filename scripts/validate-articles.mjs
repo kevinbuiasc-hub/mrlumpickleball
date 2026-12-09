@@ -4,6 +4,7 @@ import path from 'node:path';
 const root = process.cwd();
 const errors = [];
 const warnings = [];
+let knowledgePosts = null;
 
 function fail(message) {
   errors.push(message);
@@ -168,6 +169,19 @@ function validateArticleFile(file) {
   }
 
   const post = current[0];
+  if (knowledgePosts) {
+    const listed = knowledgePosts.filter((item) => item.slug === slug);
+    if (listed.length !== 1) {
+      fail(relative + ': expected exactly one matching entry in kien-thuc.html, found ' + listed.length + '.');
+    } else {
+      if (listed[0].id !== post.id) fail(relative + ': article ID does not match its knowledge-listing record.');
+      if (listed[0].title !== post.title) fail(relative + ': article title does not match its knowledge-listing record.');
+      if (listed[0].readTime !== post.readTime) fail(relative + ': reading time does not match its knowledge-listing record.');
+      if (post.visualImage && listed[0].coverImage && post.visualImage !== listed[0].coverImage) {
+        fail(relative + ': feature image and knowledge thumbnail do not match.');
+      }
+    }
+  }
   if (!post.title || !post.seoTitle || !post.seoDescription) {
     fail(relative + ': current article is missing title, seoTitle, or seoDescription.');
   }
@@ -222,6 +236,15 @@ if (fs.existsSync(knowledgePath)) {
     const posts = readArrayDeclaration(html, 'blogPosts');
     if (!Array.isArray(posts)) fail('kien-thuc.html: blogPosts is missing or not an array.');
     else {
+      knowledgePosts = posts;
+      for (const [index, item] of posts.entries()) {
+        if (item.id == null || !item.slug || !item.title || !item.category || !item.excerpt) {
+          fail('kien-thuc.html: blog record ' + (index + 1) + ' is missing id, slug, title, category, or excerpt.');
+        }
+      }
+      if (posts.length !== articleFiles.length) {
+        fail('kien-thuc.html: listing has ' + posts.length + ' entries but bai-viet contains ' + articleFiles.length + ' article pages.');
+      }
       checkUnique(posts, (item) => String(item.id ?? ''), 'blog post ID', 'kien-thuc.html');
       checkUnique(posts, (item) => String(item.slug || '').toLowerCase(), 'blog post slug', 'kien-thuc.html');
       checkUnique(posts, (item) => normalizeTitle(item.title), 'blog post title', 'kien-thuc.html');
