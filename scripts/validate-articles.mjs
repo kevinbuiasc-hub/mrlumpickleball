@@ -144,6 +144,14 @@ function validateArticleFile(file) {
   const pageUrl = 'https://mrlumpickleball.com/bai-viet/' + slug + '/';
   const inlineScriptCount = validateScripts(html, relative);
 
+  for (const variable of ['twitterTitle', 'twitterDescription']) {
+    const reference = html.indexOf('if (' + variable + ')');
+    const declaration = html.search(new RegExp('\\b(?:const|let|var)\\s+' + variable + '\\s*='));
+    if (reference >= 0 && (declaration < 0 || declaration > reference)) {
+      fail(relative + ': ' + variable + ' is used before it is declared; article rendering would stop at runtime.');
+    }
+  }
+
   let records;
   try {
     records = readArrayDeclaration(html, 'singlePostsData');
