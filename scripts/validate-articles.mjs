@@ -90,6 +90,12 @@ function readArrayDeclaration(source, name) {
   return Function('"use strict"; return (' + expression + ');')();
 }
 
+function readKnowledgePosts(html) {
+  const manifest = html.match(/<script id="blog-posts-data" type="application\\/json">([\\s\\S]*?)<\\/script>/i);
+  if (manifest) return JSON.parse(manifest[1]);
+  return readArrayDeclaration(html, 'blogPosts');
+}
+
 function normalizeTitle(value) {
   return String(value || '')
     .normalize('NFD')
@@ -118,11 +124,11 @@ function validateScripts(html, file) {
     const attrs = match[1] || '';
     const body = match[2] || '';
     if (/\bsrc\s*=/.test(attrs)) continue;
-    if (/application\/ld\+json/i.test(attrs)) {
+    if (/application\\/(?:ld\\+)?json/i.test(attrs)) {
       try {
         JSON.parse(body);
       } catch (error) {
-        fail(file + ': invalid JSON-LD: ' + error.message);
+        fail(file + ': invalid embedded JSON: ' + error.message);
       }
       continue;
     }
@@ -178,32 +184,16 @@ function validateArticleFile(file) {
 
   const post = current[0];
 
-  let relatedCatalog;
-  try {
-    relatedCatalog = readArrayDeclaration(html, 'relatedSourcePosts');
-  } catch (error) {
-    fail(relative + ': cannot parse relatedSourcePosts: ' + error.message);
-  }
-  if (!Array.isArray(relatedCatalog)) {
-    fail(relative + ': shared related-article catalog is missing.');
-  } else {
-    if (!knowledgePosts || relatedCatalog.length !== knowledgePosts.length) {
-      fail(relative + ': related-article catalog must contain every knowledge-listing record.');
-    }
-    checkUnique(relatedCatalog, (item) => String(item.slug || '').split('/').filter(Boolean).join('/').toLowerCase(), 'related article slug', relative);
-    checkUnique(relatedCatalog, (item) => normalizeTitle(item.title), 'related article title', relative);
-    for (const listedPost of (knowledgePosts || [])) {
-      const matches = relatedCatalog.filter((item) => item.slug === listedPost.slug);
-      if (matches.length !== 1 || matches[0].title !== listedPost.title) {
-        fail(relative + ': related-article catalog is missing or mismatches "' + listedPost.slug + '".');
-      }
-    }
-  }
   const relatedStart = html.indexOf("const relatedGrid = document.getElementById('related-posts-grid');");
   const relatedEnd = html.indexOf('// Reset & Render Sidebar Practical Checklist', relatedStart);
   const relatedBlock = relatedStart >= 0 && relatedEnd > relatedStart ? html.slice(relatedStart, relatedEnd) : '';
-  if (!relatedBlock.includes('relatedSourcePosts.filter(') || relatedBlock.includes('singlePostsData.filter(')) {
-    fail(relative + ': related cards must use the complete shared catalog, not the page-local article array.');
+  if (
+    !relatedBlock.includes("fetch('/kien-thuc.html'") ||
+    !relatedBlock.includes("getElementById('blog-posts-data')") ||
+    !relatedBlock.includes('JSON.parse(manifest.textContent') ||
+    !relatedBlock.includes('unique.has(itemSlug)')
+  ) {
+    fail(relative + ': related cards must load the live shared knowledge manifest and guard against duplicates.');
   }
   if (!html.includes('XEM TẤT CẢ BÀI VIẾT')) {
     fail(relative + ': related-section link label is stale.');
@@ -243,7 +233,7 @@ function validateArticleFile(file) {
   if (!html.includes('getArticleSvgDiagram(post.diagramType)')) {
     fail(relative + ': feature diagram renderer is missing.');
   }
-  if (!html.includes('related-posts-grid') || !(html.includes('seenRelatedSlugs') || html.includes('seenSlugs'))) {
+  if (!html.includes('related-posts-grid') || !(html.includes('seenRelatedSlugs') || html.includes('seenSlugs') || html.includes('unique.has(itemSlug)'))) {
     fail(relative + ': related-article duplicate guard is missing.');
   }
   if (!html.includes('href="' + pageUrl + '"') && !html.includes("href='" + pageUrl + "'")) {
@@ -270,7 +260,7 @@ const knowledgePathForArticleCheck = path.join(root, 'kien-thuc.html');
 if (fs.existsSync(knowledgePathForArticleCheck)) {
   try {
     const listingHtml = fs.readFileSync(knowledgePathForArticleCheck, 'utf8');
-    knowledgePosts = readArrayDeclaration(listingHtml, 'blogPosts');
+    knowledgePosts = readKnowledgePosts(listingHtml);
   } catch (error) {
     fail('kien-thuc.html: cannot load blogPosts for article cross-check: ' + error.message);
   }
@@ -300,7 +290,7 @@ if (fs.existsSync(knowledgePath)) {
   const html = fs.readFileSync(knowledgePath, 'utf8');
   validateScripts(html, 'kien-thuc.html');
   try {
-    const posts = readArrayDeclaration(html, 'blogPosts');
+    const posts = readKnowledgePosts(html);
     if (!Array.isArray(posts)) fail('kien-thuc.html: blogPosts is missing or not an array.');
     else {
       knowledgePosts = posts;
