@@ -66,9 +66,10 @@ export default {
     }
 
     let visitorId = readCookie(request, VISITOR_COOKIE);
-    const setCookie = !visitorId;
+    let setCookie = false;
     if (!visitorId || !/^[a-f0-9-]{20,50}$/i.test(visitorId)) {
       visitorId = crypto.randomUUID();
+      setCookie = true;
     }
 
     const seenKey = "seen:" + slug + ":" + visitorId;
