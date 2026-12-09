@@ -91,11 +91,10 @@ function readArrayDeclaration(source, name) {
 }
 
 function readKnowledgePosts(html) {
-  const manifest = html.match(/<script id="blog-posts-data" type="application\\/json">([\\s\\S]*?)<\\/script>/i);
+  const manifest = html.match(/<script id="blog-posts-data" type="application\/json">([\s\S]*?)<\/script>/i);
   if (manifest) return JSON.parse(manifest[1]);
   return readArrayDeclaration(html, 'blogPosts');
 }
-
 function normalizeTitle(value) {
   return String(value || '')
     .normalize('NFD')
