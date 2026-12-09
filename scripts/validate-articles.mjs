@@ -190,7 +190,7 @@ function validateArticleFile(file) {
     if (!knowledgePosts || relatedCatalog.length !== knowledgePosts.length) {
       fail(relative + ': related-article catalog must contain every knowledge-listing record.');
     }
-    checkUnique(relatedCatalog, (item) => String(item.slug || '').replace(/^\\/+|\\/+$/g, '').toLowerCase(), 'related article slug', relative);
+    checkUnique(relatedCatalog, (item) => String(item.slug || '').split('/').filter(Boolean).join('/').toLowerCase(), 'related article slug', relative);
     checkUnique(relatedCatalog, (item) => normalizeTitle(item.title), 'related article title', relative);
     for (const listedPost of (knowledgePosts || [])) {
       const matches = relatedCatalog.filter((item) => item.slug === listedPost.slug);
