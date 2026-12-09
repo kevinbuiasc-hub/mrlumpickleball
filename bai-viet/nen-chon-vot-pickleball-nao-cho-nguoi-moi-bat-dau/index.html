@@ -1904,13 +1904,15 @@
       if (relatedGrid) {
         const normalizeRelatedIdentity = (value) => String(value || '')
           .normalize('NFD')
-          .replace(/[\\u0300-\\u036f]/g, '')
+          .replace(new RegExp('[' + String.fromCharCode(768) + '-' + String.fromCharCode(879) + ']', 'g'), '')
           .replace(/đ/g, 'd')
           .toLowerCase()
           .replace(/[^a-z0-9]+/g, '');
         const normalizeRelatedSlug = (value) => String(value || '')
-          .replace(/^\\/+|\\/+$/g, '')
           .split('?')[0]
+          .split('/')
+          .filter(Boolean)
+          .join('/')
           .toLowerCase();
         const pathSlug = decodeURIComponent(window.location.pathname.split('/').filter(Boolean).pop() || '');
         const currentSlug = normalizeRelatedSlug(post.slug || pathSlug || slugifyPostTitle(post.title));
