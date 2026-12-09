@@ -177,6 +177,38 @@ function validateArticleFile(file) {
   }
 
   const post = current[0];
+
+  let relatedCatalog;
+  try {
+    relatedCatalog = readArrayDeclaration(html, 'relatedSourcePosts');
+  } catch (error) {
+    fail(relative + ': cannot parse relatedSourcePosts: ' + error.message);
+  }
+  if (!Array.isArray(relatedCatalog)) {
+    fail(relative + ': shared related-article catalog is missing.');
+  } else {
+    if (!knowledgePosts || relatedCatalog.length !== knowledgePosts.length) {
+      fail(relative + ': related-article catalog must contain every knowledge-listing record.');
+    }
+    checkUnique(relatedCatalog, (item) => String(item.slug || '').replace(/^\\/+|\\/+$/g, '').toLowerCase(), 'related article slug', relative);
+    checkUnique(relatedCatalog, (item) => normalizeTitle(item.title), 'related article title', relative);
+    for (const listedPost of (knowledgePosts || [])) {
+      const matches = relatedCatalog.filter((item) => item.slug === listedPost.slug);
+      if (matches.length !== 1 || matches[0].title !== listedPost.title) {
+        fail(relative + ': related-article catalog is missing or mismatches "' + listedPost.slug + '".');
+      }
+    }
+  }
+  const relatedStart = html.indexOf("const relatedGrid = document.getElementById('related-posts-grid');");
+  const relatedEnd = html.indexOf('// Reset & Render Sidebar Practical Checklist', relatedStart);
+  const relatedBlock = relatedStart >= 0 && relatedEnd > relatedStart ? html.slice(relatedStart, relatedEnd) : '';
+  if (!relatedBlock.includes('relatedSourcePosts.filter(') || relatedBlock.includes('singlePostsData.filter(')) {
+    fail(relative + ': related cards must use the complete shared catalog, not the page-local article array.');
+  }
+  if (!html.includes('XEM TẤT CẢ BÀI VIẾT')) {
+    fail(relative + ': related-section link label is stale.');
+  }
+
   if (knowledgePosts) {
     const listed = knowledgePosts.filter((item) => item.slug === slug);
     if (listed.length !== 1) {
