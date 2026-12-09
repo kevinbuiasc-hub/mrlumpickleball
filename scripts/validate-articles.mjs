@@ -226,6 +226,16 @@ const articleFiles = walk(articleRoot).filter((file) =>
   file.includes(path.sep + 'bai-viet' + path.sep)
 );
 
+const knowledgePathForArticleCheck = path.join(root, 'kien-thuc.html');
+if (fs.existsSync(knowledgePathForArticleCheck)) {
+  try {
+    const listingHtml = fs.readFileSync(knowledgePathForArticleCheck, 'utf8');
+    knowledgePosts = readArrayDeclaration(listingHtml, 'blogPosts');
+  } catch (error) {
+    fail('kien-thuc.html: cannot load blogPosts for article cross-check: ' + error.message);
+  }
+}
+
 for (const file of articleFiles) validateArticleFile(file);
 
 const knowledgePath = path.join(root, 'kien-thuc.html');
