@@ -1695,36 +1695,59 @@
           return true;
         }).slice(0, 3);
 
+        const relatedImageBySlug = {
+          '4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg',
+          'cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg',
+          'cach-choi-pickleball-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg',
+          'nen-chon-vot-pickleball-nao-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Du%CC%A3ng%20cu%CC%A3%20ca%CC%82%CC%80n%20thie%CC%82%CC%81t%20khi%20cho%CC%9Bi%20pickleball.jpg',
+          'pickleball-la-gi-huong-dan-tim-hieu-mon-the-thao-pickleball': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg'
+        };
+        const defaultRelatedImage = 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg';
+
         relatedGrid.innerHTML = relatedItems
-          .map(
-            (rel) => `
-            <a
-              href="/bai-viet/${rel.slug || slugifyPostTitle(rel.title)}/"
-              class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-6 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="bg-brand-sage text-brand-green text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[10px]">
-                    ${rel.code}
-                  </span>
-                  <span class="text-[10.5px] font-semibold uppercase tracking-wider text-brand-muted">
-                    ${rel.level}
-                  </span>
+          .map((rel) => {
+            const relatedSlug = (rel.slug || slugifyPostTitle(rel.title)).replace(/^\\/+|\\/+$/g, '').toLowerCase();
+            const imageUrl = rel.coverImage || rel.visualImage || relatedImageBySlug[relatedSlug] || defaultRelatedImage;
+            const imageAlt = String(rel.imageAlt || rel.title || 'Pickleball').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `
+              <a
+                href="/bai-viet/${relatedSlug}/"
+                class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-5 sm:p-6 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div class="relative aspect-[16/9] overflow-hidden rounded-[10px] bg-brand-sage mb-4">
+                    <img
+                      src="${imageUrl}"
+                      alt="${imageAlt}"
+                      width="600"
+                      height="338"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="bg-brand-sage text-brand-green text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[10px]">
+                      ${rel.code || 'PICKLEBALL'}
+                    </span>
+                    <span class="text-[10.5px] font-semibold uppercase tracking-wider text-brand-muted">
+                      ${rel.level || ''}
+                    </span>
+                  </div>
+                  <h3 class="font-display font-bold text-[22px] text-brand-dark group-hover:text-brand-green leading-snug mb-2.5 transition-colors">
+                    ${rel.title}
+                  </h3>
+                  <p class="text-brand-muted text-[13px] leading-relaxed mb-4">
+                    ${rel.excerpt || ''}
+                  </p>
                 </div>
-                <h3 class="font-display font-bold text-[22px] text-brand-dark group-hover:text-brand-green leading-snug mb-2.5 transition-colors">
-                  ${rel.title}
-                </h3>
-                <p class="text-brand-muted text-[13px] leading-relaxed mb-4">
-                  ${rel.excerpt}
-                </p>
-              </div>
-              <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-brand-dark group-hover:text-brand-green">
-                <span>${rel.readTime} PHÚT ĐỌC</span>
-                <span>ĐỌC BÀI VIẾT →</span>
-              </div>
-            </a>
-          `
-          )
+                <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-brand-dark group-hover:text-brand-green">
+                  <span>${rel.readTime ? rel.readTime + ' PHÚT ĐỌC' : 'KIẾN THỨC PICKLEBALL'}</span>
+                  <span>ĐỌC BÀI VIẾT →</span>
+                </div>
+              </a>
+            `;
+          })
           .join('');
       }
 
