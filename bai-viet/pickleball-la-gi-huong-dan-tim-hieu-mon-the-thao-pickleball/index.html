@@ -1734,14 +1734,14 @@
           'cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg',
           'cach-choi-pickleball-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg',
           'nen-chon-vot-pickleball-nao-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Du%CC%A3ng%20cu%CC%A3%20ca%CC%82%CC%80n%20thie%CC%82%CC%81t%20khi%20cho%CC%9Bi%20pickleball.jpg',
-          'pickleball-la-gi-huong-dan-tim-hieu-mon-the-thao-pickleball': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg'
+          'pickleball-la-gi-huong-dan-tim-hieu-mon-the-thao-pickleball': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/pickleball-la-gi-thumbnail.svg'
         };
         const defaultRelatedImage = 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg';
 
         relatedGrid.innerHTML = relatedItems
           .map((rel) => {
             const relatedSlug = (rel.slug || slugifyPostTitle(rel.title)).replaceAll('/', '').toLowerCase();
-            const imageUrl = rel.coverImage || rel.visualImage || relatedImageBySlug[relatedSlug] || defaultRelatedImage;
+            const imageUrl = relatedImageBySlug[relatedSlug] || rel.coverImage || rel.visualImage || defaultRelatedImage;
             const imageAlt = String(rel.imageAlt || rel.title || 'Pickleball').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             return `
               <a
