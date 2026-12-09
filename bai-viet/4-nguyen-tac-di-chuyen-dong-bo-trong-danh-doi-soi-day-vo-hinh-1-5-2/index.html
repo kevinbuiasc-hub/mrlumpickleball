@@ -13,12 +13,12 @@
   <meta property="og:title" id="og-title" content="Di chuyển đồng bộ Pickleball đôi: 4 nguyên tắc | MR LỤM" />
   <meta property="og:description" id="og-description" content="4 nguyên tắc di chuyển đồng bộ khi đánh đôi Pickleball: tiến lùi cùng nhau, dịch chuyển theo bóng, giữ cự ly và bọc lót để bảo vệ khoảng trống." />
   <meta property="og:url" id="og-url" content="https://mrlumpickleball.com/bai-viet/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2/" />
-  <meta property="og:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg" />
+  <meta property="og:image" id="og-image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m.jpg?v=20261209-1" />
   <meta property="og:image:alt" content="4 nguyên tắc di chuyển đồng bộ khi đánh đôi" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" id="twitter-title" content="Di chuyển đồng bộ Pickleball đôi: 4 nguyên tắc | MR LỤM" />
   <meta name="twitter:description" id="twitter-description" content="4 nguyên tắc di chuyển đồng bộ khi đánh đôi Pickleball: tiến lùi cùng nhau, dịch chuyển theo bóng, giữ cự ly và bọc lót để bảo vệ khoảng trống." />
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg" />
+  <meta name="twitter:image" id="twitter-image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m.jpg?v=20261209-1" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -30,7 +30,7 @@
     "headline": "4 nguyên tắc di chuyển đồng bộ khi đánh đôi",
     "description": "4 nguyên tắc di chuyển đồng bộ khi đánh đôi Pickleball: tiến lùi cùng nhau, dịch chuyển theo bóng, giữ cự ly và bọc lót để bảo vệ khoảng trống.",
     "image": [
-      "https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg"
+      "https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m.jpg?v=20261209-1"
     ],
     "datePublished": "2026-12-03",
     "dateModified": "2026-12-09",
@@ -931,6 +931,8 @@
         quote: '“Đánh đôi tốt bắt đầu từ việc cùng nhìn một tình huống và di chuyển như một đội.” — Mr Lụm',
         visualLabel: '4 NGUYÊN TẮC DI CHUYỂN ĐỒNG BỘ TRONG ĐÁNH ĐÔI',
         visualCaption: 'Tiến lùi cùng nhau • Dịch chuyển theo bóng • Giữ cự ly • Cùng dừng và bọc lót',
+        visualImage: 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m.jpg?v=20261209-1',
+        coverImage: 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m.jpg?v=20261209-1',
         diagramType: 'teamMovement',
         sections: [
   {
@@ -1273,6 +1275,8 @@
       const ogDesc = document.getElementById('og-description');
       const ogUrl = document.getElementById('og-url');
       const canonicalEl = document.getElementById('canonical-url');
+      const ogImage = document.getElementById('og-image');
+      const twitterImage = document.getElementById('twitter-image');
       const twitterTitle = document.getElementById('twitter-title');
       const twitterDescription = document.getElementById('twitter-description');
       if (descEl) descEl.setAttribute('content', seoDescription);
@@ -1282,6 +1286,8 @@
       if (ogDesc) ogDesc.setAttribute('content', seoDescription);
       if (ogUrl) ogUrl.setAttribute('content', canonical);
       if (canonicalEl) canonicalEl.setAttribute('href', canonical);
+      if (ogImage && post.visualImage) ogImage.setAttribute('content', post.visualImage);
+      if (twitterImage && post.visualImage) twitterImage.setAttribute('content', post.visualImage);
 
       // Hero & Breadcrumb
       const breadcrumbCat = document.getElementById('breadcrumb-category');
@@ -1300,7 +1306,21 @@
       // Diagram & Visual Caption
       document.getElementById('visual-diagram-label').textContent = post.visualLabel;
       document.getElementById('visual-caption').textContent = post.visualCaption;
-      document.getElementById('post-svg-diagram').innerHTML = getArticleSvgDiagram(post.diagramType);
+      const visualContainer = document.getElementById('post-svg-diagram');
+      if (post.visualImage) {
+        visualContainer.className = 'w-full rounded-[12px] overflow-hidden border border-white/15 bg-brand-dark/90';
+        visualContainer.innerHTML = '';
+        const featureImage = document.createElement('img');
+        featureImage.src = post.visualImage;
+        featureImage.alt = post.title || 'Ảnh minh họa bài viết Pickleball';
+        featureImage.className = 'block w-full h-auto object-cover';
+        featureImage.loading = 'eager';
+        featureImage.decoding = 'async';
+        visualContainer.appendChild(featureImage);
+      } else {
+        visualContainer.className = 'w-full rounded-[12px] overflow-hidden border border-white/15 bg-brand-dark/90 p-3 sm:p-5';
+        visualContainer.innerHTML = getArticleSvgDiagram(post.diagramType);
+      }
 
       // Quote & Sections
       document.getElementById('post-quote').textContent = post.quote;
@@ -1473,7 +1493,7 @@
         }).slice(0, 3);
 
         const relatedImageBySlug = {
-          '4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg',
+          '4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m.jpg?v=20261209-1',
           'cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg',
           'cach-choi-pickleball-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg',
           'nen-chon-vot-pickleball-nao-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/bai-viet/nen-chon-vot-pickleball-nao-cho-nguoi-moi-bat-dau/Ne%CC%82n%20cho%CC%A3n%20vo%CC%9B%CC%A3t%20Pickleball%20na%CC%80o%20cho%20ngu%CC%9Bo%CC%9B%CC%80i%20mo%CC%9B%CC%81i%20ba%CC%86%CC%81t%20%C4%91a%CC%82%CC%80u%3F%20.jpg?v=20261209-2',
