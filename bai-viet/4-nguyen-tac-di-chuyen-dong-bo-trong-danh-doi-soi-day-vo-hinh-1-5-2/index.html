@@ -16,6 +16,8 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg" />
   <meta property="og:image:alt" content="4 nguyên tắc di chuyển đồng bộ khi đánh đôi" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twitter-title" content="Di chuyển đồng bộ Pickleball đôi: 4 nguyên tắc | MR LỤM" />
+  <meta name="twitter:description" id="twitter-description" content="4 nguyên tắc di chuyển đồng bộ khi đánh đôi Pickleball: tiến lùi cùng nhau, dịch chuyển theo bóng, giữ cự ly và bọc lót để bảo vệ khoảng trống." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg" />
   <script type="application/ld+json">
   {
@@ -31,7 +33,7 @@
       "https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Pha%20Bo%CC%81ng%20Pickleball%20So%CC%82i%20%C4%90o%CC%A3%CC%82ng%20Ta%CC%A3i%20Fusion%20Open.jpg"
     ],
     "datePublished": "2026-12-03",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-09",
     "author": {
       "@type": "Person",
       "name": "Coach Mr Lụm"
@@ -68,6 +70,7 @@
     ]
   }
   </script>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
@@ -1273,6 +1276,8 @@
       const canonicalEl = document.getElementById('canonical-url');
       if (descEl) descEl.setAttribute('content', seoDescription);
       if (ogTitle) ogTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterTitle) twitterTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterDescription) twitterDescription.setAttribute('content', seoDescription);
       if (ogDesc) ogDesc.setAttribute('content', seoDescription);
       if (ogUrl) ogUrl.setAttribute('content', canonical);
       if (canonicalEl) canonicalEl.setAttribute('href', canonical);
