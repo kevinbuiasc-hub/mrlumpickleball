@@ -1884,7 +1884,7 @@
 
         relatedGrid.innerHTML = relatedItems
           .map((rel) => {
-            const relatedSlug = (rel.slug || slugifyPostTitle(rel.title)).replace(/^\\/+|\\/+$/g, '').toLowerCase();
+            const relatedSlug = (rel.slug || slugifyPostTitle(rel.title)).replaceAll('/', '').toLowerCase();
             const imageUrl = rel.coverImage || rel.visualImage || relatedImageBySlug[relatedSlug] || defaultRelatedImage;
             const imageAlt = String(rel.imageAlt || rel.title || 'Pickleball').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             return `
