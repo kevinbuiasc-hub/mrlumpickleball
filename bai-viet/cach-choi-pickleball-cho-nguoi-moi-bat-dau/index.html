@@ -15,6 +15,8 @@
   <meta property="og:image" id="og-image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ca%CC%81ch%20cho%CC%9Bi%20Pickleball%20cho%20ngu%CC%9Bo%CC%9B%CC%80i%20mo%CC%9B%CC%81i%20ba%CC%86%CC%81t%20%C4%91a%CC%82%CC%80u%20tu%CC%9B%CC%80%20A-Z.jpg" />
   <meta property="og:image:alt" content="Người chơi Pickleball trên sân xanh" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twitter-title" content="Cách chơi Pickleball cho người mới bắt đầu từ A-Z | MR LỤM" />
+  <meta name="twitter:description" id="twitter-description" content="Hướng dẫn cách chơi Pickleball cho người mới: cách cầm vợt, giao bóng, luật Kitchen, Two-Bounce Rule, tính điểm và lộ trình tập luyện." />
   <meta name="twitter:image" id="twitter-image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ca%CC%81ch%20cho%CC%9Bi%20Pickleball%20cho%20ngu%CC%9Bo%CC%9B%CC%80i%20mo%CC%9B%CC%81i%20ba%CC%86%CC%81t%20%C4%91a%CC%82%CC%80u%20tu%CC%9B%CC%80%20A-Z.jpg" />
   <script type="application/ld+json">
   {
@@ -25,7 +27,7 @@
     "description": "Hướng dẫn cách chơi Pickleball cho người mới: cách cầm vợt, giao bóng, luật Kitchen, Two-Bounce Rule, tính điểm và lộ trình tập luyện.",
     "image": ["https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ca%CC%81ch%20cho%CC%9Bi%20Pickleball%20cho%20ngu%CC%9Bo%CC%9B%CC%80i%20mo%CC%9B%CC%81i%20ba%CC%86%CC%81t%20%C4%91a%CC%82%CC%80u%20tu%CC%9B%CC%80%20A-Z.jpg"],
     "datePublished": "2026-12-08",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-09",
     "inLanguage": "vi-VN",
     "author": { "@type": "Person", "name": "Coach Mr Lụm", "url": "https://mrlumpickleball.com/" },
     "publisher": { "@type": "Organization", "name": "MR LỤM Pickleball" }
@@ -57,6 +59,7 @@
     ]
   }
   </script>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
@@ -1702,8 +1705,12 @@
       const canonicalEl = document.getElementById('canonical-url');
       const ogImage = document.getElementById('og-image');
       const twitterImage = document.getElementById('twitter-image');
+      const twitterTitle = document.getElementById('twitter-title');
+      const twitterDescription = document.getElementById('twitter-description');
       if (descEl) descEl.setAttribute('content', seoDescription);
       if (ogTitle) ogTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterTitle) twitterTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterDescription) twitterDescription.setAttribute('content', seoDescription);
       if (ogDesc) ogDesc.setAttribute('content', seoDescription);
       if (ogUrl) ogUrl.setAttribute('content', canonical);
       if (canonicalEl) canonicalEl.setAttribute('href', canonical);
