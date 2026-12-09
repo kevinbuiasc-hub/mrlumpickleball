@@ -1463,141 +1463,74 @@
           .join('');
       }
 
-      // Related Articles Section (3 cards)
+      // Related Articles Section — read from the single Knowledge Library manifest
       const relatedGrid = document.getElementById('related-posts-grid');
       if (relatedGrid) {
-        const relatedSourcePosts = [
-  {
-    "id": 6,
-    "slug": "cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te",
-    "title": "Luật giao bóng và cách gọi điểm Pickleball đôi",
-    "category": "Luật USA Pickleball",
-    "level": "Tất cả trình độ",
-    "code": "07 / RULES",
-    "readTime": 7,
-    "excerpt": "Bạn thường nhầm số 1, số 2 khi giao bóng Pickleball đôi? Tìm hiểu cách đọc điểm 3 số, thứ tự giao bóng và mẹo xác định vị trí đứng theo luật USA Pickleball 2026."
-  },
-  {
-    "id": 8,
-    "slug": "4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2",
-    "title": "4 nguyên tắc di chuyển đồng bộ khi đánh đôi",
-    "category": "Chiến thuật đánh đôi",
-    "level": "Mọi trình độ",
-    "code": "09 / DOUBLES MOVEMENT",
-    "readTime": 8,
-    "excerpt": "Hai người chơi giỏi chưa chắc tạo thành một đội đánh đôi tốt. Học cách di chuyển như được nối bằng sợi dây vô hình để giữ đội hình, khép khoảng trống và hỗ trợ nhau trong từng pha bóng."
-  },
-  {
-    "id": 9,
-    "slug": "pickleball-la-gi-huong-dan-tim-hieu-mon-the-thao-pickleball",
-    "title": "Pickleball là gì? Luật chơi và cách bắt đầu",
-    "category": "Kiến thức Pickleball",
-    "level": "Người mới bắt đầu",
-    "code": "01 / PICKLEBALL BASICS",
-    "readTime": 9,
-    "excerpt": "Tìm hiểu nguồn gốc, dụng cụ, kích thước sân, bốn quy tắc cơ bản và cách bắt đầu tập luyện Pickleball dành cho người mới."
-  },
-  {
-    "id": 10,
-    "slug": "cach-choi-pickleball-cho-nguoi-moi-bat-dau",
-    "title": "Cách chơi Pickleball cho người mới bắt đầu từ A-Z",
-    "category": "Kiến thức Pickleball",
-    "level": "Người mới bắt đầu",
-    "code": "10 / PICKLEBALL BASICS",
-    "readTime": 12,
-    "excerpt": "Chưa từng cầm vợt Pickleball? Hướng dẫn từ A-Z giúp bạn hiểu sân, dụng cụ, kỹ thuật, luật giao bóng, Kitchen, cách tính điểm và cách tập trận đầu tiên."
-  },
-  {
-    "id": 11,
-    "slug": "nen-chon-vot-pickleball-nao-cho-nguoi-moi-bat-dau",
-    "title": "Nên chọn vợt Pickleball nào cho người mới bắt đầu?",
-    "category": "Kiến thức Pickleball",
-    "level": "Người mới bắt đầu",
-    "code": "11 / GEAR GUIDE",
-    "readTime": 8,
-    "excerpt": "Mới chơi Pickleball, đứng trước hàng loạt mẫu vợt mà chưa biết chọn cây nào? Đây là cách chọn cây vợt đầu tiên vừa tay, dễ kiểm soát và không tốn tiền oan."
-  }
-];
-        const normalizeRelatedIdentity = (value) => String(value || '')
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/đ/g, 'd')
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, '');
-        const currentPostSlug = (post.slug || slugifyPostTitle(post.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
-        const currentPostTitleKey = normalizeRelatedIdentity(post.title);
-        const sameCategory = relatedSourcePosts.filter((p) => p.id !== post.id && p.category === post.category);
-        const otherCategory = relatedSourcePosts.filter((p) => p.id !== post.id && p.category !== post.category);
-        const relatedCandidates = [...sameCategory, ...otherCategory].filter((p) => {
-          const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
-          const candidateTitleKey = normalizeRelatedIdentity(p.title);
-          return candidateSlug && candidateSlug !== currentPostSlug && candidateTitleKey !== currentPostTitleKey;
-        });
-        const seenRelatedSlugs = new Set();
-        const seenRelatedTitles = new Set();
-        const relatedItems = relatedCandidates.filter((p) => {
-          const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
-          const candidateTitleKey = normalizeRelatedIdentity(p.title);
-          if (!candidateSlug || seenRelatedSlugs.has(candidateSlug) || !candidateTitleKey || seenRelatedTitles.has(candidateTitleKey)) return false;
-          seenRelatedSlugs.add(candidateSlug);
-          seenRelatedTitles.add(candidateTitleKey);
-          return true;
-        }).slice(0, 3);
-
-        const relatedImageBySlug = {
-          '4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m/4-nguyen-tac-di-chuyen-dong-bo-trong-danh-doi-soi-day-vo-hinh-1-5-2-m.jpg?v=20261209-1',
-          'cam-nang-luat-giao-bong-cach-goi-diem-3-so-trong-danh-doi-chuan-quoc-te': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg',
-          'cach-choi-pickleball-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg',
-          'nen-chon-vot-pickleball-nao-cho-nguoi-moi-bat-dau': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/bai-viet/nen-chon-vot-pickleball-nao-cho-nguoi-moi-bat-dau/Ne%CC%82n%20cho%CC%A3n%20vo%CC%9B%CC%A3t%20Pickleball%20na%CC%80o%20cho%20ngu%CC%9Bo%CC%9B%CC%80i%20mo%CC%9B%CC%81i%20ba%CC%86%CC%81t%20%C4%91a%CC%82%CC%80u%3F%20.jpg?v=20261209-2',
-          'pickleball-la-gi-huong-dan-tim-hieu-mon-the-thao-pickleball': 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Images/pickleball-la-gi-thumbnail.svg'
-        };
-        const defaultRelatedImage = 'https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Ngu%CC%9Bo%CC%9B%CC%80i%20cho%CC%9Bi%20pickleball%20be%CC%82n%20sa%CC%82n%20xanh%20tu%CC%9Bo%CC%9Bi.jpg';
-
-        relatedGrid.innerHTML = relatedItems
-          .map((rel) => {
-            const relatedSlug = (rel.slug || slugifyPostTitle(rel.title)).replaceAll('/', '').toLowerCase();
-            const imageUrl = relatedImageBySlug[relatedSlug] || rel.coverImage || rel.visualImage || defaultRelatedImage;
-            const imageAlt = String(rel.imageAlt || rel.title || 'Pickleball').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            return `
-              <a
-                href="/bai-viet/${relatedSlug}/"
-                class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-5 sm:p-6 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div class="relative aspect-[16/9] overflow-hidden rounded-[10px] bg-brand-sage mb-4">
-                    <img
-                      src="${imageUrl}"
-                      alt="${imageAlt}"
-                      width="600"
-                      height="338"
-                      loading="lazy"
-                      decoding="async"
-                      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                    />
+        (async () => {
+          try {
+            const libraryResponse = await fetch('/kien-thuc.html', { cache: 'no-store' });
+            if (!libraryResponse.ok) throw new Error('Không tải được thư viện bài viết.');
+            const libraryHtml = await libraryResponse.text();
+            const libraryDoc = new DOMParser().parseFromString(libraryHtml, 'text/html');
+            const manifest = libraryDoc.getElementById('blog-posts-data');
+            if (!manifest) throw new Error('Thiếu dữ liệu bài viết dùng chung.');
+            const relatedSourcePosts = JSON.parse(manifest.textContent || '[]');
+            const normalizeIdentity = (value) => String(value || '')
+              .normalize('NFD')
+              .replace(/[\\u0300-\\u036f]/g, '')
+              .replace(/đ/g, 'd')
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, '');
+            const normalizeSlug = (value) => String(value || '')
+              .split('?')[0]
+              .split('/')
+              .filter(Boolean)
+              .join('/')
+              .toLowerCase();
+            const escapeHtml = (value) => String(value || '').replace(/[&<>"']/g, (char) => ({
+              '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[char]));
+            const currentSlug = normalizeSlug(post.slug || decodeURIComponent(window.location.pathname));
+            const currentTitleKey = normalizeIdentity(post.title);
+            const unique = new Set();
+            const sameCategory = relatedSourcePosts.filter((item) => item.category === post.category);
+            const otherCategory = relatedSourcePosts.filter((item) => item.category !== post.category);
+            const relatedItems = [...sameCategory, ...otherCategory].filter((item) => {
+              const itemSlug = normalizeSlug(item.slug);
+              const titleKey = normalizeIdentity(item.title);
+              if (!itemSlug || itemSlug === currentSlug || !titleKey || titleKey === currentTitleKey || unique.has(itemSlug)) return false;
+              unique.add(itemSlug);
+              return true;
+            }).slice(0, 3);
+            relatedGrid.innerHTML = relatedItems.map((rel) => {
+              const relatedSlug = normalizeSlug(rel.slug);
+              const imageUrl = rel.coverImage || rel.visualImage || '';
+              const imageMarkup = imageUrl
+                ? '<img src="' + escapeHtml(imageUrl) + '" alt="' + escapeHtml(rel.title) + '" width="600" height="338" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />'
+                : '<div class="h-full w-full bg-brand-sage" aria-hidden="true"></div>';
+              return `
+                <a href="/bai-viet/${escapeHtml(relatedSlug)}/" class="group bg-white border border-gray-200/80 hover:border-brand-green rounded-[12px] p-5 sm:p-6 transition-all flex flex-col justify-between">
+                  <div>
+                    <div class="relative aspect-[16/9] overflow-hidden rounded-[10px] bg-brand-sage mb-4">${imageMarkup}</div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="bg-brand-sage text-brand-green text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[10px]">${escapeHtml(rel.code || 'PICKLEBALL')}</span>
+                      <span class="text-[10.5px] font-semibold uppercase tracking-wider text-brand-muted">${escapeHtml(rel.level || '')}</span>
+                    </div>
+                    <h3 class="font-display font-bold text-[22px] text-brand-dark group-hover:text-brand-green leading-snug mb-2.5 transition-colors">${escapeHtml(rel.title)}</h3>
+                    <p class="text-brand-muted text-[13px] leading-relaxed mb-4">${escapeHtml(rel.excerpt || '')}</p>
                   </div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span class="bg-brand-sage text-brand-green text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-[10px]">
-                      ${rel.code || 'PICKLEBALL'}
-                    </span>
-                    <span class="text-[10.5px] font-semibold uppercase tracking-wider text-brand-muted">
-                      ${rel.level || ''}
-                    </span>
+                  <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-brand-dark group-hover:text-brand-green">
+                    <span>${rel.readTime ? escapeHtml(rel.readTime) + ' PHÚT ĐỌC' : 'KIẾN THỨC PICKLEBALL'}</span>
+                    <span>ĐỌC BÀI VIẾT →</span>
                   </div>
-                  <h3 class="font-display font-bold text-[22px] text-brand-dark group-hover:text-brand-green leading-snug mb-2.5 transition-colors">
-                    ${rel.title}
-                  </h3>
-                  <p class="text-brand-muted text-[13px] leading-relaxed mb-4">
-                    ${rel.excerpt || ''}
-                  </p>
-                </div>
-                <div class="pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-brand-dark group-hover:text-brand-green">
-                  <span>${rel.readTime ? rel.readTime + ' PHÚT ĐỌC' : 'KIẾN THỨC PICKLEBALL'}</span>
-                  <span>ĐỌC BÀI VIẾT →</span>
-                </div>
-              </a>
-            `;
-          })
-          .join('');
+                </a>
+              `;
+            }).join('');
+          } catch (error) {
+            console.error('Related posts:', error);
+            relatedGrid.innerHTML = '<p class="text-brand-muted text-sm">Chưa tải được bài viết liên quan. Vui lòng tải lại trang.</p>';
+          }
+        })();
       }
 
       // Reset & Render Sidebar Practical Checklist
