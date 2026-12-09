@@ -1401,9 +1401,9 @@
       const prevPost = singlePostsData[(currentIdx - 1 + singlePostsData.length) % singlePostsData.length];
       const nextPost = singlePostsData[(currentIdx + 1) % singlePostsData.length];
 
-      document.getElementById('prev-post-card').href = `/${prevPost.slug || slugifyPostTitle(prevPost.title)}/`;
+      document.getElementById('prev-post-card').href = `/bai-viet/${prevPost.slug || slugifyPostTitle(prevPost.title)}/`;
       document.getElementById('prev-post-title').textContent = prevPost.title;
-      document.getElementById('next-post-card').href = `/${nextPost.slug || slugifyPostTitle(nextPost.title)}/`;
+      document.getElementById('next-post-card').href = `/bai-viet/${nextPost.slug || slugifyPostTitle(nextPost.title)}/`;
       document.getElementById('next-post-title').textContent = nextPost.title;
 
       // Sidebar Popular Posts (exclude current post)
