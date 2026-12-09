@@ -16,6 +16,8 @@
   <meta property="og:image:alt" content="Dụng cụ và vợt Pickleball dành cho người mới bắt đầu" />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Du%CC%A3ng%20cu%CC%A3%20ca%CC%82%CC%80n%20thie%CC%82%CC%81t%20khi%20cho%CC%9Bi%20pickleball.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twitter-title" content="Nên chọn vợt Pickleball nào cho người mới bắt đầu? | MR LỤM" />
+  <meta name="twitter:description" id="twitter-description" content="Người mới nên chọn vợt Pickleball thế nào? Tìm hiểu trọng lượng, mặt vợt, lõi, hình dáng, cán cầm và cách kiểm tra vợt hợp lệ trước khi mua." />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -25,7 +27,7 @@
     "description": "Người mới nên chọn vợt Pickleball thế nào? Tìm hiểu trọng lượng, mặt vợt, lõi, hình dáng, cán cầm và cách kiểm tra vợt hợp lệ trước khi mua.",
     "image": ["https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Du%CC%A3ng%20cu%CC%A3%20ca%CC%82%CC%80n%20thie%CC%82%CC%81t%20khi%20cho%CC%9Bi%20pickleball.jpg"],
     "datePublished": "2026-12-08",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-09",
     "inLanguage": "vi-VN",
     "author": { "@type": "Person", "name": "Coach Mr Lụm", "url": "https://mrlumpickleball.com/" },
     "publisher": { "@type": "Organization", "name": "MR LỤM Pickleball" }
@@ -57,6 +59,7 @@
     ]
   }
   </script>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
@@ -1827,8 +1830,12 @@
       const canonicalEl = document.getElementById('canonical-url');
       const ogImage = document.getElementById('og-image');
       const twitterImage = document.getElementById('twitter-image');
+      const twitterTitle = document.getElementById('twitter-title');
+      const twitterDescription = document.getElementById('twitter-description');
       if (descEl) descEl.setAttribute('content', seoDescription);
       if (ogTitle) ogTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterTitle) twitterTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterDescription) twitterDescription.setAttribute('content', seoDescription);
       if (ogDesc) ogDesc.setAttribute('content', seoDescription);
       if (ogUrl) ogUrl.setAttribute('content', canonical);
       if (canonicalEl) canonicalEl.setAttribute('href', canonical);
