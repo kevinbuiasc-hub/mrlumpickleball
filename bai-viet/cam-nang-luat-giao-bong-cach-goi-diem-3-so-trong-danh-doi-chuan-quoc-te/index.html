@@ -16,6 +16,8 @@
   <meta property="og:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg" />
   <meta property="og:image:alt" content="Luật giao bóng và cách gọi điểm Pickleball đôi" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" id="twitter-title" content="Luật giao bóng &amp; cách gọi điểm Pickleball đôi | MR LỤM" />
+  <meta name="twitter:description" id="twitter-description" content="Hướng dẫn luật giao bóng Pickleball đôi, cách gọi điểm 3 số, ý nghĩa server 1 và 2, quy tắc 0-0-2 và cách đứng đúng theo điểm chẵn lẻ." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg" />
   <script type="application/ld+json">
   {
@@ -31,7 +33,7 @@
       "https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg"
     ],
     "datePublished": "2026-12-03",
-    "dateModified": "2026-12-08",
+    "dateModified": "2026-12-09",
     "author": {
       "@type": "Person",
       "name": "Coach Mr Lụm"
@@ -68,6 +70,7 @@
     ]
   }
   </script>
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
@@ -1253,6 +1256,8 @@
       const canonicalEl = document.getElementById('canonical-url');
       if (descEl) descEl.setAttribute('content', seoDescription);
       if (ogTitle) ogTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterTitle) twitterTitle.setAttribute('content', (post.seoTitle || post.title) + ' | MR LỤM');
+      if (twitterDescription) twitterDescription.setAttribute('content', seoDescription);
       if (ogDesc) ogDesc.setAttribute('content', seoDescription);
       if (ogUrl) ogUrl.setAttribute('content', canonical);
       if (canonicalEl) canonicalEl.setAttribute('href', canonical);
