@@ -1649,7 +1649,7 @@
         const currentPostSlug = (post.slug || slugifyPostTitle(post.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
         const currentPostTitleKey = normalizeRelatedIdentity(post.title);
         const sameCategory = relatedSourcePosts.filter((p) => p.id !== post.id && p.category === post.category);
-        const otherCategory = singlePostsData.filter((p) => p.id !== post.id && p.category !== post.category);
+        const otherCategory = relatedSourcePosts.filter((p) => p.id !== post.id && p.category !== post.category);
         const relatedCandidates = [...sameCategory, ...otherCategory].filter((p) => {
           const candidateSlug = (p.slug || slugifyPostTitle(p.title)).replace(/^\/+|\/+$/g, '').toLowerCase();
           const candidateTitleKey = normalizeRelatedIdentity(p.title);
