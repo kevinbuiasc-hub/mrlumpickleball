@@ -114,7 +114,22 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
   </script>
-  <link rel="stylesheet" href="/responsive.css?v=20261202" />\n</head>
+  <link rel="stylesheet" href="/responsive.css?v=20261202" />\n  <style>
+    /* Chuẩn hóa hero single post theo bố cục 5-5 trên desktop. */
+    #post-title,
+    #post-excerpt {
+      width: 50%;
+      max-width: 50%;
+    }
+    @media (max-width: 767px) {
+      #post-title,
+      #post-excerpt {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
 <body class="bg-brand-surface text-brand-dark font-sans antialiased selection:bg-brand-lime selection:text-brand-dark overflow-x-hidden">
 
   <!-- =====================================================================
