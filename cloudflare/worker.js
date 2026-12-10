@@ -14,7 +14,7 @@ function response(body, status = 200, extraHeaders = {}) {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "no-store",
       "access-control-allow-origin": ALLOWED_ORIGIN,
-      "access-control-allow-methods": "POST, OPTIONS",
+      "access-control-allow-methods": "GET, POST, OPTIONS",
       "access-control-allow-headers": "content-type",
       "vary": "Origin",
       ...extraHeaders,
@@ -45,7 +45,7 @@ export default {
         status: 204,
         headers: {
           "access-control-allow-origin": ALLOWED_ORIGIN,
-          "access-control-allow-methods": "POST, OPTIONS",
+          "access-control-allow-methods": "GET, POST, OPTIONS",
           "access-control-allow-headers": "content-type",
           "access-control-max-age": "86400",
           "vary": "Origin",
@@ -53,8 +53,8 @@ export default {
       });
     }
 
-    if (request.method !== "POST") {
-      return response({ error: "Method not allowed" }, 405, { allow: "POST, OPTIONS" });
+    if (request.method !== "GET" && request.method !== "POST") {
+      return response({ error: "Method not allowed" }, 405, { allow: "GET, POST, OPTIONS" });
     }
 
     const slug = (url.searchParams.get("slug") || "").toLowerCase();
@@ -63,6 +63,12 @@ export default {
     }
     if (!env.VIEWS) {
       return response({ error: "KV binding VIEWS is not configured" }, 503);
+    }
+
+    // GET reads the total without incrementing it; used by article listing cards.
+    if (request.method === "GET") {
+      const views = Number(await env.VIEWS.get("count:" + slug) || 0);
+      return response({ slug, views });
     }
 
     let visitorId = readCookie(request, VISITOR_COOKIE);
