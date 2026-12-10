@@ -1456,11 +1456,34 @@
 
     window.addEventListener('resize', syncTopRowHeights);
 
+    // Sync live article views from Cloudflare KV without incrementing them.
+    async function loadLiveViewCounts() {
+      const requests = blogPosts.filter((post) => post.slug).map(async (post) => {
+        try {
+          const response = await fetch('/api/views?slug=' + encodeURIComponent(post.slug), {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: { accept: 'application/json' }
+          });
+          if (!response.ok) return;
+          const data = await response.json();
+          if (Number.isFinite(data.views)) post.views = data.views;
+        } catch (error) {
+          // Keep fallback values if the counter API is temporarily unavailable.
+        }
+      });
+      await Promise.all(requests);
+      renderPopularSidebar();
+      renderBlogList();
+    }
+
     // Khởi tạo giao diện khi tải trang
     document.addEventListener('DOMContentLoaded', function () {
       renderCategoryBar();
       renderPopularSidebar();
       renderBlogList();
+      loadLiveViewCounts();
     });
   </script>
 </body>
