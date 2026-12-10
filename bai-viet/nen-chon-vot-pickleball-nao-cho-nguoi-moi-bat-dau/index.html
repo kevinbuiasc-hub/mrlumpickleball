@@ -105,10 +105,18 @@
   </script>
   <link rel="stylesheet" href="/responsive.css?v=20261202" />
   <style>
-    /* Giới hạn chiều rộng tiêu đề hero để tạo nhịp đọc gọn hơn trên desktop */
-    #post-title { max-width: 60%; }
+    /* Chuẩn hóa hero single post theo bố cục 5-5 trên desktop. */
+    #post-title,
+    #post-excerpt {
+      width: 50%;
+      max-width: 50%;
+    }
     @media (max-width: 767px) {
-      #post-title { max-width: 100%; }
+      #post-title,
+      #post-excerpt {
+        width: 100%;
+        max-width: 100%;
+      }
     }
   </style>
 </head>
