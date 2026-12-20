@@ -13,7 +13,7 @@ wrangler secret put TURNSTILE_SECRET_KEY
 wrangler secret put APPS_SCRIPT_URL
 ```
 
-For `APPS_SCRIPT_URL`, use the current Google Apps Script Web App URL that was previously embedded in the contact page. Never put the Turnstile secret in frontend code or commit it.
+For `APPS_SCRIPT_URL`, paste this existing Google Apps Script Web App URL when Wrangler prompts for the value:\n\n```text\nhttps://script.google.com/macros/s/AKfycbxut9tp4UuuZrvZ35j1q0Q9ihhGNzjCALbH3kjVNR7HAaKj7TSSF37r9IDYkGsfDKA/exec\n```\n\nNever put the Turnstile secret in frontend code or commit it.
 4. Deploy the existing Worker and confirm its route covers `mrlumpickleball.com/api/*`.
 
 ## Protection layers
