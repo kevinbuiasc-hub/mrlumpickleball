@@ -18,6 +18,8 @@
   <meta name="twitter:description" content="Liên hệ MR Lụm Pickleball để được tư vấn lộ trình, hình thức tập cá nhân hoặc nhóm nhỏ và khu vực sân tập tại TP.HCM. Gửi yêu cầu để được hỗ trợ." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/kevinbuiasc-hub/mrlumpickleball/main/Media/Mr%20Lu%CC%A3m%20Pickleball.jpg" />
   <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Barlow Condensed (Display Headings) & Inter (Body UI) -->
@@ -475,6 +477,10 @@
               </div>
 
               <form id="contact-main-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div aria-hidden="true" class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+                  <label for="contact-website">Leave this field empty</label>
+                  <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label for="contact-name" class="block text-[11px] font-bold uppercase tracking-wider text-white/85 mb-1.5">
@@ -496,10 +502,15 @@
                     <input
                       id="contact-phone"
                       type="tel"
+                      inputmode="tel"
+                      autocomplete="tel"
+                      maxlength="16"
                       required
                       placeholder="09xx xxx xxx"
+                      aria-describedby="contact-phone-hint"
                       class="w-full bg-[#141918] border border-white/15 focus:border-brand-lime focus:ring-2 focus:ring-brand-lime/20 focus:outline-none text-white placeholder-white/35 px-3.5 py-3 text-[13.5px] rounded-[12px] transition-all"
                     />
+                    <p id="contact-phone-hint" class="mt-1.5 text-[11px] text-white/55">Chỉ nhận số di động Việt Nam, ví dụ 0912 345 678.</p>
                   </div>
                 </div>
 
@@ -597,6 +608,10 @@
                     placeholder="Ví dụ: Mình muốn học chuẩn từ đầu để chơi cùng bạn bè, hoặc muốn sửa cú Third-Shot Drop và di chuyển Transition Zone..."
                     class="w-full bg-[#141918] border border-white/15 focus:border-brand-lime focus:ring-2 focus:ring-brand-lime/20 focus:outline-none text-white placeholder-white/35 px-3.5 py-3 text-[13.5px] rounded-[12px] transition-all"
                   ></textarea>
+                </div>
+
+                <div class="pt-1">
+                  <div class="cf-turnstile" data-sitekey="REPLACE_WITH_CLOUDFLARE_TURNSTILE_SITE_KEY" data-theme="dark" data-action="contact"></div>
                 </div>
 
                 <!-- Confirmation Box -->
@@ -822,12 +837,20 @@
     }
 
     // 4. Contact Form Submit Handler
+    const contactFormLoadedAt = Date.now();
+
+    function normalizeVietnameseMobilePhone(value) {
+      let phone = String(value || '').replace(/[\\s().-]/g, '');
+      if (phone.startsWith('+84')) phone = '0' + phone.slice(3);
+      return /^0[35789][0-9]{8}$/.test(phone) ? phone : '';
+    }
+
     async function handleContactSubmit(event) {
       event.preventDefault();
-
       const form = document.getElementById('contact-main-form');
       const name = document.getElementById('contact-name').value.trim();
-      const phone = document.getElementById('contact-phone').value.trim();
+      const rawPhone = document.getElementById('contact-phone').value.trim();
+      const phone = normalizeVietnameseMobilePhone(rawPhone);
       const level = document.getElementById('contact-level').value;
       const program = document.getElementById('contact-program').value;
       const format = document.getElementById('contact-format').value;
@@ -835,40 +858,57 @@
       const note = document.getElementById('contact-note').value.trim();
       const feedback = document.getElementById('contact-form-feedback');
       const submitButton = form.querySelector('button[type="submit"]');
+      const turnstileToken = form.querySelector('[name="cf-turnstile-response"]')?.value || '';
 
-      if (!name || !phone) return;
+      if (!name || !rawPhone) return;
+      if (!phone) {
+        feedback.textContent = 'Vui lòng nhập số di động Việt Nam hợp lệ gồm 10 chữ số (đầu số 03, 05, 07, 08 hoặc 09).';
+        feedback.classList.remove('hidden');
+        document.getElementById('contact-phone').focus();
+        return;
+      }
+      if (!turnstileToken) {
+        feedback.textContent = 'Vui lòng hoàn tất bước xác minh bảo mật trước khi gửi đăng ký.';
+        feedback.classList.remove('hidden');
+        return;
+      }
 
       submitButton.disabled = true;
       submitButton.textContent = 'ĐANG GỬI...';
       feedback.textContent = 'Đang gửi thông tin tư vấn...';
       feedback.classList.remove('hidden');
 
-      const payload = new URLSearchParams({
-        name: name,
-        phone: phone,
-        level: level,
-        goal: program,
-        format: format,
+      const payload = {
+        name, phone, level, goal: program, format,
         source: 'Website MR LỤM – Trang liên hệ',
-        note: [ 'Khu vực & khung giờ: ' + area, note ? 'Mục tiêu / kỹ thuật: ' + note : '' ].filter(Boolean).join(' | ')
-      });
+        note: ['Khu vực & khung giờ: ' + area, note ? 'Mục tiêu / kỹ thuật: ' + note : ''].filter(Boolean).join(' | '),
+        website: document.getElementById('contact-website').value,
+        formLoadedAt: contactFormLoadedAt,
+        turnstileToken
+      };
 
       try {
-        // Apps Script Web App cross-origin form POST: no-cors avoids a preflight request.
-        // Verify the appended row in Google Sheets because the browser cannot read this opaque response.
-        await fetch('https://script.google.com/macros/s/AKfycbxut9tp4UuuZrvZ35j1q0Q9ihhGNzjCALbH3kjVNR7HAaKj7TSSF37r9IDYkGsfDKA/exec', {
+        const response = await fetch('/api/contact', {
           method: 'POST',
-          mode: 'no-cors',
-          body: payload
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(payload)
         });
-
-        form.innerHTML = "<div class=\"rounded-[12px] border border-brand-lime/40 bg-brand-green/20 px-6 py-10 text-center\">\n          <div class=\"mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime/15 text-brand-lime\">\n            <svg aria-hidden=\"true\" class=\"h-8 w-8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m5 12 4 4L19 6\"/></svg>\n          </div>\n          <p class=\"mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-lime\">MR LỤM PICKLEBALL</p>\n          <h3 class=\"mb-3 text-2xl font-black uppercase text-white\">Đăng ký thành công!</h3>\n          <p class=\"mx-auto max-w-xl text-sm leading-7 text-white/75\">Cảm ơn quý khách đã tin tưởng và gửi thông tin đến Mr Lụm Pickleball. Yêu cầu tư vấn đã được ghi nhận. Mr Lụm sẽ chủ động liên hệ với quý khách trong thời gian sớm nhất.</p>\n        </div>";
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.success) {
+          if (response.status === 429) throw new Error('Bạn đã gửi quá nhiều yêu cầu trong thời gian ngắn. Vui lòng thử lại sau ít phút.');
+          if (response.status === 400 || response.status === 403) throw new Error('Không thể xác minh đăng ký. Vui lòng kiểm tra số điện thoại, xác minh bảo mật và thử lại.');
+          throw new Error('Hệ thống chưa tiếp nhận được đăng ký. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.');
+        }
+        form.innerHTML = "<div class=\\"rounded-[12px] border border-brand-lime/40 bg-brand-green/20 px-6 py-10 text-center\\">\\n          <div class=\\"mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime/15 text-brand-lime\\">\\n            <svg aria-hidden=\\"true\\" class=\\"h-8 w-8\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.5\\" viewBox=\\"0 0 24 24\\"><path stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" d=\\"m5 12 4 4L19 6\\"/></svg>\\n          </div>\\n          <p class=\\"mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-lime\\">MR LỤM PICKLEBALL</p>\\n          <h3 class=\\"mb-3 text-2xl font-black uppercase text-white\\">Đăng ký thành công!</h3>\\n          <p class=\\"mx-auto max-w-xl text-sm leading-7 text-white/75\\">Cảm ơn quý khách đã tin tưởng và gửi thông tin đến Mr Lụm Pickleball. Yêu cầu tư vấn đã được ghi nhận. Mr Lụm sẽ chủ động liên hệ với quý khách trong thời gian sớm nhất.</p>\\n        </div>";
       } catch (error) {
         console.error('Contact form submission error:', error);
-        feedback.textContent = 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.';
+        feedback.textContent = error.message || 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.';
+        if (window.turnstile) window.turnstile.reset();
       } finally {
-        submitButton.disabled = false;
-        submitButton.innerHTML = '<span>GỬI ĐĂNG KÝ NGAY</span><span aria-hidden="true">→</span>';
+        if (submitButton.isConnected) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = '<span>GỬI ĐĂNG KÝ NGAY</span><span aria-hidden="true">→</span>';
+        }
       }
     }
 
