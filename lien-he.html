@@ -840,7 +840,7 @@
     const contactFormLoadedAt = Date.now();
 
     function normalizeVietnameseMobilePhone(value) {
-      let phone = String(value || '').replace(/[\\s().-]/g, '');
+      let phone = String(value || '').replace(/[\s().-]/g, '');
       if (phone.startsWith('+84')) phone = '0' + phone.slice(3);
       return /^0[35789][0-9]{8}$/.test(phone) ? phone : '';
     }
@@ -899,7 +899,7 @@
           if (response.status === 400 || response.status === 403) throw new Error('Không thể xác minh đăng ký. Vui lòng kiểm tra số điện thoại, xác minh bảo mật và thử lại.');
           throw new Error('Hệ thống chưa tiếp nhận được đăng ký. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.');
         }
-        form.innerHTML = "<div class=\\"rounded-[12px] border border-brand-lime/40 bg-brand-green/20 px-6 py-10 text-center\\">\\n          <div class=\\"mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime/15 text-brand-lime\\">\\n            <svg aria-hidden=\\"true\\" class=\\"h-8 w-8\\" fill=\\"none\\" stroke=\\"currentColor\\" stroke-width=\\"2.5\\" viewBox=\\"0 0 24 24\\"><path stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" d=\\"m5 12 4 4L19 6\\"/></svg>\\n          </div>\\n          <p class=\\"mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-lime\\">MR LỤM PICKLEBALL</p>\\n          <h3 class=\\"mb-3 text-2xl font-black uppercase text-white\\">Đăng ký thành công!</h3>\\n          <p class=\\"mx-auto max-w-xl text-sm leading-7 text-white/75\\">Cảm ơn quý khách đã tin tưởng và gửi thông tin đến Mr Lụm Pickleball. Yêu cầu tư vấn đã được ghi nhận. Mr Lụm sẽ chủ động liên hệ với quý khách trong thời gian sớm nhất.</p>\\n        </div>";
+        form.innerHTML = `<div class="rounded-[12px] border border-brand-lime/40 bg-brand-green/20 px-6 py-10 text-center"><div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-brand-lime/15 text-brand-lime"><svg aria-hidden="true" class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg></div><p class="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-lime">MR LỤM PICKLEBALL</p><h3 class="mb-3 text-2xl font-black uppercase text-white">Đăng ký thành công!</h3><p class="mx-auto max-w-xl text-sm leading-7 text-white/75">Cảm ơn quý khách đã tin tưởng và gửi thông tin đến Mr Lụm Pickleball. Yêu cầu tư vấn đã được ghi nhận. Mr Lụm sẽ chủ động liên hệ với quý khách trong thời gian sớm nhất.</p></div>`;
       } catch (error) {
         console.error('Contact form submission error:', error);
         feedback.textContent = error.message || 'Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ trực tiếp với Mr Lụm.';
