@@ -33,7 +33,7 @@ function readCookie(request, name) {
 }
 
 function normalizeVietnameseMobilePhone(value) {
-  let phone = String(value || "").replace(/[\\s().-]/g, "");
+  let phone = String(value || "").replace(/[\s().-]/g, "");
   if (phone.startsWith("+84")) phone = "0" + phone.slice(3);
   return /^0[35789][0-9]{8}$/.test(phone) ? phone : "";
 }
