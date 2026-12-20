@@ -496,10 +496,15 @@
                     <input
                       id="contact-phone"
                       type="tel"
+                      inputmode="tel"
+                      autocomplete="tel"
+                      maxlength="16"
                       required
                       placeholder="09xx xxx xxx"
+                      aria-describedby="contact-phone-hint"
                       class="w-full bg-[#141918] border border-white/15 focus:border-brand-lime focus:ring-2 focus:ring-brand-lime/20 focus:outline-none text-white placeholder-white/35 px-3.5 py-3 text-[13.5px] rounded-[12px] transition-all"
                     />
+                    <p id="contact-phone-hint" class="mt-1.5 text-[11px] text-white/55">Nhập số di động Việt Nam 10 chữ số; có thể dùng đầu số +84.</p>
                   </div>
                 </div>
 
@@ -822,12 +827,19 @@
     }
 
     // 4. Contact Form Submit Handler
+    function normalizeVietnameseMobilePhone(value) {
+      let phone = String(value || '').replace(/[\\s().-]/g, '');
+      if (phone.startsWith('+84')) phone = '0' + phone.slice(3);
+      return /^0[35789][0-9]{8}$/.test(phone) ? phone : '';
+    }
+
     async function handleContactSubmit(event) {
       event.preventDefault();
 
       const form = document.getElementById('contact-main-form');
       const name = document.getElementById('contact-name').value.trim();
-      const phone = document.getElementById('contact-phone').value.trim();
+      const phoneInput = document.getElementById('contact-phone');
+      const phone = normalizeVietnameseMobilePhone(phoneInput.value);
       const level = document.getElementById('contact-level').value;
       const program = document.getElementById('contact-program').value;
       const format = document.getElementById('contact-format').value;
@@ -836,8 +848,17 @@
       const feedback = document.getElementById('contact-form-feedback');
       const submitButton = form.querySelector('button[type="submit"]');
 
-      if (!name || !phone) return;
+      if (!name || !phone) {
+        if (!phone) {
+          feedback.textContent = 'Vui lòng nhập số di động Việt Nam hợp lệ gồm 10 chữ số (đầu số 03, 05, 07, 08 hoặc 09).';
+          feedback.classList.remove('hidden');
+          phoneInput.focus();
+        }
+        return;
+      }
 
+      // Save and submit the normalized Vietnamese number (0xxxxxxxxx).
+      phoneInput.value = phone;
       submitButton.disabled = true;
       submitButton.textContent = 'ĐANG GỬI...';
       feedback.textContent = 'Đang gửi thông tin tư vấn...';
