@@ -56,6 +56,9 @@ async function handleContact(request, env) {
   let data;
   try { data = await request.json(); }
   catch { return response({ success: false }, 400); }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return response({ success: false }, 400);
+  }
 
   if (typeof data.website === "string" && data.website.trim()) {
     return response({ success: false, error: "Invalid submission" }, 400);
